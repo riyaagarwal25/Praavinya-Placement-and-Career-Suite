@@ -1,0 +1,774 @@
+
+/* General Body Styling */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+     background: linear-gradient(to bottom, #F0F8FF, #E6ECF5);
+    color: #333;
+}
+/* Header Styling */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 3px;
+    background-color: transparent;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Space between logo and text */
+}
+
+.logo-container img {
+    width: 50px; /* Adjust size as needed */
+    height: auto;
+}
+
+.logo-text h1 {
+    font-size: 1.8rem; /* Large text for Praavinya */
+    font-weight: bold;
+    color: #102A63;
+    margin: 0;
+}
+
+.logo-text h2 {
+    font-size: 1rem; /* Smaller text for AI Resume Builder */
+    color: #102A63;
+    margin-top: 5px;
+}
+
+
+nav ul {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+
+}
+
+nav ul li {
+    list-style: none;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #102A63;
+    font-weight: bold;
+}
+
+nav ul li a:hover {
+    text-decoration: underline;
+}
+
+.container h2{
+    width: 100%;
+    text-align: center; /* Optional: to center text */
+    margin-bottom: 20px;
+
+}
+
+/* Main Container */
+.container {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 20px;
+}
+
+
+/* Input Section with Scrollbar */
+.input-section {
+    flex: 1;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+    max-height: 1000px; /* Adjust the height as needed */
+    overflow-y: auto; /* Enable vertical scrolling when content exceeds max-height */
+     /* Optional: Add padding to avoid text touching the scroll */
+}
+
+
+.input-section h2 {
+    margin-bottom: 20px;
+}
+
+.input-section label {
+    font-weight: bold;
+    margin-top: 7px;
+}
+.input-section input, .input-section textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color:  #E6F0FA;;
+}
+
+.input-section h3 {
+    display: inline-block; /* Ensures border applies only to text width */
+    border-bottom: 4px solid #102A63; /* Thick and bold underline */
+    padding-bottom: 2px; /* Adds gap between text and underline */
+}
+
+/* Resume Preview Section */
+.resume-preview-container {
+    max-width: 800px; 
+    min-height: 100vh; /* Ensures it takes full viewport height */
+    overflow: visible; /* Prevents content from getting cut */
+    display: flex;
+    flex-direction: column;
+}
+
+.resume-preview-header {
+    display: flex;
+    justify-content: space-between;
+    text-align: center;
+    align-items: center;
+    margin-bottom: 20px; /* Increase this value */
+    padding-bottom: 10px; /* Ensure enough space */
+}
+.resume-input-header {
+    display: flex;
+    justify-content: space-between;
+    text-align: center;
+    align-items: center;
+    margin-bottom: 20px; /* Increase this value */
+    padding-bottom: 10px; /* Ensure enough space */
+}
+
+.resume-input-container {
+    max-width: 800px; 
+    min-height: 100vh; /* Ensures it takes full viewport height */
+    overflow: visible; /* Prevents content from getting cut */
+    display: flex;
+    flex-direction: column;
+}
+
+.resume-template {
+    width: 210mm; /* A4 width */
+    height: 297mm; /* Exact A4 height */
+    padding: 15mm; /* Adjust padding to fit more content */
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+    overflow-y: auto; /* Enable scrolling if content exceeds */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin: 0 auto; /* Center the template */
+    box-sizing: border-box;
+
+}
+/* Header Section in Preview */
+.resume-template .header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    width: 100px;
+    height: 100px;
+    margin-right: 20px;
+}
+
+.resume-template .header img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 15px; /* Makes the corners rounded */
+
+    margin-right: 15px; /* Space between the image and text */
+
+    border: 2px solid #ddd; /* Optional: Add a border around the image */
+}
+
+.resume-template .header .name-role {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex-grow: 1; /* Allows the text to take up remaining space */
+}
+
+.resume-template .header h2 {
+    margin: 0;
+    white-space: nowrap; /* Prevents wrapping */
+    overflow: hidden; /* Ensures text doesn’t overflow */
+
+}
+
+.resume-template .header h4 {
+    margin: 5px 0 0;
+    color: #555;
+    white-space: nowrap;
+}
+
+/* Content Section */
+.resume-template .content {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap; 
+    justify-content: space-between;
+    align-items: flex-start;
+}
+.resume-template .left-section,
+.resume-template .right-section {
+    display: block;  /* Ensure these sections are block-level and take up their designated space */
+    margin-bottom: 20px; /* Spacing between sections */
+}
+.resume-template .left-section {
+    flex: 2;
+    margin-right: 20px;
+    min-width: 400px;  /* Fix the width for left section */
+    word-wrap: break-word; /* Ensure content wraps properly */
+
+}
+
+.resume-template .right-section {
+    flex: 1;
+    min-width: 250px;  /* Fix the width for right section */
+    word-wrap: break-word; /* Ensure content wraps properly */
+
+}
+
+.resume-template h3 {
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.resume-template p {
+    margin-top: 0px;
+    margin-bottom: 1px;
+    min-height: 40px; /* Add a min-height to ensure proper spacing for sections */
+
+}
+
+
+/* Optional styling for textarea and content matching */
+.resume-template .input-section textarea,
+.resume-template .resume-template p {
+    white-space: pre-wrap; /* Ensures long text inside the sections wraps properly */
+    word-wrap: break-word; /* Ensures text doesn’t overflow */
+}
+
+/* Adjust the sections */
+.resume-template .left-section h3,
+.resume-template .right-section h3 {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 1px;
+}
+
+/* Adjust the spacing between list items in the details section */
+.resume-template .right-section ul {
+    padding-left: 20px; /* Padding for the list */
+    margin: 0;  /* Remove any default margin */
+}
+
+.resume-template .right-section ul li {
+    margin-bottom: -15px; /* Reduced spacing between list items */
+}
+
+/* Styling the individual detail items */
+.resume-template .right-section ul li p {
+    margin: 0;  /* Remove the default margin from the paragraph tags inside the list items */
+    font-size: 14px; /* Optional: Adjust the font size for better readability */
+
+}
+
+/* Optional: Adjust section title margins for better spacing */
+.resume-template .right-section h3 {
+    margin-bottom: 0px; /* Reduced space below section titles */
+    font-size: 18px; /* Ensure the font size for the section title remains readable */
+}
+
+
+.hamburger-icon {
+    position: relative;
+    cursor: pointer;
+    font-size: 50px;
+}
+
+/* General styling for subsections */
+.subsection {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    background-color: #f9f9f9;
+}
+
+
+.subsection input[type="text"],
+.subsection input[type="month"],
+.subsection input[type="email"],
+.subsection textarea {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.subsection textarea {
+    height: 80px;
+    resize: none;
+}
+
+.subsection button.add-point {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.subsection button.add-point:hover {
+    background-color: #0056b3;
+}
+
+.subsection ul.points {
+    list-style-type: disc;
+    margin-top: 10px;
+    margin-left: 20px;
+}
+
+.subsection ul.points li {
+    font-size: 14px;
+    margin-bottom: 5px;
+    color: #555;
+}
+
+/* General styling for section headings */
+.section-heading {
+    font-size: 20px; /* Size of the headings */
+    font-weight: bold; /* Bold headings */
+    display: flex; /* Align icon and text horizontally */
+    align-items: center; /* Center-align icon and text vertically */
+    margin-bottom: 0px; /* Space between heading and content */
+}
+
+/* Icon styling */
+.section-heading i {
+    margin-right: 8px; /* Space between icon and text */
+    font-size: 17px; /* Icon size */
+}
+
+#previewObjective {
+    font-size: 14px;
+}
+
+/* Styling for the content inside the sections */
+#previewProfile,
+#previewExperience,
+#previewEducation {
+    margin-left: 25px; /* Indent the text inside sections to the right */
+    margin-top: 2px; /* Space between the heading and the first line of content */
+    line-height: 1.6; /* Improve readability with line spacing */
+    font-size: 16px; /* Font size for the content text */
+    color: #333; /* Content text color */
+}
+
+/* Styling for preview subsections */
+.preview-subsection {
+    margin-bottom: -15px;
+}
+
+.preview-subsection ul {
+    margin-top: -2px; /* Space above the list (between the title and points) */
+    padding-left: 20px; /* Space for proper alignment of the bullet points */
+}
+
+.preview-subsection .subsection-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: -15px;
+    margin-bottom: 0px;
+    padding-bottom: -5px;
+}
+
+.preview-subsection .preview-role {
+    font-size: 16px;
+    color: #222;
+    margin-bottom: -40px;
+}
+
+.preview-subsection h4 {
+    margin-bottom: 2px; 
+}
+
+.preview-subsection .preview-dates, .preview-edu-dates {
+    font-size: 14px;
+    color: #777;
+    margin-top: -10px;
+}
+.preview-subsection .preview-cgpa {
+    font-size: 14px;
+    margin-bottom: -15px;
+}
+
+.preview-subsection ul.preview-points {
+    margin-top: 1px;
+    list-style-type: disc;
+    margin-left: 20px;
+    color: #333;
+}
+
+.preview-subsection ul.preview-points li, ul.preview-edu-description li {
+    font-size: 14px;
+    margin-bottom: -2px;
+}
+
+/* Styling for buttons to add subsections */
+button#addExperienceSubsection,
+button#addEducationSubsection {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+button#addEmploymentSubsection:hover,
+button#addEducationSubsection:hover {
+    background-color: #218838;
+}
+
+/* Responsive design adjustments */
+@media (max-width: 768px) {
+    .subsection input[type="text"],
+    .subsection input[type="month"],
+    .subsection textarea {
+        font-size: 12px;
+    }
+
+    .preview-subsection h4.preview-title {
+        font-size: 14px;
+    }
+
+    .preview-subsection span.preview-dates {
+        font-size: 12px;
+    }
+
+    .preview-subsection ul.preview-points li {
+        font-size: 12px;
+    }
+}
+
+
+.right-section h3:nth-of-type(2) {
+    margin-top: 30px; 
+}
+
+/* General Style for Skill Section */
+#skills {
+    width: 100%;
+    height: 50px;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+.addLanguageToPreview {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin-top: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    border-radius: 5px;
+}
+#addSkillButton, #addLangToPreview, #addLanguageButton {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin-top: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    border-radius: 5px;
+}
+
+#addSkillButton:hover {
+    background-color: #45a049;
+}
+
+
+/* Dropdown Styling */
+#skillDropdown {
+    padding: 8px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #F0F8FF;
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+    margin-bottom: 6px;
+}
+
+/* Hover Effect */
+#skillDropdown:hover {
+    border-color: #007bff;
+}
+
+/* Focus (When user clicks the dropdown) */
+#skillDropdown:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 4px rgba(0, 123, 255, 0.4);
+}
+
+/* Dropdown Options */
+#skillDropdown option {
+    padding: 5px;
+    font-size: 14px;
+    background-color: white;
+    color: black;
+}
+
+
+
+
+#skillList {
+    list-style-type: disc;
+    padding-left: 0;
+}
+
+#skillList li {
+    font-size: 14px;
+    padding: 5px;
+    margin-bottom: 5px;
+    border-radius: 5px;
+}
+
+/* Preview Section Styles for Skills */
+#previewSkills {
+    list-style-type: disc;
+    padding-left: 0;
+    padding-top: 5;
+    margin-top: 0px;
+}
+
+#previewSkills li {
+    font-size: 16px;
+    padding: 5px;
+    margin-bottom: -2px;
+    margin-left: 20px;
+}
+
+/* For better spacing and alignment of skills in the preview section */
+.previewSkillsSection {
+    margin-top: 5px;
+}
+
+
+
+
+/* General Style for Language Section */
+#languages {
+    width: 100%;
+    height: 50px;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+#addLanguageButton {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin-top: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    border-radius: 5px;
+}
+
+#addLanguageButton:hover {
+    background-color: #45a049;
+}
+
+#languageList {
+    list-style-type: disc;
+    padding-left: 0;
+}
+
+#languageList li {
+    font-size: 14px;
+    padding: 5px;
+    margin-bottom: 5px;
+    border-radius: 5px;
+}
+
+/* Preview Section Styles for Skills */
+#previewLanguages {
+    list-style-type: disc;
+    padding-left: 0;
+    margin-top: 0px;
+}
+
+#previewLanguages li {
+    font-size: 16px;
+    padding: 5px;
+    margin-bottom: -2px;
+    margin-left: 20px;
+}
+
+/* For better spacing and alignment of skills in the preview section */
+.previewLanguagesSection {
+    margin-top: 5px;
+}
+
+/* Hamburger menu */
+.hamburger-menu {
+    position: relative;
+    cursor: pointer;
+    font-size: 50px;
+}
+
+.menu-icon {
+    font-size: 30px;
+}
+
+.menu-options {
+    display: none;
+    position: absolute;
+    top: 30px;
+    right: 5px;
+    background-color: white;
+    border: 1px solid #ccc;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    padding: 10px;
+    z-index: 100;
+    width: 150px;
+}
+
+.menu-options button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 5px 10px;
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.menu-options button:hover {
+    background-color: #f0f0f0;
+}
+
+.hamburger-menu:hover .menu-options {
+    display: block;
+}
+
+.remove-subsection, .remove-button, .remove-btn {
+    background-color: #ff4d4d; /* Red background color */
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    font-size: 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+}
+
+.remove-subsection:hover, .remove-button:hover, .remove-btn:hover {
+    background-color: #e60000; /* Darker red when hovered */
+    transform: scale(1.05);  /* Slight zoom effect */
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Progress bar styling */
+.progress-bar-container {
+    width: 100%;
+    height: 3px;
+    background-color: #f3f3f3d2;
+    margin-top: 5px;
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: #1794fb;
+}
+
+
+.description-item {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Space between input box and button */
+}
+
+.description-item input {
+    flex: 1; /* Make input box take up available space */
+    padding: 5px;
+    font-size: 14px;
+}
+
+.remove-point {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    color: black;
+    padding: 2px;
+    outline: none;
+}
+
+.remove-point:hover {
+    color: rgb(0, 0, 0);
+}
+
+.remove-point:focus {
+    outline: none;
+}
+
+
+.commit-btn, .commit-changes, .commit-button {
+    background-color: #28a745;  /* Green */
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    font-size: 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+}
+
+/* Hover Effect */
+.commit-btn:hover, .commit-changes:hover, .commit-button:hover {
+    background-color: #218838;  /* Darker Green */
+    transform: scale(1.05);  /* Slight zoom effect */
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+
+.addSkillToPreview {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin-top: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    border-radius: 5px;
+}
+.extra-logo {
+    width: 50px; /* Same size as the main logo */
+    height: auto;
+}
+
+.addSkillToPreview:hover {
+    background-color: #45a049;
+}

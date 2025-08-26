@@ -1,0 +1,280 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Recommendations</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/courses.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        .job-card {
+            margin-bottom: 15px;
+            padding: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            transition: box-shadow 0.3s ease;
+        }
+        .job-card:hover {
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .course-details {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #666;
+        }
+        .course-additional-info {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #666;
+        }
+        .no-results, .error {
+            text-align: center;
+            color: #666;
+            padding: 20px;
+        }
+        .rating {
+            color: #ffc107;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Praavinya Logo">
+            <div class="logo-text">
+                <h1>PRAAVINYA</h1>
+                <h2>Placement and Career Suite</h2>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="javascript:history.back()" class="back-link">Back</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('help') }}">Help</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2 class="job-heading">Find Your Desired Course Here</h2>
+        <form id="searchForm">
+            <input type="text" id="searchInput" name="search_query" placeholder="Enter course name..." required>
+            <button type="submit">Search</button>
+        </form>
+        <div id="loadingMessage" class="loading-message" style="display: none;">
+            <i class="fas fa-spinner fa-spin"></i> 🔍 Searching for courses... Please wait! 🚀
+        </div>
+
+        <div id="results"></div>
+    </main>
+    <script>
+        document.getElementById("searchForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+            let query = document.getElementById("searchInput").value.trim();
+            let loadingMessage = document.getElementById("loadingMessage");
+            let resultsDiv = document.getElementById("results");
+
+            // Validate input
+            if (!query) {
+                resultsDiv.innerHTML = "<p class='error'>Please enter a course name to search.</p>";
+                return;
+            }
+
+            // Show loading message
+            resultsDiv.innerHTML = "";
+            loadingMessage.style.display = "flex";
+
+            fetch("/search_courses", {
+                method: "POST",
+                body: new URLSearchParams({ "search_query": query }),
+                headers: { "Content-Type": "application/x-www-form-urlencoded" }
+            })
+            .then(response => response.json())
+            .then(data => {
+                loadingMessage.style.display = "none"; // Hide loading message
+
+                if (data.error) {
+                    resultsDiv.innerHTML = `<p class="error">${data.error}</p>`;
+                } else if (data.length === 0) {
+                    resultsDiv.innerHTML = "<p class='no-results'>No courses found for the given search query.</p>";
+                } else {
+                    let resultsHTML = "";
+                    data.forEach(course => {
+                        // Generate star rating display
+                        const fullStars = Math.floor(course.rating);
+                        const halfStar = course.rating % 1 >= 0.5 ? 1 : 0;
+                        const emptyStars = 5 - fullStars - halfStar;
+
+                        let starHTML = '';
+                        for (let i = 0; i < fullStars; i++) {
+                            starHTML += '<i class="fas fa-star rating"></i>';
+                        }
+                        if (halfStar) {
+                            starHTML += '<i class="fas fa-star-half-alt rating"></i>';
+                        }
+                        for (let i = 0; i < emptyStars; i++) {
+                            starHTML += '<i class="far fa-star rating"></i>';
+                        }
+
+                        resultsHTML += `
+                            <div class="job-card">
+                                <div class="job-title">
+                                    <i class="fa fa-graduation-cap"></i>&nbsp; ${course.title}
+                                </div>
+                                <div class="course-details">
+                                    <span><i class="fa fa-clock"></i> Duration: ${course.duration}</span>
+                                    <span><i class="fa fa-star"></i> Rating: ${starHTML} (${course.total_reviews} reviews)</span>
+                                </div>
+                                <div class="course-additional-info">
+                                    <span><i class="fa fa-calendar"></i> Next Cohort: ${course.next_cohort}</span>
+                                </div>
+                                <p class="job-company">
+                                    <i class="fa fa-link"></i>&nbsp; <a href="${course.link}" target="_blank" style="color: #102A63; text-decoration: none;">View Course</a>
+                                </p>
+                            </div>`;
+                    });
+                    resultsDiv.innerHTML = resultsHTML;
+                }
+            })
+            .catch(error => {
+                loadingMessage.style.display = "none";
+                resultsDiv.innerHTML = `<p class="error">An error occurred while searching for courses. Please try again.</p>`;
+                console.error('Error:', error);
+            });
+        });
+    </script>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Recommendations</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/courses.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+   
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Praavinya Logo">
+            <div class="logo-text">
+                <h1>PRAAVINYA</h1>
+                <h2>Placement and Career Suite</h2>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="javascript:history.back()" class="back-link">Back</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('help') }}">Help</a></li>
+                <li>
+                    <img src="{{ url_for('static', filename='images/BV.png') }}" alt="BV" class="extra-logo">
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2 class="job-heading">Find Your Desired Course Here</h2>
+        <form id="searchForm">
+            <input type="text" id="searchInput" name="search_query" placeholder="Enter course name..." required>
+            <button type="submit">Search</button>
+        </form>
+        <div id="loadingMessage" class="loading-message" style="display: none;">
+            <i class="fas fa-spinner fa-spin"></i> 🔍 Searching for courses... Please wait! 🚀
+        </div>
+
+        <div id="results"></div>
+    </main>
+    <script>
+        document.getElementById("searchForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+            let query = document.getElementById("searchInput").value.trim();
+            let loadingMessage = document.getElementById("loadingMessage");
+            let resultsDiv = document.getElementById("results");
+
+            // Validate input
+            if (!query) {
+                resultsDiv.innerHTML = "<p class='error'>Please enter a course name to search.</p>";
+                return;
+            }
+
+            // Show loading message
+            resultsDiv.innerHTML = "";
+            loadingMessage.style.display = "flex";
+
+            fetch("/search_courses", {
+                method: "POST",
+                body: new URLSearchParams({ "search_query": query }),
+                headers: { "Content-Type": "application/x-www-form-urlencoded" }
+            })
+            .then(response => response.json())
+            .then(data => {
+                loadingMessage.style.display = "none"; // Hide loading message
+
+                if (data.error) {
+                    resultsDiv.innerHTML = `<p class="error">${data.error}</p>`;
+                } else if (data.length === 0) {
+                    resultsDiv.innerHTML = "<p class='no-results'>No courses found for the given search query.</p>";
+                } else {
+                    let resultsHTML = "";
+                    data.forEach(course => {
+                        // Clean up duration - remove the first part with numbers in parentheses
+                        const cleanedDuration = course.duration
+                            .replace(/^.*?\|\s*/, '')  // Remove everything before the first '|' including the '|'
+                            .replace(/^Duration:\s*/, '')  // Remove leading "Duration:"
+                            .trim();
+
+                        // Generate star rating display
+                        const fullStars = Math.floor(course.rating);
+                        const halfStar = course.rating % 1 >= 0.5 ? 1 : 0;
+                        const emptyStars = 5 - fullStars - halfStar;
+
+                        let starHTML = '';
+                        for (let i = 0; i < fullStars; i++) {
+                            starHTML += '<i class="fas fa-star rating"></i>';
+                        }
+                        if (halfStar) {
+                            starHTML += '<i class="fas fa-star-half-alt rating"></i>';
+                        }
+                        for (let i = 0; i < emptyStars; i++) {
+                            starHTML += '<i class="far fa-star rating"></i>';
+                        }
+
+                        resultsHTML += `
+                            <div class="job-card">
+                                <div class="job-title">
+                                    <i class="fa fa-graduation-cap"></i>${course.title}
+                                </div>
+                                <div class="course-info-detail">
+                                    <i class="fa fa-clock"></i>
+                                    <span>Duration: ${cleanedDuration || 'Duration not specified'}</span>
+                                </div>
+                                
+                                <a href="${course.link}" target="_blank" class="course-link">
+                                    <i class="fa fa-link"></i>&nbsp; View Course
+                                </a>
+                            </div>`;
+                    });
+                    resultsDiv.innerHTML = resultsHTML;
+                }
+            })
+            .catch(error => {
+                loadingMessage.style.display = "none";
+                resultsDiv.innerHTML = `<p class="error">An error occurred while searching for courses. Please try again.</p>`;
+                console.error('Error:', error);
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,214 @@
+/* General Styling */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(to bottom, #F0F8FF, #F0F8FF);
+    color: #333;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+    margin-right: 20px;
+}
+
+/* Header Styling */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background-color: transparent;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Space between logo and text */
+}
+
+.logo-container img {
+    width: 60px; /* Adjust size as needed */
+    height: auto;
+}
+
+.logo-text h1 {
+    font-size: 1.8rem; /* Large text for Praavinya */
+    font-weight: bold;
+    color: #102A63;
+    margin: 0;
+}
+
+.logo-text h2 {
+    font-size: 1rem; /* Smaller text for AI Resume Builder */
+    color: #102A63;
+    margin-top: 5px;
+}
+.job-heading {
+    /* Existing styles */
+    text-align: center; /* Add this line */
+}
+
+nav ul {
+    display: flex;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    align-items: center;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #102A63;
+    font-weight: bold;
+    font-size: 16px;
+    padding: 8px 12px;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    text-decoration: underline;
+}
+
+.extra-logo {
+    width: 50px; /* Same size as the main logo */
+    height: auto;
+}
+
+.main-title {
+    text-align: center;
+    font-size: 26px;
+    color: #102A63;
+    margin-bottom: 20px;
+}
+
+/* Search Bar */
+.search-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 30px 0;
+    margin-right: 20px;
+}
+
+#searchInput {
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-bottom: 0; /* Remove margin below the input */
+    margin-right: 10px; /* Add some space between input and button */
+    flex-grow: 1; /* Allow input to take up available space */
+    box-sizing: border-box;
+}
+
+#searchForm {
+    display: flex;
+    align-items: center; /* Center items horizontally */
+    width: 80%; /* Adjust width as needed */
+    max-width: 600px;
+    margin: 20px auto; /* Center the form on the page */
+}
+
+button {
+    padding: 12px 20px;
+    background-color: #102A63;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #1E3A8A;
+}
+
+/* Job Listings */
+#results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    justify-content: center;
+    padding: 20px;
+}
+
+.job-card {
+    background: #E6F0FA;
+    border: 2px solid #A3C1E2;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    text-align: left;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.job-card .job-title {
+    color: #102A63;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+    font-weight: bold; /* Changed to 'bold' */
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;  /* Prevents wrapping */
+}
+
+.job-card .job-title i {
+    margin-right: 8px;  /* Adds space between the icon and text */
+    flex-shrink: 0;      /* Prevents icon from shrinking */
+}
+
+.job-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0px 6px 8px rgba(0, 0, 0, 0.2);
+}
+
+.job-card h3 {
+    color: #102A63;
+    margin-bottom: 10px;
+}
+
+.job-card p {
+    margin: 5px 0;
+    font-size: 0.9rem;
+    color: #333;
+}
+
+
+.error {
+    color: red;
+    font-size: 18px;
+    text-align: center;
+}
+
+/* Loading message styling */
+.loading-message {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #102A63;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 15px 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    gap: 10px; /* Adds space between spinner and text */
+    white-space: nowrap; /* Prevents text from wrapping */
+}
+
+/* Spinner icon */
+.loading-message i {
+    font-size: 1.5rem;
+    color: #007BFF;
+}

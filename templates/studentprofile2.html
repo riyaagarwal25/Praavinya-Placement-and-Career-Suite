@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enter Additional Details - Praavinya</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/studentprofile.css') }}">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+    
+    <div class="container mt-5">
+        <h2 class="text-center">Enter Additional Details</h2>
+        <p class="required-info">
+            The details on this page are optional and can be filled or edited later if needed.
+        </p>
+
+        <!-- Display flash messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="alert alert-dismissible fade show mt-3" role="alert">
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }} alert-dismissible fade show">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                    
+                </div>
+            {% endif %}
+        {% endwith %}
+        
+        <form method="POST" action="{{ url_for('studentprofile2') }}" enctype="multipart/form-data">
+
+            <div class="row">
+                <!-- District -->
+                <div class="col-md-4 mb-3">
+                    <label for="district" class="form-label">District</label>
+                    <input type="text" name="district" class="form-control" id="district" 
+                           value="{{ student.district or '' }}">
+                </div>
+            
+                <!-- State -->
+                <div class="col-md-4 mb-3">
+                    <label for="state" class="form-label">State</label>
+                    <input type="text" name="state" class="form-control" id="state" 
+                           value="{{ student.state or '' }}">
+                </div>
+                
+                <!-- Pin Code -->
+                <div class="col-md-4 mb-3"> 
+                    <label for="pin_code" class="form-label">Pin Code</label>
+                    <input type="number" name="pin_code" class="form-control" id="pin_code" 
+                           value="{{ student.pin_code or ''}}" pattern="\d{6}" 
+                           title="Pin code must be exactly 6 digits">
+                </div>
+            </div>
+            
+
+            <!-- Personal Information -->
+            <div class="row">
+                <!-- Aadhar Number -->
+                <div class="col-md-4 mb-3">
+                    <label for="aadhar_number" class="form-label">Aadhar Number</label>
+                    <input type="text" name="aadhar_number" class="form-control" id="aadhar_number" 
+                           value="{{ student.aadhar_number or '' }}" 
+                           pattern="[0-9 ]{12,14}" 
+                           title="Aadhar number must be 12 digits (spaces allowed)">
+                </div>
+            
+                <!-- PAN Number -->
+                <div class="col-md-4 mb-3">
+                    <label for="pan_number" class="form-label">PAN Number</label>
+                    <input type="text" name="pan_number" class="form-control" id="pan_number" 
+                           value="{{ student.pan_number or '' }}" 
+                           pattern="[A-Z0-9]{10}" 
+                           title="PAN number must be 10 characters (uppercase letters & numbers)">
+                </div>
+
+                <!-- Passport Number (Centered if Only One Field) -->
+                <div class="col-md-4 mb-3">
+                    <label for="passport_number" class="form-label">Passport Number</label>
+                    <input type="text" name="passport_number" class="form-control" id="passport_number" 
+                           value="{{ student.passport_number or '' }}" 
+                           pattern="[A-Za-z0-9]+" 
+                           title="Passport number must be alphanumeric">
+                </div>
+            </div>
+            
+
+            <div class="row">
+                <!-- WhatsApp Number -->
+                <div class="col-md-4 mb-3">
+                    <label for="whatsapp_no" class="form-label">WhatsApp Number</label>
+                    <input type="tel" name="whatsapp_no" class="form-control" id="whatsapp_no" 
+                           value="{{ student.whatsapp_no or '' }}">
+                </div>
+            
+                <!-- Personal Email -->
+                <div class="col-md-4 mb-3">
+                    <label for="personal_email" class="form-label">Personal Email</label>
+                    <input type="email" name="personal_email" class="form-control" id="personal_email" 
+                           value="{{ student.personal_email or '' }}">
+                </div>
+            
+                <!-- Date of Birth -->
+                <div class="col-md-4 mb-3">
+                    <label for="dob" class="form-label">Date of Birth</label>
+                    <input type="date" name="dob" class="form-control" id="dob"
+                           value="{{ student.dob if student.dob else '' }}" 
+                           min="{{ (current_year - 25)|string + '-01-01' }}"
+                           max="{{ current_date }}"
+                           title="Date of Birth must be within the last 25 years">
+                </div>
+            </div>
+            
+            <div class="row">
+                <!-- Parent's Contact -->
+                <div class="col-md-6 mb-3">
+                    <label for="parents_contact" class="form-label">Parent's Contact</label>
+                    <input type="tel" name="parents_contact" class="form-control" id="parents_contact" 
+                           value="{{ student.parents_contact or '' }}">
+                </div>
+            
+                <!-- Landline Number -->
+                <div class="col-md-6 mb-3">
+                    <label for="landline_no" class="form-label">Landline Number</label>
+                    <input type="tel" name="landline_no" class="form-control" id="landline_no" 
+                           value="{{ student.landline_no or '' }}">
+                </div>
+            </div>
+            
+            <!-- Semester GPA -->
+            <h4 class="mt-4">Semester GPA</h4>
+            <div class="row">
+                {% for i in range(1, 9) %}
+                    <div class="col-md-3 mb-3"> <!-- 3 columns per row (4 items per row) -->
+                        <label for="sgpa_{{ i }}" class="form-label">SGPA {{ i }}</label>
+                        <input type="number" name="sgpa_{{ i }}" class="form-control" value="{{ sgpa_values['sgpa_' ~ i] }}">
+                    </div>
+                    {% if i % 4 == 0 %}
+                        </div><div class="row"> <!-- Close and open a new row after every 4 inputs -->
+                    {% endif %}
+                {% endfor %}
+            </div>
+
+            <!-- CGPA -->
+            <div class="mb-3">
+                <label for="cgpa" class="form-label">CGPA</label>
+                <input type="number" name="cgpa" class="form-control" id="cgpa" value="{{ student.cgpa or ''}}" >
+            </div>
+
+            <!-- Academic Details -->
+            <h4 class="mt-4">Academic Details</h4>
+            {% for i in ['x', 'xii'] %}
+                <div class="row">
+                    <h5 class="mt-3">{{ i.upper() }} Details</h5>
+
+                    <div class="col-md-3 mb-3">
+                        <label>{{ i.upper() }} Total Marks</label>
+                        <input type="number" name="{{ i }}_total_marks" class="form-control" value="{{ academic_values[i ~ '_total_marks'] }}">
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <label>{{ i.upper() }} Marks Obtained</label>
+                        <input type="number" name="{{ i }}_marks_obtained" class="form-control" value="{{ academic_values[i ~ '_marks_obtained'] }}">
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <label>{{ i.upper() }} Percentage (without '%')</label>
+                        <input type="number" name="{{ i }}_percentage" class="form-control" value="{{ academic_values[i ~ '_percentage'] or ''}}">
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <label>{{ i.upper() }} Year of Passing</label>
+                        <input type="number" name="{{ i }}_year_of_passing" class="form-control" value="{{ academic_values[i ~ '_year_of_passing'] }}">
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label>{{ i.upper() }} Board</label>
+                        <input type="text" name="{{ i }}_board" class="form-control" value="{{ academic_values[i ~ '_board'] or ''}}">
+                    </div>
+                </div>
+            {% endfor %}
+           
+            
+
+            <!-- Internships and Placements -->
+            <h4 class="mt-4">Internship & Placement Details</h4>
+            <div class="d-flex flex-column mb-4">
+                {% for type in ['two_months', 'six_months', 'full_time'] %}
+                    <div class="mb-2">
+                        <label>
+                            <input type="checkbox" id="{{ type }}_internship" name="{{ type }}_internship"
+                                {% if internship_values[type ~ '_internship'] %}checked{% endif %}
+                                onchange="toggleInternshipFields('{{ type }}')">
+                            {{ type.replace('_', ' ').title() }} Internship
+                        </label>
+                    </div>
+
+                    <!-- Internship Details - Hidden Initially -->
+                    <div id="{{ type }}_internship_fields" style="display: none;">
+                        <div class="mb-3">
+                            <label>Company Name</label>
+                            <input type="text" name="{{ type }}_internship_company" class="form-control"
+                                value="{{ internship_values[type ~ '_internship_company'] }}">
+                        </div>
+                        <div class="mb-3">
+                            <label>Stipend/Package</label>
+                            <input type="text" name="{{ type }}_internship_stipend" class="form-control"
+                                value="{{ internship_values[type ~ '_internship_stipend'] or '' }}">
+                        </div>        
+                        <div class="mb-3">
+                            <label>{{ type.replace('_', ' ').title() }} Internship Document</label>
+                            <input type="file" name="{{ type }}_internship_document" class="form-control" accept=".pdf">
+                        </div>                
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="d-grid gap-2 d-md-flex justify-content-md-center mt-3">
+                <button type="submit" class="btn btn-primary">Save & Submit</button>
+                <a href="{{ url_for('homepage') }}" class="btn btn-secondary">Skip for Now</a>
+
+            </div>
+        </form>
+              
+    </div>
+    <script>
+        function toggleInternshipFields(type) {
+            let checkbox = document.getElementById(type + "_internship");
+            let fieldsDiv = document.getElementById(type + "_internship_fields");
+            fieldsDiv.style.display = checkbox.checked ? "block" : "none";
+        }
+    
+        // Ensure fields stay visible on page reload if checked
+        document.addEventListener("DOMContentLoaded", function () {
+            ['two_months', 'six_months', 'full_time'].forEach(function(type) {
+                toggleInternshipFields(type);
+            });
+        });
+    </script>
+    
+    <script>
+        function validateForm() {
+    let pinCode = document.getElementById('pin_code').value;
+    if (!/^[0-9]{6}$/.test(pinCode)) {
+        alert('Pin code must be exactly 6 digits');
+        return false;
+    }
+
+    let aadhar = document.getElementById('aadhar_number').value;
+    if (!/^[0-9 ]{12,14}$/.test(aadhar)) {
+        alert('Aadhar number must be 12 digits (spaces allowed)');
+        return false;
+    }
+
+    let cgpa = document.getElementById('cgpa').value;
+    if (cgpa) {
+        let cgpaValue = parseFloat(cgpa);
+        if (isNaN(cgpaValue) || cgpaValue < 1 || cgpaValue > 10) {
+            alert('CGPA must be a valid number between 1 and 10');
+            return false;
+        }
+    }
+
+    for (let i = 1; i <= 8; i++) {
+        let sgpaInput = document.querySelector(`[name=sgpa_${i}]`);
+        if (sgpaInput && sgpaInput.value) {
+            let sgpaValue = parseFloat(sgpaInput.value);
+            if (isNaN(sgpaValue) || sgpaValue < 1 || sgpaValue > 10) {
+                alert(`SGPA ${i} must be a valid number between 1 and 10`);
+                return false;
+            }
+        }
+    }
+
+    return true;
+}      
+        // Function to toggle visibility of internship fields
+        function toggleInternshipFields(type) {
+            let checkbox = document.getElementById(type + "_internship");
+            let fieldsDiv = document.getElementById(type + "_internship_fields");
+            
+            if (checkbox.checked) {
+                fieldsDiv.style.display = "block";
+            } else {
+                fieldsDiv.style.display = "none";
+            }
+        }
+
+        // Run this function on page load to show/hide fields based on saved values
+        document.addEventListener("DOMContentLoaded", function () {
+            ["two_months", "six_months", "full_time"].forEach(function(type) {
+                toggleInternshipFields(type);
+            });
+        });        
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const dobInput = document.getElementById("dob");
+    
+            // Create a warning message
+            let dobWarning = document.createElement("div");
+            dobWarning.style.color = "red";
+            dobWarning.style.marginTop = "5px";
+            dobWarning.style.display = "none"; // Initially hidden
+            dobWarning.textContent = "Age must be between 16 and 25 years.";
+            
+            // Append the warning message after the input field
+            dobInput.parentNode.appendChild(dobWarning);
+    
+            // Get today's date
+            const today = new Date().toISOString().split("T")[0];
+    
+            // Get min and max allowed date based on age
+            const maxYear = new Date();
+            maxYear.setFullYear(maxYear.getFullYear() - 16);
+            const minYear = new Date();
+            minYear.setFullYear(minYear.getFullYear() - 25);
+    
+            const maxDate = maxYear.toISOString().split("T")[0]; // 16 years ago
+            const minDate = minYear.toISOString().split("T")[0]; // 25 years ago
+    
+            // Set attributes dynamically
+            dobInput.setAttribute("max", maxDate);
+            dobInput.setAttribute("min", minDate);
+    
+            // Set default value if empty
+            if (!dobInput.value) {
+                dobInput.value = maxDate; // Default to max age limit (16 years ago)
+            }
+    
+            // Validation function
+            function validateDOB() {
+                const dobValue = dobInput.value;
+                if (dobValue < minDate || dobValue > maxDate) {
+                    dobWarning.style.display = "block"; // Show error
+                    dobInput.scrollIntoView({ behavior: "smooth", block: "center" }); // Scroll to DOB field
+                    return false;
+                } else {
+                    dobWarning.style.display = "none"; // Hide error if valid
+                    return true;
+                }
+            }
+    
+            // On form submission, validate DOB
+            document.querySelector("form").addEventListener("submit", function (event) {
+                if (!validateDOB()) {
+                    event.preventDefault(); // Prevent form submission
+                }
+            });
+    
+            // Live validation when changing DOB
+            dobInput.addEventListener("input", validateDOB);
+        });
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+    const phoneInput = document.getElementById("phone_no");
+    const whatsappInput = document.getElementById("whatsapp_no");
+    const parentsInput = document.getElementById("parents_contact");
+    const cgpaInput = document.getElementById("cgpa");
+    const sgpaInputs = document.querySelectorAll("[name^='sgpa_']");
+
+    function validatePhoneNumber(inputField) {
+        let errorDiv = inputField.nextElementSibling;
+        if (!errorDiv || !errorDiv.classList.contains("invalid-feedback")) {
+            errorDiv = document.createElement("div");
+            errorDiv.classList.add("invalid-feedback");
+            inputField.parentNode.appendChild(errorDiv);
+        }
+
+        const phonePattern = /^[6-9]\d{9}$/; // Ensures 10 digits and starts with 6-9
+        if (inputField.value && !phonePattern.test(inputField.value)) {
+            inputField.classList.add("is-invalid");
+            errorDiv.textContent = "Please enter a valid 10-digit phone number.";
+            return false;
+        } else {
+            inputField.classList.remove("is-invalid");
+            errorDiv.textContent = "";
+            return true;
+        }
+    }
+
+    function validateCgpaSgpa(inputField) {
+        let errorDiv = inputField.nextElementSibling;
+        if (!errorDiv || !errorDiv.classList.contains("invalid-feedback")) {
+            errorDiv = document.createElement("div");
+            errorDiv.classList.add("invalid-feedback");
+            inputField.parentNode.appendChild(errorDiv);
+        }
+
+        const value = parseFloat(inputField.value);
+        if (inputField.value && (isNaN(value) || value < 1 || value > 10)) {
+            inputField.classList.add("is-invalid");
+            errorDiv.textContent = "Value must be between 1 and 10.";
+            return false;
+        } else {
+            inputField.classList.remove("is-invalid");
+            errorDiv.textContent = "";
+            return true;
+        }
+    }
+
+    // Validate on input
+    [phoneInput, whatsappInput, parentsInput].forEach(input => {
+        if (input) {
+            input.addEventListener("input", function () {
+                validatePhoneNumber(input);
+            });
+        }
+    });
+
+    if (cgpaInput) {
+        cgpaInput.addEventListener("input", function () {
+            validateCgpaSgpa(cgpaInput);
+        });
+    }
+
+    sgpaInputs.forEach(input => {
+        input.addEventListener("input", function () {
+            validateCgpaSgpa(input);
+        });
+    });
+
+    // Validate on form submission
+    document.querySelector("form").addEventListener("submit", function (event) {
+        let valid = true;
+
+        [phoneInput, whatsappInput, parentsInput].forEach(input => {
+            if (input && !validatePhoneNumber(input)) {
+                valid = false;
+            }
+        });
+
+        if (cgpaInput && !validateCgpaSgpa(cgpaInput)) {
+            valid = false;
+        }
+
+        sgpaInputs.forEach(input => {
+            if (!validateCgpaSgpa(input)) {
+                valid = false;
+            }
+        });
+
+        if (!valid) {
+            event.preventDefault(); // Prevent form submission
+        }
+    });
+});
+
+    </script>
+    
+
+</body>
+</html>

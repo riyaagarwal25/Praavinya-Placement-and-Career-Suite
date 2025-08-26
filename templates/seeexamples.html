@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>See Examples - Praavinya</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/seeexamples.css') }}">
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Praavinya Logo">
+                <div class="logo-text">
+                    <h1>PRAAVINYA</h1>
+                    <h2>Placement and Career Suite</h2>
+                </div>
+            </div>
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('homepage') }}">Back</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('help') }}">Help</a></li>
+                <li>
+                    <img src="{{ url_for('static', filename='images/BV.png') }}" alt="BV" class="extra-logo">
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="templates-section">
+            <h2>Explore Our Resume Templates</h2>
+            <div class="templates-container">
+                <!-- Template 1 -->
+                <div class="template-card">
+                    <img src="{{ url_for('static', filename='images/template1.png') }}" alt="Elegant Classic">
+                    <p><strong>Elegant Classic</strong></p>
+                    <p>A timeless design with a balanced layout for all professions.</p>
+                </div>
+                <!-- Template 2 -->
+                <div class="template-card">
+                    <img src="{{ url_for('static', filename='images/template2.png') }}" alt="Professional Edge">
+                    <p><strong>Professional Edge</strong></p>
+                    <p>A modern layout highlighting your expertise and skills.</p>
+                </div>
+                <!-- Template 3 -->
+                <div class="template-card">
+                    <img src="{{ url_for('static', filename='images/template3.png') }}" alt="Modern Minimalist">
+                    <p><strong>Modern Minimalist</strong></p>
+                    <p>Sleek and simple, perfect for showcasing your creativity.</p>
+                </div>
+                <!-- Template 4 -->
+                <div class="template-card">
+                    <img src="{{ url_for('static', filename='images/template4.png') }}" alt="Sophisticated Sidebar">
+                    <p><strong>Sophisticated Sidebar</strong></p>
+                    <p>A unique design with a sidebar for better readability.</p>
+                </div>
+                <!-- Template 5 -->
+                <div class="template-card">
+                    <img src="{{ url_for('static', filename='images/template5.png') }}" alt="Template 5">
+                    <p><strong>Corporate Vision</strong></p>
+                    <p>A modern and professional design suitable for corporate jobs. Clean and sleek layout.</p>
+                </div>
+                <!-- Template 6 -->
+                <div class="template-card">
+                    <img src="{{ url_for('static', filename='images/template6.png') }}" alt="Template 6">
+                    <p><strong>Fresh Start</strong></p>
+                    <p>Simple yet elegant template for freshers or those looking for a straightforward layout.</p>
+                </div>
+                <!-- Template 7 -->
+                <div class="template-card">
+                    <img src="{{ url_for('static', filename='images/template7.png') }}" alt="Template 7">
+                    <p><strong>Creative Spark</strong></p>
+                    <p>Functional design with clear sections, ensuring an organized resume for any industry.</p>
+                </div>
+                <!-- Template 8 -->
+                <div class="template-card">
+                    <img src="{{ url_for('static', filename='images/template8.png') }}" alt="Template 8">
+                    <p><strong>Tech Savvy</strong></p>
+                    <p>Easy-to-read layout for those seeking to stand out. Best for professionals in tech and creative fields.</p>
+                </div>
+            </div>
+        </section>
+    </body>
+</html>

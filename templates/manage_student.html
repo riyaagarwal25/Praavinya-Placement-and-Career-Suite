@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Students - Admin Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/manage_staff.css') }}">
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Praavinya Logo">
+                <div class="logo-text">
+                    <h1>PRAAVINYA</h1>
+                    <h2>Placement and Career Suite</h2>
+                </div>
+            </div>
+        <nav>
+            <ul>
+                <li><a href="javascript:history.back()" class="back-link">Back</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('help') }}">Help</a></li>
+                <li><a href="{{ url_for('logout') }}">Logout</a></li>
+                <li>
+                    <img src="{{ url_for('static', filename='images/BV.png') }}" alt="BV" class="extra-logo">
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="hero-section">
+        <h2>Manage Students</h2>
+        <p>Use the sections below to manage students: add, view, edit, or delete student details.</p>
+    </div>
+
+    <div class="container">
+        <!-- Add Student Section -->
+        <section class="feature" id="add-student">
+            <h3>Add Student</h3>
+            
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <div class="alert alert-danger">
+                        {{ messages[0] }}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <form action="{{ url_for('add_student') }}" method="POST" id="add-student-form">
+                <label for="student_id">Student ID:</label>
+                <input type="text" id="student_id" name="student_id" placeholder="Enter Student ID" required>
+
+                <label for="student_name">Full Name</label>
+                <input type="text" id="student_name" name="student_name" placeholder="Full Name" required>
+            
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="e.g., example_123@banasthali.in" required>
+            
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Password" required>
+            
+                <button type="submit" id="add-student-btn" class="btn">Add Student</button>
+            </form>
+        </section>
+
+        <!-- View/Edit Students Section -->
+        <section class="feature" id="view-students">
+            <h3>View, Edit, or Delete Students</h3>
+            <p>Click below to view or edit details of existing students.</p>
+            <a href="{{ url_for('view_students') }}" class="btn">View/Edit Students</a>
+        </section>
+    </div>
+
+    <script>
+        // Reset form on page load
+        window.onload = function() {
+            document.getElementById("add-student-form").reset();
+        };
+
+        // JavaScript for email validation
+        document.addEventListener('DOMContentLoaded', () => {
+            const emailInput = document.getElementById('email');
+            const addStudentBtn = document.getElementById('add-student-btn');
+            const form = document.getElementById('add-student-form');
+            
+            const studentEmailRegex = /^[a-zA-Z0-9._%+-]+_[a-zA-Z0-9]+@banasthali\.in$/; // Email with underscore
+            const staffEmailRegex = /^[a-zA-Z0-9._%+-]+@banasthali\.in$/; // Email without underscore
+
+            emailInput.addEventListener('input', () => {
+                const email = emailInput.value.trim();
+
+                // Enable Add Student button for student or staff based on email validation
+                if (studentEmailRegex.test(email)) {
+                    addStudentBtn.disabled = false;
+                    addStudentBtn.classList.remove('disabled');
+                } else if (staffEmailRegex.test(email)) {
+                    addStudentBtn.disabled = true;
+                    addStudentBtn.classList.add('disabled');
+                } else {
+                    addStudentBtn.disabled = true;
+                    addStudentBtn.classList.add('disabled');
+                }
+            });
+
+            // Disable submit if email doesn't meet the criteria
+            form.addEventListener('submit', (event) => {
+                const email = emailInput.value.trim();
+                if (!studentEmailRegex.test(email)) {
+                    event.preventDefault();
+                    alert("Please enter a valid student email address that includes an underscore ('_') before '@banasthali.in'.");
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

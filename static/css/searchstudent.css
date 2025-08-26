@@ -1,0 +1,255 @@
+/* Basic reset */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+     background: linear-gradient(to bottom, #F0F8FF, #E6ECF5);
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+p{
+    margin-left: -40px;
+}
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background-color: transparent;
+    flex-wrap: nowrap; /* Prevent wrapping */
+}
+
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Space between logo and text */
+}
+
+.logo-container img {
+    width: 50px; /* Adjust size as needed */
+    height: auto;
+}
+
+.logo-text h1 {
+    font-size: 1.6rem; /* Large text for Praavinya */
+    font-weight: bold;
+    color: #102A63;
+    margin: 0;
+}
+
+.logo-text h2 {
+    font-size: 1rem; /* Smaller text for AI Resume Builder */
+    color: #102A63;
+    margin-top: 5px;
+}
+
+
+/* Navigation */
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Adds consistent spacing */
+}
+
+nav ul li {
+    display: flex;
+    align-items: center;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #102A63;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    text-decoration: underline;
+}
+
+/* Extra Logo */
+.extra-logo {
+    width: 50px; /* Ensures uniformity */
+    height: 50px; /* Keeps it square */
+    object-fit: contain; /* Ensures proper scaling */
+}
+
+
+/* Side Panel */
+.side-panel {
+    position: absolute;
+    top: 80px; /* Below the header */
+    left: 0;
+    width: 280px; /* Slightly wider to accommodate search forms */
+    height: calc(100vh - 50px); /* Subtract header and footer height */
+    background-color: #102A63;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.40);
+    padding: 10px;
+    z-index: 1;
+    overflow-y: auto;
+    font-size: 12px; 
+    line-height: 1.5;
+    border-radius: 10px 10px 0px 0px;
+}
+.side-panel h2 {
+    margin-top: 0;
+    color: white;
+    
+}
+
+.side-panel h3 {
+    margin-top: 0;
+    font-size: 20px;
+    color: white;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 10px;
+}
+
+.side-panel form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.side-panel label {
+    font-size: 14px;
+    font-weight: bold;
+    color: white;
+}
+
+.side-panel input[type="text"],
+.side-panel select {
+    width: 80%; /* Compact width */
+    padding: 4px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+    background-color: #fff;
+    color: #333;
+}
+
+/* Group search and refresh buttons */
+.side-panel .button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.side-panel button {
+    flex: 1; /* Make both buttons take equal width */
+    max-width: 105px;
+    padding: 8px;
+    background-color: white;
+    color: black;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    text-align: center;
+}
+
+.side-panel button:hover {
+    background-color: #afaeaf; /* Hover effect */
+}
+
+/* Main Content */
+.main-container {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    margin-top: 20px;
+    margin-left: 320px; /* Adjust for side panel width */
+    padding: 20px;
+    min-height: calc(100vh - 100px);
+}
+
+.content-area {
+    flex-grow: 1;
+    padding: 20px;
+    padding-bottom: 80px;
+}
+
+/* Search Results */
+#search-results {
+    margin-top: 20px;
+}
+
+table {
+    width: 80%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    margin-left: -40px;
+}
+
+table th,
+table td {
+    border: 1px solid black;
+    padding: 10px;
+    text-align: left;
+}
+
+table th {
+    background-color: #102A63;
+    color: white;
+}
+
+/* Download CSV Button */
+.download-btn-container {
+    margin-top: -70px;
+    margin-left: -40px;
+}
+
+.btn-download-csv {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #102A63;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.btn-download-csv:hover {
+    background-color: #2E5AA3;
+}
+
+/* Footer */
+footer {
+    background-color: #102A63;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+    margin-top: auto;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    header nav ul {
+        display: none;
+    }
+
+    .main-container {
+        margin-left: 0;
+        padding-left: 0;
+    }
+
+    .side-panel {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 10px;
+    }
+}

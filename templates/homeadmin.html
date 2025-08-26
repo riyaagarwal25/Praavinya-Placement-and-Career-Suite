@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal - Praavinya</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/homeadmin.css') }}">
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Praavinya Logo">
+                <div class="logo-text">
+                    <h1>PRAAVINYA</h1>
+                    <h2>Placement and Career Suite</h2>
+                </div>
+            </div>
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('homeadmin') }}">Home</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('help') }}">Help</a></li>
+                <li><a href="{{ url_for('logout') }}">Logout</a></li>
+                <li>
+                    <img src="{{ url_for('static', filename='images/BV.png') }}" alt="BV" class="extra-logo">
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="hero-section">
+        <!-- Display Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div id="messages">
+                    {% for category, message in messages %}
+                        <p class="alert {{ category }}">{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <div class="hero-content">
+            <h2>Welcome, Admin!</h2>
+            <p>Manage system settings, students, and staff efficiently through the Admin Portal.</p>
+        </div>
+    </div>
+    <div class="wrapper">
+        <div class="container">
+            <section class="feature" id="system-settings">
+                <h3>Manage System Settings</h3>
+                <p>Configure global settings for the platform.</p>
+                <a href="{{ url_for('managesystemsettings') }}" class="btn">Manage System Settings</a>
+            </section>
+    
+            <section class="feature" id="manage-student">
+                <h3>Manage Students</h3>
+                <p>View, edit, and manage student profiles and records.</p>
+                <a href="{{ url_for('manage_students') }}" class="btn">Manage Students</a>
+            </section>
+    
+            <section class="feature" id="manage-staff">
+                <h3>Manage Staff</h3>
+                <p>View and manage staff profiles and access permissions.</p>
+                <a href="{{ url_for('manage_staff') }}" class="btn">Manage Staff</a>
+            </section>
+        </div>
+    </div>
+    
+
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2025 Praavinya. All Rights Reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

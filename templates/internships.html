@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internship Recommendations</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/internships.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">    
+
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Praavinya Logo">
+                <div class="logo-text">
+                    <h1>PRAAVINYA</h1>
+                    <h2>Placement and Career Suite</h2>
+                </div>
+            </div>
+        <nav>
+            <ul>
+                <li><a href="javascript:history.back()" class="back-link">Back</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('help') }}">Help</a></li>
+                <li>
+                    <img src="{{ url_for('static', filename='images/BV.png') }}" alt="BV" class="extra-logo">
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2 class="job-heading">Find Your Dream Internship Here</h2> <!-- Catchy Heading -->
+        <form id="searchForm">
+            <input type="text" id="searchInput" name="search_query" placeholder="Enter internship role...">
+            <button type="submit">Search</button>
+        </form>
+
+        <!-- Loading message with spinner -->
+        <div id="loadingMessage" class="loading-message" style="display: none;">
+            <i class="fas fa-spinner fa-spin"></i> 🔍 Searching for internships... Please wait! 🚀
+        </div>
+
+        <div id="results"></div>
+    </main>
+    <script>
+        document.getElementById("searchForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+            let query = document.getElementById("searchInput").value;
+            let resultsDiv = document.getElementById("results");
+            let loadingDiv = document.getElementById("loadingMessage");
+
+            // Show loading message and hide results
+            loadingDiv.style.display = "block";
+            resultsDiv.innerHTML = "";
+
+            fetch("/search_internships", {
+                method: "POST",
+                body: new URLSearchParams({ "search_query": query }),
+                headers: { "Content-Type": "application/x-www-form-urlencoded" }
+            })
+            .then(response => response.json())
+            .then(data => {
+                // Hide loading message
+                loadingDiv.style.display = "none";
+
+                if (data.error) {
+                    resultsDiv.innerHTML = `<p>${data.error}</p>`;
+                } else {
+                    resultsDiv.innerHTML = data.map(job => `
+                        <div class="job-card">
+                            <div class="job-title">
+                                <i class="fa fa-briefcase"></i>&nbsp; ${job[0]}
+                            </div>
+                            <p class="job-company">
+                                <i class="fa fa-building"></i>&nbsp; ${job[1]}
+                            </p>
+                            <p class="job-location">
+                                <i class="fa fa-map-marker"></i>&nbsp; ${job[2]}
+                            </p>
+                            <a href="${job[3]}" class="job-link" target="_blank">
+                                <i class="fa fa-external-link"></i>&nbsp; View Job Details
+                            </a>
+                        </div>
+                    `).join("");
+                }
+            })
+            .catch(error => {
+                loadingDiv.style.display = "none";
+                resultsDiv.innerHTML = `<p>Error fetching data. Please try again.</p>`;
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Resume Template</title>
+    <!-- Link to the CSS file -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/template3.css') }}">
+    <!-- Add jsPDF and html2canvas CDN links -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+
+            document.getElementById("addExperienceSubsection").addEventListener("click", () => {
+                addExperienceSubsection();
+            });
+
+            function addExperienceSubsection() {
+                const experienceSection = document.getElementById("experienceSection");
+                const tempId = "temp-exp-" + Date.now();
+
+                const experienceDiv = document.createElement("div");
+                experienceDiv.className = "subsection";
+                experienceDiv.setAttribute("data-id", tempId);
+
+                experienceDiv.innerHTML = `
+                    <label>Role:</label>
+                    <input type="text" class="exp-role" placeholder="Enter your Role, e.g. Technology Intern">
+                    <label>Company:</label>
+                    <input type="text" class="exp-company" placeholder="Enter the Company Name">
+                    <label>Start Date:</label>
+                    <input type="text" class="exp-start" placeholder="Start Month, Year, e.g. June, 2024">
+                    <label>End Date:</label>
+                    <input type="text" class="exp-end" placeholder="End Month, Year, e.g. November, 2024 OR Present">
+                    <label>Description:</label>
+                    <ul class="exp-description-list"></ul>
+                    <button type="button" class="add-point">+ Add Point</button>
+                    <div style="margin-top: 26px; display: flex; gap: 5px;">
+                        <button type="button" class="commit-button">Commit Changes</button>
+                        <button type="button" class="remove-subsection">Remove</button>
+                    </div>
+                `;
+
+                experienceSection.appendChild(experienceDiv);
+
+                const previewContainer = document.getElementById("dynamicExperiencePreview");
+                const previewDiv = document.createElement("div");
+                previewDiv.className = "preview-subsection";
+                previewDiv.id = "preview-" + tempId;
+                previewDiv.innerHTML = `
+                    <div class="subsection-header">
+                        <div class="experience-details">
+                            <h4 class="job-title"><b><span class="preview-role">Role</span> at <span class="preview-company">Company</span></b></h4>
+                            <span class="preview-dates">Start Date - End Date</span>
+                            <ul class="preview-points"></ul>
+                        </div>
+                    </div>
+                `;
+                previewContainer.appendChild(previewDiv);
+
+                const pointList = experienceDiv.querySelector(".exp-description-list");
+                addDescriptionPoint(pointList, "", tempId, "experience");
+
+                experienceDiv.querySelector(".add-point").addEventListener("click", () => {
+                    addDescriptionPoint(pointList, "", tempId, "experience");
+                    updatePreview();
+                });
+
+                experienceDiv.querySelector(".remove-subsection").addEventListener("click", () => {
+                    experienceDiv.remove();
+                    document.getElementById("preview-" + tempId).remove();
+                    updatePreview();
+                });
+
+                experienceDiv.querySelectorAll("input").forEach(input => {
+                    input.addEventListener("input", updatePreview);
+                });
+
+                updatePreview();
+            }
+
+
+
+            function addDescriptionPoint(descriptionList, pointText, previewId, sectionType = "experience") {
+                const listItem = document.createElement("li");
+                listItem.className = "description-item";
+                listItem.innerHTML = `
+                    <input type="text" value="${pointText}" class="desc-point" placeholder="Enter a point.. ">
+                    <button type="button" class="remove-point">✖</button>
+                `;
+                descriptionList.appendChild(listItem);
+
+                listItem.querySelector(".remove-point").addEventListener("click", () => {
+                    listItem.remove();
+                    updatePreview();
+                });
+
+                listItem.querySelector(".desc-point").addEventListener("input", updatePreview);
+            }
+
+
+
+
+
+
+            document.getElementById("addEducationSubsection").addEventListener("click", () => {
+                addEducationSubsection();
+            });
+
+            function addEducationSubsection() {
+                const educationSection = document.getElementById("educationSection");
+                const tempId = "education-temp-" + Date.now();
+
+                const educationDiv = document.createElement("div");
+                educationDiv.className = "subsection";
+                educationDiv.setAttribute("data-id", tempId);
+
+                educationDiv.innerHTML = `
+                    <label>Degree:</label>
+                    <input type="text" class="edu-degree" placeholder="e.g. B.Tech">
+                    <label>Field of Study:</label>
+                    <input type="text" class="edu-field" placeholder="e.g. Computer Science">
+                    <label>Institution:</label>
+                    <input type="text" class="edu-institution" placeholder="e.g. Banasthali Vidyapith">
+                    <label>Start Date:</label>
+                    <input type="text" class="edu-start">
+                    <label>End Date:</label>
+                    <input type="text" class="edu-end">
+                    <label>CGPA:</label>
+                    <input type="text" class="edu-cgpa" placeholder="e.g. 8.5">
+                    <label>Description:</label>
+                    <ul class="edu-description-list"></ul>
+                    <button type="button" class="add-point">+ Add Point</button>
+                    <div style="margin-top: 26px; display: flex; gap: 5px;">
+                        <button type="button" class="commit-button">Commit Changes</button>
+                        <button type="button" class="remove-subsection">Remove</button>
+                    </div>
+                `;
+
+                educationSection.appendChild(educationDiv);
+
+                const previewContainer = document.getElementById("dynamicEducationPreview");
+                const previewDiv = document.createElement("div");
+                previewDiv.className = "preview-subsection";
+                previewDiv.id = "preview-" + tempId;
+                previewDiv.innerHTML = `
+                    <div class="subsection-header">
+                        <div class="education-details">
+                            <h4 class="preview-degree"><b>Degree (Field), Institution</b></h4>
+                            <span class="preview-edu-dates">Start Date - End Date</span>
+                            <p class="preview-cgpa">CGPA:</p>
+                            <ul class="preview-edu-description"></ul>
+                        </div>
+                    </div>
+                `;
+                previewContainer.appendChild(previewDiv);
+
+                const pointList = educationDiv.querySelector(".edu-description-list");
+                addDescriptionPoint(pointList, "", tempId, "education");
+
+                educationDiv.querySelector(".add-point").addEventListener("click", () => {
+                    addDescriptionPoint(pointList, "", tempId, "education");
+                    updatePreview();
+                });
+
+                educationDiv.querySelector(".remove-subsection").addEventListener("click", () => {
+                    educationDiv.remove();
+                    document.getElementById("preview-" + tempId).remove();
+                    updatePreview();
+                });
+
+                educationDiv.querySelectorAll("input").forEach(input => {
+                    input.addEventListener("input", updatePreview);
+                });
+
+                updatePreview();
+            }
+
+
+
+
+            // Function to commit new experience to the database
+            async function commitExperience(expDiv) {
+                try {
+                    const studentId = await fetchStudentId(); // Get student ID from session
+
+                    const experienceData = {
+                        student_id: studentId,
+                        role: expDiv.querySelector(".exp-role").value,
+                        company_name: expDiv.querySelector(".exp-company").value,
+                        start_date: expDiv.querySelector(".exp-start").value,
+                        end_date: expDiv.querySelector(".exp-end").value,
+                        description: [...expDiv.querySelectorAll(".exp-description")].map(input => input.value)
+                    };
+
+                    console.log("Sending experience data:", experienceData); // Debugging
+
+                    const response = await fetch("/add_experiences", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(experienceData)
+                    });
+
+                    const result = await response.json();
+                    if (response.ok) {
+                        alert("Experience added successfully!");
+                    } else {
+                        alert("Error adding experience: " + result.error);
+                    }
+                } catch (error) {
+                    console.error("❌ Error committing experience:", error);
+                    alert("Error adding experience. Check console for details.");
+                }
+            }
+
+            // Function to commit new education to the database
+            async function commitEducation(eduDiv) {
+                try {
+                    const studentId = await fetchStudentId(); // Get student ID from session
+
+                    const educationData = {
+                        student_id: studentId,
+                        degree: eduDiv.querySelector(".edu-degree").value,
+                        field_of_study: eduDiv.querySelector(".edu-field").value,
+                        institution_name: eduDiv.querySelector(".edu-institution").value,
+                        start_date: eduDiv.querySelector(".edu-start").value,
+                        end_date: eduDiv.querySelector(".edu-end").value,
+                        cgpa: eduDiv.querySelector(".edu-cgpa").value,
+                        description: [...eduDiv.querySelectorAll(".desc-point")]
+                                        .map(input => input.value.trim())
+                                        .filter(text => text !== "")
+                    };
+
+                    console.log("Sending education data:", educationData); // Debugging
+
+                    const response = await fetch("/add_education3", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(educationData)
+                    });
+
+                    const result = await response.json();
+                    if (response.ok) {
+                        alert("Education added successfully!");
+                    } else {
+                        alert("Error adding education: " + result.error);
+                    }
+                } catch (error) {
+                    console.error("❌ Error committing education:", error);
+                    alert("Error adding education. Check console for details.");
+                }
+            }
+
+            // Function to fetch student ID from the backend session
+            async function fetchStudentId() {
+                try {
+                    const response = await fetch("/get_student_id");
+                    const data = await response.json();
+                    return data.student_id;
+                } catch (error) {
+                    console.error("❌ Error fetching student ID:", error);
+                    alert("Error fetching student ID.");
+                }
+            }
+
+            // **Event Delegation: Handles All "Commit Changes" Clicks**
+            document.addEventListener("click", async (event) => {
+                if (event.target.classList.contains("commit-button")) {
+                    const parentDiv = event.target.closest(".subsection");
+                    
+                    if (!parentDiv) return; // Ensure valid section
+
+                    if (parentDiv.querySelector(".exp-role")) {
+                        await commitExperience(parentDiv);
+                    } else if (parentDiv.querySelector(".edu-degree")) {
+                        await commitEducation(parentDiv);
+                    }
+                }
+            });
+            
+        });
+
+    </script>
+    
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const languagesList = document.getElementById("languagesList");
+            const previewLanguages = document.getElementById("previewLanguages");
+
+            languagesList.addEventListener("click", async (event) => {
+                if (event.target.classList.contains("addLanguageToPreview")) {
+                    event.preventDefault();
+
+                    const languageItem = event.target.closest("li");
+                    const languageName = languageItem.querySelector(".language-text")?.textContent.trim();
+                    const progressInput = languageItem.querySelector(".progress-input");
+                    const progressValue = progressInput ? progressInput.value : 0;
+
+                    try {
+                        // Hide "Add" button
+                        event.target.style.display = "none";
+
+                        // ✅ Prevent duplicate preview entries
+                        if (previewLanguages.querySelector(`li[data-lang="${languageName}"]`)) {
+                            return;
+                        }
+
+                        const previewLanguage = document.createElement("li");
+                        previewLanguage.textContent = languageName;
+                        previewLanguage.setAttribute("data-lang", languageName);  // Prevent duplicates
+
+                        const progressBarContainer = document.createElement("div");
+                        progressBarContainer.className = "progress-bar-container";
+
+                        const progressBar = document.createElement("div");
+                        progressBar.className = "progress-bar";
+                        progressBar.style.width = `${progressValue}%`;
+                        progressBarContainer.appendChild(progressBar);
+
+                        previewLanguage.appendChild(progressBarContainer);
+                        previewLanguages.appendChild(previewLanguage);
+
+                        // Sync progress updates
+                        if (progressInput) {
+                            progressInput.addEventListener("input", () => {
+                                progressBar.style.width = `${progressInput.value}%`;
+                            });
+                        }
+
+                        // Create Remove Button
+                        const removeButton = document.createElement("button");
+                        removeButton.className = "remove-button";
+                        removeButton.textContent = "Remove";
+                        if (!languageItem.querySelector(".remove-button")) {
+                            languageItem.appendChild(removeButton);
+                        }
+
+                        // Remove from preview and database
+                        removeButton.addEventListener("click", async (event) => {
+                            event.preventDefault();
+
+                            try {
+                                const response = await fetch(`/delete_language`, {
+                                    method: "POST",
+                                    headers: { "Content-Type": "application/json" },
+                                    body: JSON.stringify({ language: languageName })
+                                });
+
+                                const result = await response.json();
+                                if (result.success) {
+                                    // Remove from Preview Section
+                                    [...previewLanguages.children].forEach((item) => {
+                                        if (item.textContent.includes(languageName)) {
+                                            item.remove();
+                                        }
+                                    });
+
+                                    // Restore "Add" button if exists
+                                    const addButton = languageItem.querySelector(".addLanguageToPreview");
+                                    if (addButton) addButton.style.display = "inline-block";
+
+                                    // Remove list item
+                                    languageItem.remove();
+                                } else {
+                                    alert("Error removing language: " + result.error);
+                                }
+                            } catch (error) {
+                                console.error("Error:", error);
+                                alert("An error occurred while deleting the language.");
+                            }
+                        });
+
+                    } catch (error) {
+                        console.error("Error adding language:", error);
+                        alert("An error occurred while adding language.");
+                    }
+                }
+            });
+
+            
+            const addLanguage = async () => {
+                const languageInput = document.getElementById("languageInput");
+                let languageValue = languageInput.value.trim();
+
+                if (!languageValue) {
+                    alert("⚠️ Please enter a language.");
+                    return;
+                }
+
+                // Prevent duplicates in the input section
+                const existingLanguages = [...languagesList.querySelectorAll("li span.language-text")].map(span => span.textContent.trim());
+                if (existingLanguages.includes(languageValue)) {
+                    alert("⚠️ This language is already added.");
+                    return;
+                }
+
+                try {
+                    const response = await fetch("/add_language", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ language_name: languageValue })
+                    });
+
+                    const result = await response.json();
+
+                    if (response.ok) {
+                        console.log("🆕 Language added:", result);
+
+                        // ✅ Create new list item for the input section
+                        const newLanguage = document.createElement("li");
+
+                        // ✅ Span for language text (prevents button text from being included)
+                        const languageText = document.createElement("span");
+                        languageText.textContent = languageValue;
+                        languageText.className = "language-text";  // Helps in correct selection
+                        newLanguage.appendChild(languageText);
+
+                        // ✅ Create progress input
+                        const progressInput = document.createElement("input");
+                        progressInput.type = "number";
+                        progressInput.className = "progress-input";
+                        progressInput.placeholder = "Enter %";
+                        progressInput.style.marginLeft = "10px";
+
+                        // ✅ Create "Add to Preview" button
+                        const addButton = document.createElement("button");
+                        addButton.className = "addLanguageToPreview";
+                        addButton.textContent = "Add";
+
+                        // ✅ Create "Remove" button (Initially hidden)
+                        const removeButton = document.createElement("button");
+                        removeButton.className = "remove-button";
+                        removeButton.textContent = "Remove";
+                        removeButton.style.display = "none"; // Hidden initially
+
+                        // Append elements to list item
+                        newLanguage.appendChild(progressInput);
+                        newLanguage.appendChild(addButton);
+                        newLanguage.appendChild(removeButton);
+                        languagesList.appendChild(newLanguage);
+
+                        // ✅ Attach "Add to Preview" event
+                        addButton.onclick = () => {  // Changed from `addEventListener`
+                            const progressValue = progressInput.value || 0;
+
+                            // ✅ Prevent duplicate preview entries
+                            if (previewLanguages.querySelector(`li[data-lang="${languageValue}"]`)) {
+                                alert("⚠️ Language already exists in the preview!");
+                                return;
+                            }
+
+                            addButton.style.display = "none"; // Hide add button after adding
+                            removeButton.style.display = "inline-block"; // Show remove button
+
+                            // ✅ Add to preview section
+                            const previewLanguage = document.createElement("li");
+                            previewLanguage.textContent = languageValue;
+                            previewLanguage.setAttribute("data-lang", languageValue);  // Prevent duplicates
+
+                            const progressBarContainer = document.createElement("div");
+                            progressBarContainer.className = "progress-bar-container";
+
+                            const progressBar = document.createElement("div");
+                            progressBar.className = "progress-bar";
+                            progressBar.style.width = `${progressValue}%`;
+                            progressBarContainer.appendChild(progressBar);
+
+                            previewLanguage.appendChild(progressBarContainer);
+                            previewLanguages.appendChild(previewLanguage);
+
+                            // Sync progress bar updates
+                            progressInput.addEventListener("input", () => {
+                                progressBar.style.width = `${progressInput.value}%`;
+                            });
+                        };
+
+
+                        // ✅ Attach "Remove" event
+                        removeButton.addEventListener("click", async (event) => {
+                            event.preventDefault();
+                            try {
+                                const deleteResponse = await fetch("/delete_language", {
+                                    method: "POST",
+                                    headers: { "Content-Type": "application/json" },
+                                    body: JSON.stringify({ language: languageValue }) // ✅ Send correct data
+                                });
+
+                                const deleteResult = await deleteResponse.json();
+
+                                if (deleteResponse.ok) {
+                                    console.log("🗑️ Language removed:", deleteResult);
+                                    newLanguage.remove();
+
+                                    // Remove from preview section too
+                                    const previewEntry = document.querySelector(`#previewLanguages li[data-lang='${languageValue}']`);
+                                    if (previewEntry) {
+                                        previewEntry.remove();
+                                    }
+                                } else {
+                                    alert(deleteResult.error || "❌ Error removing language.");
+                                }
+                            } catch (error) {
+                                console.error("❌ Error:", error);
+                                alert("An error occurred while removing language.");
+                            }
+                        });
+
+                        // ✅ Clear input field
+                        languageInput.value = "";
+                    } else {
+                        alert(result.error || "❌ Error adding language.");
+                    }
+                } catch (error) {
+                    console.error("❌ Fetch error:", error);
+                    alert("An error occurred while adding language.");
+                }
+            };
+
+            document.querySelectorAll(".addLangToPreview").forEach(button => {
+                button.addEventListener("click", () => addLangToPreview(button));
+            });
+
+            // Attach event listener to "Add Language" button
+            document.getElementById("addLanguageButton").addEventListener("click", addLanguage);
+        });
+    </script>
+
+    <script>        
+        function updatePreview() {
+            document.querySelectorAll("#experienceSection [data-id]").forEach(section => {
+                const id = section.getAttribute("data-id");
+                const role = section.querySelector(".exp-role")?.value 
+                        || section.querySelector(".role")?.value || "";
+
+                const company = section.querySelector(".exp-company")?.value 
+                            || section.querySelector(".company")?.value || "";
+
+                const start = section.querySelector(".exp-start")?.value 
+                        || section.querySelector(".start-date")?.value || "";
+
+                const end = section.querySelector(".exp-end")?.value 
+                        || section.querySelector(".end-date")?.value || "";
+
+                const points = Array.from(
+                    section.querySelectorAll(".exp-description, .desc-point")
+                ).map(input => input.value).filter(text => text.trim() !== "");
+
+                let preview = document.getElementById("preview-" + id);
+                if (!preview && id.startsWith("experience-")) {
+                    preview = document.getElementById("preview-experience-" + id.replace("experience-", ""));
+                }
+
+
+
+                if (preview) {
+                    preview.querySelector(".preview-role").textContent = role.trim() || "Role";
+                    preview.querySelector(".preview-company").textContent = company.trim() || "Company";
+
+                    const displayStart = start.trim() || "Start Date";
+                    const displayEnd = end.trim() || "End Date";
+                    preview.querySelector(".preview-dates").textContent = `${displayStart} - ${displayEnd}`;
+
+                    const ul = preview.querySelector(".preview-points");
+                    ul.innerHTML = ""; // Clear old
+                    points.forEach(pt => {
+                        const li = document.createElement("li");
+                        li.textContent = pt;
+                        ul.appendChild(li);
+                    });
+                }
+            });
+
+
+            // ----- Education Sections -----
+            document.querySelectorAll("#educationSection [data-id]").forEach(section => {
+                const id = section.getAttribute("data-id");
+                const degree = section.querySelector(".edu-degree")?.value || "";
+                const institute = section.querySelector(".edu-institution")?.value || "";
+                const field_of_study = section.querySelector(".edu-field")?.value || "";
+                const start = section.querySelector(".edu-start")?.value || "";
+                const end = section.querySelector(".edu-end")?.value || "";
+                const cgpa = section.querySelector(".edu-cgpa")?.value || "";
+                const points = Array.from(section.querySelectorAll(".desc-point"))
+                                    .map(input => input.value)
+                                    .filter(text => text.trim() !== "");
+
+                let preview = document.getElementById("preview-" + id);
+                if (!preview && id.startsWith("education-")) {
+                     preview = document.getElementById("preview-education-" + id.replace("education-", ""));
+                }
+                if (preview) {
+                    // Update <h4> title with degree, field, institution
+                    const degreeText = (degree || "Degree").trim();
+                    const fieldText = (field_of_study || "Field").trim();
+                    const instText = (institute || "Institution").trim();
+                    preview.querySelector(".preview-degree").innerHTML = `<b>${degreeText} (${fieldText}), ${instText}</b>`;
+
+                    // Update dates
+                    const displayStart = start.trim() || "Start Date";
+                    const displayEnd = end.trim() || "End Date";
+                    preview.querySelector(".preview-edu-dates").textContent = `${displayStart} - ${displayEnd}`;
+
+                    // Insert or update CGPA paragraph
+                    let cgpaElement = preview.querySelector(".preview-cgpa");
+                    if (!cgpaElement) {
+                        cgpaElement = document.createElement("p");
+                        cgpaElement.className = "preview-cgpa";
+                        preview.querySelector(".education-details").insertBefore(cgpaElement, preview.querySelector(".preview-edu-description"));
+                    }
+                    cgpaElement.textContent = `CGPA: ${cgpa || "N/A"}`;
+
+                    // Update description points
+                    const ul = preview.querySelector(".preview-edu-description");
+                    ul.innerHTML = "";
+                    points.forEach(pt => {
+                        const li = document.createElement("li");
+                        li.textContent = pt;
+                        ul.appendChild(li);
+                    });
+                }
+            });
+
+        }
+
+
+
+        function bindExperienceAndEducationListeners() {
+            // Experience fields
+            document.querySelectorAll("#experienceSection [data-id]").forEach(section => {
+                section.querySelectorAll("input, textarea").forEach(field => {
+                    if (!field._hasListener) {
+                        field.addEventListener("input", updatePreview);
+                        field._hasListener = true;
+                    }
+                });
+            });
+
+            // Education fields
+            document.querySelectorAll("#educationSection [data-id]").forEach(section => {
+                section.querySelectorAll("input, textarea").forEach(field => {
+                    if (!field._hasListener) {
+                        field.addEventListener("input", updatePreview);
+                        field._hasListener = true;
+                    }
+                });
+            });
+        }
+
+
+
+
+        // Helper function to fetch description points dynamically
+        function getDescriptionList(id) {
+            const descriptionArray = [];
+
+            // Select all list items inside the description list
+            const descriptionItems = document.querySelectorAll(`#desc-list-${id} li`);
+
+            console.log("Description Items:", descriptionItems);
+
+            descriptionItems.forEach(item => {
+                // Strictly select only the input field inside the list item
+                const inputField = item.querySelector("input.desc-point");
+
+                console.log("Input Field:", inputField);
+
+
+                // Store only the input text and completely ignore other elements (like ❌ button)
+                if (inputField && inputField.value.trim().length > 0) {
+                    descriptionArray.push(inputField.value.trim());  // ✅ Stores only input text
+                }
+            });
+            console.log("Description Array:", descriptionArray);
+
+            return descriptionArray;
+        }
+
+        // Capitalize first letter of section type
+        function capitalizeFirstLetter(string) {
+            return string.charAt(0).toUpperCase() + string.slice(1);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            // Ensure all description inputs trigger updatePreview on change
+            document.querySelectorAll(".desc-point").forEach(input => {
+                input.addEventListener("input", function () {
+                    const id = this.closest(".subsection").id.split("-")[1]; // Extract experience/project ID
+                    const sectionType = this.closest(".subsection").id.split("-")[0]; // Extract section type
+                    updatePreview(sectionType, id);
+                });
+            });
+        });
+
+        function commitChanges(sectionType, id) {
+            const subsection = document.getElementById(`${sectionType}-${id}`);
+
+            if (!subsection) {
+                console.error(`${sectionType} section not found for ID: ${id}`);
+                return;
+            }
+
+            // Collect updated data
+            let updatedData = {};
+
+            if (sectionType === "experience") {
+                updatedData = {
+                    role: subsection.querySelector(".exp-role")?.value || "",
+                    company_name: subsection.querySelector(".exp-company")?.value || "",
+                    start_date: subsection.querySelector(".exp-start")?.value || "",
+                    end_date: subsection.querySelector(".exp-end")?.value || "",
+                    description: getDescriptionList(id)  // Get description list dynamically
+                };
+                
+            } else if (sectionType === "education") {
+                updatedData = {
+                    institution_name: subsection.querySelector(".edu-institution")?.value || "",
+                    degree: subsection.querySelector(".edu-degree")?.value || "",
+                    field_of_study: subsection.querySelector(".edu-field")?.value || "",
+                    start_date: subsection.querySelector(".edu-start")?.value || "",
+                    end_date: subsection.querySelector(".edu-end")?.value || "",
+                    cgpa: subsection.querySelector(".edu-cgpa")?.value || "",
+                    description: getDescriptionList(id)
+                };
+            }
+
+            console.log(`🟢 Sending update request for ${sectionType} ${id}:`, updatedData);
+
+            fetch(`/update_${sectionType}/${id}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(updatedData)
+            })
+            .then(response => {
+                if (!response.ok) {
+                    return response.json().then(errData => {
+                        throw new Error(errData.message || `Failed to update ${sectionType}.`);
+                    });
+                }
+                return response.json();
+            })
+            .then(updatedData => {
+                console.log(`🟢 ${sectionType} updated successfully:`, updatedData);
+                updatePreview(sectionType, id);
+                alert(`${sectionType.charAt(0).toUpperCase() + sectionType.slice(1)} updated successfully!`);
+            })
+            .catch(error => {
+                console.error(`🔴 Error updating ${sectionType}:`, error);
+                alert(`Error updating ${sectionType}. ${error.message}`);
+            });
+        }
+
+
+
+        function removeEntry(sectionType, id) {
+            if (!confirm(`Are you sure you want to delete this ${sectionType}?`)) return;
+
+            // Remove from input section
+            const inputSubsection = document.getElementById(`${sectionType}-${id}`);
+            if (inputSubsection) {
+                inputSubsection.remove();
+            }
+
+            // Remove from preview section
+            const previewSubsection = document.getElementById(`preview-${sectionType}-${id}`);
+            if (previewSubsection) {
+                previewSubsection.remove();
+            }
+
+            // Send delete request to Flask
+            fetch(`/delete_${sectionType}/${id}`, {
+                method: 'DELETE',
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`Failed to delete ${sectionType}.`);
+                }
+                return response.json();
+            })
+            .then(data => {
+                console.log(`🟢 ${sectionType} deleted successfully:`, data);
+                alert(`${sectionType.charAt(0).toUpperCase() + sectionType.slice(1)} deleted successfully!`);
+            })
+            .catch(error => {
+                console.error(`🔴 Error deleting ${sectionType}:`, error);
+                alert(`Error deleting ${sectionType}. Please try again.`);
+            });
+        }
+
+
+        function addPoint(id, sectionType) {
+            const descList = document.getElementById(`desc-list-${id}`);
+
+            if (!descList) {
+                console.error(`Description list not found for ${sectionType} ID: ${id}`);
+                return;
+            }
+
+            // Create a new list item container
+            const newPointItem = document.createElement("li");
+            newPointItem.style.display = "flex";
+            newPointItem.style.alignItems = "center";
+            newPointItem.style.justifyContent = "space-between";
+            newPointItem.style.marginBottom = "5px";
+
+            // Create input field for new point
+            const newPointInput = document.createElement("input");
+            newPointInput.type = "text";
+            newPointInput.className = "desc-point";
+            newPointInput.placeholder = "Enter new point";
+            newPointInput.style.flexGrow = "1";
+            newPointInput.style.marginRight = "8px";
+            newPointInput.oninput = () => updatePreview(sectionType, id);
+
+            // Create ❌ remove button
+            const removeButton = document.createElement("button");
+            removeButton.textContent = "✖";
+            removeButton.className = "remove-point";
+            removeButton.style.background = "none";
+            removeButton.style.border = "none";
+            removeButton.style.cursor = "pointer";
+            removeButton.style.fontSize = "16px";
+            removeButton.style.color = "black";
+            removeButton.onclick = () => removePoint(removeButton, id, sectionType);
+
+            // Append input and button inside the list item
+            newPointItem.appendChild(newPointInput);
+            newPointItem.appendChild(removeButton);
+            descList.appendChild(newPointItem);
+        }
+
+        function removePoint(button, id, sectionType) {
+            const pointItem = button.parentElement; // Get the <li> element
+            const descList = document.getElementById(`desc-list-${id}`);
+            
+            if (!descList || !pointItem) return;
+
+            // Remove from input section
+            descList.removeChild(pointItem);
+
+            // Update the preview dynamically
+            updatePreview(sectionType, id);
+        }
+    </script>
+
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const addSkill = async () => {
+                const skillsList = document.getElementById("skillsList");
+                const skillDropdown = document.getElementById("skillDropdown");
+                const skillInput = document.getElementById("skillInput");
+                let skillValue = skillInput.value.trim() || skillDropdown.value.trim(); // Get selected or entered skill
+
+                if (!skillValue) {
+                    alert("Please select or enter a skill.");
+                    return;
+                }
+
+                // Prevent adding duplicate skills
+                const existingSkills = [...document.querySelectorAll("#skillsList li")].map(li => li.textContent.trim());
+                if (existingSkills.includes(skillValue)) {
+                    alert("This skill has already been added.");
+                    return;
+                }
+
+                try {
+                    // Send skill to backend to check and add (new or existing)
+                    const response = await fetch("/add_skill", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ skill_name: skillValue })
+                    });
+
+                    const result = await response.json();
+
+                    if (response.ok) {
+                        console.log("Skill Response:", result);
+
+                        // If the skill is newly created, add it to the dropdown
+                        if (result.is_new) {
+                            const newOption = document.createElement("option");
+                            newOption.value = skillValue;
+                            newOption.textContent = skillValue;
+                            skillDropdown.appendChild(newOption);
+                        }
+
+                        // Add skill to the input section
+                        const newSkill = document.createElement("li");
+                        newSkill.className = "skill-item";
+                        newSkill.textContent = skillValue;
+
+                        // Add input for progress percentage
+                        const progressInput = document.createElement("input");
+                        progressInput.type = "number";
+                        progressInput.min = 0;
+                        progressInput.max = 100;
+                        progressInput.value = 50; // Default value
+                        progressInput.className = "progress-input";
+
+                        newSkill.appendChild(progressInput);
+
+                        // Add ✖ remove button
+                        const removeButton = document.createElement("button");
+                        removeButton.innerHTML = "Remove";
+                        removeButton.className = "remove-button";
+                        newSkill.appendChild(removeButton);
+
+                        skillsList.appendChild(newSkill);
+
+                        // Add skill with progress bar to preview section
+                        const previewSkills = document.getElementById("previewSkills");
+                        const newPreviewSkill = document.createElement("li");
+                        newPreviewSkill.className = "preview-skill-item";
+                        newPreviewSkill.textContent = skillValue;
+
+                        const progressBarContainer = document.createElement("div");
+                        progressBarContainer.className = "progress-bar-container";
+
+                        const progressBar = document.createElement("div");
+                        progressBar.className = "progress-bar";
+                        progressBar.style.width = `${progressInput.value}%`;
+                        progressBarContainer.appendChild(progressBar);
+                        newPreviewSkill.appendChild(progressBarContainer);
+
+                        previewSkills.appendChild(newPreviewSkill);
+
+                        // Sync progress bar changes with input field
+                        progressInput.addEventListener("input", () => {
+                            progressBar.style.width = `${progressInput.value}%`;
+                        });
+
+                        // Remove skill functionality (Updated)
+                        removeButton.addEventListener("click", (event) => {
+                            event.preventDefault();
+                            newPreviewSkill.remove();
+
+                            // ✅ Add back "Add" button
+                            const addButton = document.createElement("button");
+                            addButton.className = "addSkillToPreview";
+                            addButton.textContent = "Add";
+                            addButton.addEventListener("click", () => addSkillFromButton(skillValue, addButton)); // Function to handle adding back
+                            skillsList.appendChild(addButton);
+
+                            // ✅ Hide "Remove" button in input section
+                            removeButton.style.display = "none";
+                        });
+
+                        // Clear input fields after adding skill
+                        skillInput.value = "";
+                        skillDropdown.selectedIndex = 0;
+                    } else {
+                        alert(result.error || "Error adding skill");
+                    }
+                } catch (error) {
+                    console.error("❌ Error adding skill:", error);
+                    alert("An error occurred while adding skill");
+                }
+            };
+
+            // Attach event listener to "Add Skill" button
+            document.getElementById("addSkillButton").addEventListener("click", addSkill);
+
+            
+        });
+    </script>
+
+</head>
+    <body>
+        <header>
+            <div class="logo-container">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Praavinya Logo">
+                <div class="logo-text">
+                    <h1>PRAAVINYA</h1>
+                    <h2>Placement and Career Suite</h2>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="javascript:history.back()" class="back-link">Back</a></li>
+                    <li><a href="{{ url_for('about') }}">About</a></li>
+                    <li><a href="{{ url_for('help') }}">Help</a></li>
+                    <li>
+                        <img src="{{ url_for('static', filename='images/BV.png') }}" alt="BV" class="extra-logo">
+                    </li>
+                </ul>
+            </nav>
+        </header>
+        <div class="container">
+            <div class="resume-input-container">
+                <!-- Heading -->
+                <div class="resume-input-header">
+                    <h2>Enter your details</h2>
+                </div>
+                <!-- Input Section -->
+                 
+                <div class="input-section">
+                <form id="resumeForm">
+                    <h3>Personal Details</h3>
+                    <div class="subsection">
+                        <label for="image">Upload Image:</label>
+                        <input type="file" id="image">
+
+                        <label for="fullName">Full Name:</label>
+                        <input type="text" id="fullName" placeholder="Your Full Name" value="{{ student.name }}" required>
+                        
+                        <label for="address">Address:</label>
+                        <input type="text" id="address" placeholder="Your Address" value="{{ student.address }}" required>
+
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" placeholder="Your Email" value="{{ student.email }}" required>
+                        
+                        <label for="phone">Phone:</label>
+                        <input type="text" id="phone" placeholder="Your Phone Number" value="{{ student.phone_no }}" required>
+                    </div>
+                    <h3>Profile</h3>
+                    <textarea id="objective" placeholder="Your Objective" rows=4 style="width: 100%;">With over 10 years of experience specializing in {DEPARTMENT} for international logistics companies. I can implement effective {STRATEGIES} at local and global levels. My greatest strength is business awareness, which enables me to permanently streamline infrastructure and applications.</textarea>
+
+                    <div class="section">
+                        <h3>Employment History</h3>
+                        <div id="experienceSection">
+                            <button type="button" id="addExperienceSubsection">+ Add Employment History</button>
+                            
+                            {% for experience in experiences %}
+                            <div class="subsection" id="experience-{{ experience.exp_id }}" data-id="experience-{{ experience.exp_id }}">
+                                <label>Role:</label>
+                                <input type="text" id="role-{{ experience.exp_id }}" class="exp-role" value="{{ experience.role }}" 
+                                oninput="updatePreview()">
+                    
+                                <label>Company:</label>
+                                <input type="text" id="company-{{ experience.exp_id }}" class="exp-company" value="{{ experience.company_name }}" 
+                                    oninput="updatePreview()">
+                    
+                                <label>Start Date:</label>
+                                <input type="text" id="start-{{ experience.exp_id }}" class="exp-start" value="{{ experience.start_date }}" 
+                                    oninput="updatePreview()">
+                    
+                                <label>End Date:</label>
+                                <input type="text" id="end-{{ experience.exp_id }}" class="exp-end" value="{{ experience.end_date }}" 
+                                    oninput="updatePreview()">
+                    
+                                <label>Description:</label>
+                                <ul id="desc-list-{{ experience.exp_id }}">
+                                    {% for point in experience.description %}
+                                        <li style="display: flex; align-items: center; justify-content: space-between;">
+                                            <input type="text" class="desc-point" value="{{ point }}"
+                                                oninput="updatePreview()"
+                                                style="flex-grow: 1; margin-right: 8px;">
+                                        
+                                            <button type="button" class="remove-point" 
+                                                onclick="removePoint(this, '{{ experience.exp_id }}', 'experience')">✖</button>
+                                        </li>  
+                                    {% endfor %}
+                                </ul>
+                                
+
+                                <!-- Add Point Button -->
+                                <button type="button" class="add-point" onclick="addPoint('{{ experience.exp_id }}', 'experience')">Add Point</button>
+                    
+                                <!-- Button container for proper spacing -->
+                                <div style="margin-top: 26px; display: flex; gap: 5px;">
+                                    <!-- Commit Changes Button -->
+                                    <button type="button" class="commit-btn" onclick="commitChanges('experience', '{{ experience.exp_id }}')">Commit Changes</button>
+
+                                    <!-- Remove Button -->
+                                    <button type="button" class="remove-btn" onclick="removeEntry('experience', '{{ experience.exp_id }}')">Remove</button>
+                                </div>                        
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    
+                    
+                    <!-- Education Section -->
+                    <div class="section">
+                        <h3>Education</h3>
+                        <div id="educationSection">
+                            <button type="button" id="addEducationSubsection">+ Add Education</button>
+                            
+                            {% for education in educations %}
+                            <div class="subsection" id="education-{{ education.edu_id }}" data-id="education-{{ education.edu_id }}">
+                                <label>Institution:</label>
+                                <input type="text" class="edu-institution" value="{{ education.institution_name }}"
+                                    oninput="updatePreview()">
+
+                                <label>Degree:</label>
+                                <input type="text" class="edu-degree" value="{{ education.degree }}"
+                                    oninput="updatePreview()">
+
+                                <label>Field of Study:</label>
+                                <input type="text" class="edu-field" value="{{ education.field_of_study }}"
+                                    oninput="updatePreview()">
+
+                                <label>Start Date:</label>
+                                <input type="text" class="edu-start" value="{{ education.start_date }}"
+                                    oninput="updatePreview()">
+
+                                <label>End Date:</label>
+                                <input type="text" class="edu-end" value="{{ education.end_date }}"
+                                    oninput="updatePreview()">
+
+                                <label>CGPA:</label>
+                                <input type="text" class="edu-cgpa" value="{{ education.cgpa }}" oninput="updatePreview()">
+                                
+
+                                <!-- Education Description Section -->
+                                <label>Description:</label>
+                                <ul id="desc-list-{{ education.edu_id }}">
+                                    {% for point in education.description %}
+                                    <li style="display: flex; align-items: center; justify-content: space-between;">
+                                        <input type="text" class="desc-point" value="{{ point }}"
+                                            oninput="updatePreview()"
+                                            style="flex-grow: 1; margin-right: 8px;">
+
+                                        <button type="button" class="remove-point" 
+                                            onclick="removePoint(this, '{{ education.edu_id }}', 'education')">✖</button>
+                                    </li>  
+                                    
+                                    {% endfor %}
+                                </ul>
+
+                                <!-- Add Point Button -->
+                                <button type="button" class="add-point" onclick="addPoint('{{ education.edu_id }}', 'education')">Add Point</button>
+
+                                <!-- Buttons -->
+                                <div style="margin-top: 26px; display: flex; gap: 5px;">
+                                    <button type="button" class="commit-btn" 
+                                        onclick="commitChanges('education', '{{ education.edu_id }}')">Commit Changes</button>
+
+                                    <button type="button" class="remove-btn" 
+                                        onclick="removeEntry('education', '{{ education.edu_id }}')">Remove</button>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    
+                
+                    <h3>Skills</h3>    
+                    <div>
+                        <label for="skillDropdown">Choose a skill:</label>
+                        <select id="skillDropdown">
+                            <option value="">-- Select a skill --</option>
+                            {% for skill in all_skill_data %}
+                                <option value="{{ skill.name }}">{{ skill.name }}</option>
+                            {% endfor %}
+                        </select>
+
+                        <label for="skillInput">Or enter a new skill:</label>
+                        <input type="text" id="skillInput" placeholder="Enter a new skill">
+                        <button type="button" id="addSkillButton">+ Add Skill</button>
+                    </div>
+
+                    <ul id="skillsList">
+                        {% for skill in skills %}
+                        <li>
+                            {{ skill.skill_name }} <button type="button" id="addSkillButton" class="addSkillToPreview">Add</button>
+                            <input type="number" min="0" max="100" value="50" class="progress-input">
+                            
+                        </li>
+                        {% endfor %}                   
+                    </ul>
+
+                    <h3>Languages</h3>
+                    <div>
+                        <input type="text" id="languageInput" placeholder="Enter a new language">
+                        <button type="button" id="addLanguageButton">+Add Language</button>   
+                    </div>
+                    <ul id="languagesList">
+                        {% for lang in stored_languages %}
+                        <li>
+                            <span>{{ lang }}</span>
+                            <button type="button" id="addLangToPreview" class="addLangToPreview">Add</button>
+                            <input type="number" min="0" max="100" value="50" class="progress-input">
+                        </li>
+                        {% endfor %}
+                    </ul>
+
+                </form>     
+            </div>
+            </div>
+
+
+            <div class="resume-preview-container">
+                <!-- Heading -->
+                <div class="resume-preview-header">
+                    <h2>Resume Preview</h2>
+                    <!-- Hamburger Icon -->
+                    <div class="hamburger-menu">
+                        <div class="menu-icon">&#9776;</div>
+                        <div class="menu-options">
+                            <button id="saveAsPdf">Save as PDF</button>
+                            <button id="share">Share</button>
+                            <button id="print">Print</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resume Template Section -->
+                <div id="resumeTemplate" class="resume-template">
+                    <div class="header">
+                        <img id="previewImage" alt="Profile Image">
+                        <div class="name-role">
+                            <h2 id="previewfullname">Full Name</h2>
+                            <h4 id="previewRole">Role</h4>
+                        </div>
+                    </div>
+                    <div class="content">
+                        <div class="left-section">
+                            <h3 class="section-heading">
+                                <i class="fas fa-user-circle profile-icon"></i>Profile
+                            </h3>
+                            <p id="previewObjective"> {ROLE} with over 10 years of experience specializing in {DEPARTMENT} for international logistics companies. I can implement effective {STRATEGIES} at local and global levels. My greatest strength is business awareness, which enables me to permanently streamline infrastructure and applications.</p>
+                    
+                            <!-- Experience -->
+                            <h3 class="section-heading">
+                                <i class="fas fa-briefcase employment-icon"></i> Employment History
+                            </h3>
+                            <div id="previewExperience">
+                                {% for experience in experiences %}
+                                <div class="preview-subsection" id="preview-experience-{{ experience.exp_id }}">
+                                    <div class="subsection-header">
+                                        <div class="experience-details">
+                                            <h4 class="job-title">
+                                                <b>
+                                                    <span class="preview-role">{{ experience.role }}</span>
+                                                    at 
+                                                    <span class="preview-company">{{ experience.company_name }}</span>
+                                                </b>
+                                            </h4>
+                                            <span class="preview-dates">{{ experience.start_date }} - {{ experience.end_date }}</span>
+                                            <ul class="preview-points">
+                                                {% for point in experience.description %}
+                                                    <li>{{ point }}</li>
+                                                {% endfor %}
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                                <div id="dynamicExperiencePreview">
+                                </div>
+                            </div>
+
+                            <!-- Education Preview Section -->
+                            <h3 class="section-heading">
+                                <i class="fas fa-graduation-cap education-icon"></i>Education
+                            </h3>
+                            <div id="previewEducation">
+                                {% for education in educations %}
+                                <div class="preview-subsection" id="preview-education-{{ education.edu_id }}">
+                                    <div class="subsection-header">
+                                        <div class="education-details">
+                                            <h4 class="preview-degree"><b>{{ education.degree }} ({{ education.field_of_study }}), {{ education.institution_name }}</b></h4>
+                                            <span class="preview-edu-dates">{{ education.start_date }} - {{ education.end_date }}</span>
+                                            <p class="preview-cgpa">CGPA: {{ education.cgpa }}</p>
+                                            <ul class="preview-edu-description">
+                                                {% for point in education.description%}
+                                                    <li>{{ point }}</li>
+                                                {% endfor %}
+                                            </ul>
+                                        </div>
+
+                                    </div>
+                                </div>
+                                {% endfor %}
+                                <div id="dynamicEducationPreview">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="right-section">
+                            <h3>Details</h3>
+                            <ul>
+                                <li><p id="previewPhone">Phone No.</p></li>
+                                <li><p id="previewEmail">Email</p></li>
+                                <li><p id="previewAddress">Address will appear here...</p></li>
+                            </ul>
+                            <h3>Skills</h3>
+                            <ul id="previewSkills">
+                            </ul>
+                            <h3>Languages</h3>
+                            <ul id="previewLanguages"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script>
+            document.addEventListener("DOMContentLoaded", () => {
+                // Function to update preview fields
+                const updateFieldPreview = (inputId, previewId, defaultValue = "Enter details here...") => {
+                    const input = document.getElementById(inputId);
+                    const preview = document.getElementById(previewId);
+
+                    if (input && preview) {
+                        // Set the preview with the current value of the input
+                        preview.textContent = input.value || defaultValue;
+                        input.removeEventListener("input", updatePreview);
+                        input.addEventListener("input", () => {
+                            preview.textContent = input.value || defaultValue;
+                        }); 
+                    }
+                };
+
+                // Map inputs to previews for dynamic updates
+                updateFieldPreview("fullName", "previewfullname", "FULL NAME");
+                updateFieldPreview("Role", "previewRole", "ROLE");
+                updateFieldPreview("address", "previewAddress", "XXXXX");
+                updateFieldPreview("email", "previewEmail", "yourname@example.com");
+                updateFieldPreview("phone", "previewPhone", "+1-XXX-XXX-XXXX");
+                updateFieldPreview("objective", "previewObjective", "{ROLE} with over 10 years of experience specializing in {DEPARTMENT} for international logistics companies. I can implement effective {STRATEGIES} at local and global levels. My greatest strength is business awareness, which enables me to permanently streamline infrastructure and applications.");
+                updateFieldPreview("languages", "previewLanguages", "Languages will appear here...");
+
+
+                bindExperienceAndEducationListeners();
+
+                updatePreview();
+            });
+
+            // Dynamically update the image
+            const imageInput = document.getElementById("image");
+            const previewImage = document.getElementById("previewImage");
+            imageInput.addEventListener("change", (event) => {
+                const file = event.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        previewImage.src = e.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            // Save the resume preview as a PDF
+            document.getElementById("saveAsPdf").addEventListener("click", async () => {
+                    const resumeTemplate = document.getElementById("resumeTemplate");
+
+                    // Use html2canvas to capture the resume template
+                    const canvas = await html2canvas(resumeTemplate, { scale: 2 });
+                    const imgData = canvas.toDataURL("image/png");
+
+                    // Create a PDF using jsPDF
+                    const pdf = new jspdf.jsPDF({ orientation: "portrait", unit: "px", format: [canvas.width, canvas.height] });
+
+                    const studentRollNo = "{{ student.roll_no }}"; // Assuming `student.roll_no` is available in the template
+                    const studentName = "{{ student.name }}".replace(/\s+/g, '_'); // Replace spaces with underscores
+                    const fileName = `${studentRollNo}_${studentName}.pdf`;
+
+                    pdf.addImage(imgData, "PNG", 0, 0, canvas.width, canvas.height);
+                    pdf.save(fileName); // Save the PDF file
+                    });
+
+            //Share the resume 
+            document.getElementById("share").addEventListener("click", async () => {
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF({
+                    orientation: 'p',
+                    unit: 'px',
+                    format: 'a4',
+                });
+
+                const templateElement = document.getElementById("resumeTemplate");
+
+                // Use html2canvas to render the element into a canvas for jsPDF
+                const canvas = await html2canvas(templateElement, {
+                    scale: 2, // High resolution for better quality
+                    useCORS: true,
+                });
+
+                const imgData = canvas.toDataURL("image/png");
+                const imgWidth = pdf.internal.pageSize.getWidth();
+                const imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+                pdf.addImage(imgData, "PNG", 0, 0, imgWidth, imgHeight);
+
+                // Convert PDF to a Blob for sharing
+                const pdfBlob = pdf.output("blob");
+
+                if (navigator.share) {
+                    // Check if the Web Share API is available
+                    const studentRollNo = "{{ student.roll_no }}"; // Assuming roll number is available in template
+                    const studentName = "{{ student.name }}".replace(/\s+/g, '_'); // Replace spaces with underscores
+                    const fileName = `${studentRollNo}_${studentName}.pdf`;
+
+                    const file = new File([pdfBlob], fileName, { type: "application/pdf" });
+                    try {
+                        await navigator.share({
+                            title: "Resume",
+                            text: "Check out this resume!",
+                            files: [file], // Share the file
+                        });
+                        console.log("Shared successfully!");
+                    } catch (error) {
+                        console.error("Error sharing:", error);
+                        alert("Sharing failed. Please try again.");
+                    }
+                } else {
+                    // If Web Share API is not supported
+                    alert("Web Share API is not supported on this browser. Please download the resume and share it manually.");
+                }
+            });
+
+            // Print the resume preview
+            document.getElementById("print").addEventListener("click", () => {
+                const resumeTemplate = document.getElementById("resumeTemplate");
+
+                // Clone the resume template to isolate it for printing
+                const printContent = resumeTemplate.cloneNode(true);
+
+                // Create a new document for printing
+                const printWindow = window.open('', '_blank');
+
+                // Add the necessary HTML structure for the printable document
+                printWindow.document.write(`
+                    <!DOCTYPE html>
+                    <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                            <title>Print Resume</title>
+                            <link rel="stylesheet" href="${window.location.origin}/static/css/template2.css">
+                        </head>
+                        <body>
+                            <div id="printContainer"></div>
+                        </body>
+                    </html>
+                `);
+
+                // Close the document writing to allow further modifications
+                printWindow.document.close();
+
+                // Ensure the new document is fully loaded before inserting content
+                printWindow.onload = () => {
+                    printWindow.document.getElementById("printContainer").appendChild(printContent);
+
+                    // Trigger the print dialog
+                    printWindow.print();
+
+                    // Automatically close the print window after printing
+                    printWindow.onafterprint = () => {
+                        printWindow.close();
+                    };
+                };
+            });
+
+            // Get the hamburger menu and the menu options
+            const hamburgerMenu = document.querySelector('.hamburger-menu');
+            const menuOptions = document.querySelector('.menu-options');
+
+            // Toggle menu visibility when hamburger is clicked
+            hamburgerMenu.addEventListener('click', function() {
+                // Toggle the 'display' property to show/hide the menu
+                if (menuOptions.style.display === 'block') {
+                    menuOptions.style.display = 'none'; // Hide menu
+                } else {
+                    menuOptions.style.display = 'block'; // Show menu
+                }
+            });
+
+            // Optional: Close the menu if user clicks outside of the menu
+            document.addEventListener('click', function(event) {
+                if (!hamburgerMenu.contains(event.target) && !menuOptions.contains(event.target)) {
+                    menuOptions.style.display = 'none'; // Hide menu if clicked outside
+                }
+            });
+        </script>
+        
+        <script>
+            let skillsFromDB = [];  // All available skills fetched from `/get_skills`
+            let previewSkills = []; // Skills that appear in the preview section
+            
+            // ✅ Load student’s skills safely from Flask with "Average" as default level
+            let fetchedSkills = JSON.parse('{{ skills | tojson | safe }}') || [];
+            fetchedSkills = fetchedSkills.map(skill => ({
+                skill_id: skill.skill_id,
+                skill_name: skill.skill_name,
+                level: "Average"  // Default level
+            }));
+            
+            function fetchSkills() {
+                fetch('/get_skills')  // Fetch all available skills from the database
+                    .then(response => response.json())
+                    .then(data => {
+                        console.log("Fetched Skills:", data);  // Debugging
+                        skillsFromDB = data.map(skill => ({ 
+                            skill_id: skill.id, 
+                            skill_name: skill.name, 
+                            level: "Average" // Default level
+                        })); 
+                        populateSkillDropdown();
+                        displaySkills();
+                    })
+                    .catch(error => console.error("Error fetching skills:", error));
+            }
+            
+
+            function populateSkillDropdown() {
+                let skillDropdown = document.getElementById("skill-dropdown");
+                skillDropdown.innerHTML = `<option value="" selected>Choose a skill</option>`;
+
+                skillsFromDB.forEach(skill => {
+                    let option = document.createElement("option");
+                    option.value = skill.skill_name;
+                    option.textContent = skill.skill_name;
+                    skillDropdown.appendChild(option);
+                });
+            }
+
+            function addSkillExplicitly(event) {
+                if (event) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+
+                let skillDropdown = document.getElementById("skill-dropdown");
+                let newSkillInput = document.getElementById("new-skill");
+                let skillLevel = document.getElementById("explicit-skill-level").value;
+                let selectedSkill = skillDropdown.value;
+                let newSkill = newSkillInput.value.trim();
+                
+                if (!selectedSkill && !newSkill) {
+                    alert("Please select or enter a skill.");
+                    return;
+                }
+
+                let skillName = selectedSkill || newSkill;
+
+                // Check if the skill is already added
+                let existingSkills = document.querySelectorAll("#skills-list .skill-item span");
+                for (let skill of existingSkills) {
+                    if (skill.textContent.toLowerCase() === skillName.toLowerCase()) {
+                        alert("Skill already added!");
+                        return;
+                    }
+                }
+
+                // Add skill to input section
+                let skillsList = document.getElementById("skills-list");
+                let skillDiv = document.createElement("div");
+                skillDiv.classList.add("skill-item");
+                skillDiv.setAttribute("data-skill", skillName);
+                skillDiv.innerHTML = `
+                    <span class='skill-name'>${skillName}</span>
+                    
+                    <button type="button" class="remove-exp-skill" onclick="removeExplicitSkill('${skillName}')">Remove</button>
+                `;
+                skillsList.appendChild(skillDiv);
+
+                // Add skill to preview section
+                let previewSkillsList = document.getElementById("preview-skills");
+                let previewDiv = document.createElement("div");
+                previewDiv.classList.add("skill-preview-item");
+                previewDiv.setAttribute("data-skill", skillName);
+                previewDiv.innerHTML = `
+                    <div class="skill-container">
+                        <span class="skill-name">${skillName}</span>
+                        <div class="progress-wrapper">
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar" style="width:${getSkillWidth(skillLevel)};"></div>
+                                </div>
+                            <span class="skill-level">${skillLevel}</span>
+                        </div>
+                    </div>
+                `;
+                previewSkillsList.appendChild(previewDiv);
+
+                // Clear the input field and reset dropdown
+                skillDropdown.selectedIndex = 0;
+                newSkillInput.value = "";
+            }
+
+            function removeExplicitSkill(skillName) {
+                let skillsList = document.getElementById("skills-list");
+                let previewSkillsList = document.getElementById("preview-skills");
+
+                // Remove from input section
+                let skillItem = skillsList.querySelector(`[data-skill="${skillName}"]`);
+                if (skillItem) {
+                    skillsList.removeChild(skillItem);
+                }
+
+                // Remove from preview section
+                let previewItem = previewSkillsList.querySelector(`[data-skill="${skillName}"]`);
+                if (previewItem) {
+                    previewSkillsList.removeChild(previewItem);
+                }
+            }
+
+            function saveNewSkillToDatabase(skillName, skillLevel) {
+                fetch('/add_skill', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ skill_name: skillName })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        console.log("New skill added successfully:", skillName);
+                        addSkillToInputAndPreview(skillName, skillLevel);
+                    } else {
+                        console.error("Error adding skill:", data.error);
+                    }
+                })
+                .catch(error => console.error("Error:", error));
+            }
+
+            function displaySkills() {
+                let skillsList = document.getElementById("skills-list");
+                let previewList = document.getElementById("preview-skills");
+                skillsList.innerHTML = "";
+                previewList.innerHTML = "";
+            
+                console.log("Fetched Skills with Default Level:", fetchedSkills); // Debugging
+            
+                // **Display fetched skills in the input section**
+                fetchedSkills.forEach((skill, index) => {
+                let skillDiv = document.createElement("div");
+                skillDiv.classList.add("skill-item");
+                
+                let skillAlreadyInPreview = previewSkills.some(s => s.skill_name === skill.skill_name);
+                
+                skillDiv.innerHTML = `
+                    <span class='skill-name'>${skill.skill_name}</span>
+                    <select class="skill-level" id="skill-level" data-index="${index}">
+                        <option value="Poor">Poor</option>
+                        <option value="Satisfactory">Satisfactory</option>
+                        <option value="Average" selected>Average</option>
+                        <option value="Very Good">Very Good</option>
+                        <option value="Excellent">Excellent</option>
+                    </select>
+                    <button type="button" onclick="addSkillToPreview(${index})" style="${skillAlreadyInPreview ? 'display: none;' : 'display: inline-block;'}" class="add-skill">Add</button>
+                    <button type="button" onclick="removePreviewSkill('${skill.skill_name}')" style="${skillAlreadyInPreview ? 'display: inline-block;' : 'display: none;'}" class="remove-skill">Remove</button>
+                `;
+                skillsList.appendChild(skillDiv);
+            });
+
+                // **Display previewed skills dynamically**
+                previewSkills.forEach((skill, index) => {
+                    let previewDiv = document.createElement("div");
+                    previewDiv.classList.add("skill-preview-item");
+                    previewDiv.innerHTML = `
+                        <span class='skill-name'>${skill.skill_name}</span>
+                        <div class='progress'>
+                            <div class='bar' style='width:${getSkillWidth(skill.level)};'></div>
+                        </div> 
+                        <span>${skill.level}</span>
+                    `;
+                    previewList.appendChild(previewDiv);
+                });
+            
+                console.log("Updated previewSkills:", previewSkills);
+            }
+            
+            function addSkillToPreview(index) {
+                let skillItem = document.querySelectorAll(".skill-item")[index];
+                let skillName = skillItem.querySelector(".skill-name").textContent.trim();
+                let skillLevelSelect = skillItem.querySelector(".skill-level");
+                let skillLevel = skillLevelSelect.value;
+                let addButton = skillItem.querySelector("button:nth-of-type(1)");
+                let removeButton = skillItem.querySelector("button:nth-of-type(2)");
+
+                // Check if skill already exists in preview
+                if (document.querySelector(`#preview-skills [data-skill="${skillName}"]`)) {
+                    alert("Skill already added to preview!");
+                    return;
+                }
+
+                // Create skill preview entry
+                let previewDiv = document.createElement("div");
+                previewDiv.classList.add("skill-preview-item");
+                previewDiv.setAttribute("data-skill", skillName);
+                previewDiv.innerHTML = `
+                    <div class="skill-container">
+                        <span class="skill-name">${skillName}</span>
+                        <div class="progress-wrapper">
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" style="width:${getSkillWidth(skillLevel)};"></div>
+                            </div>
+                            <span class="skill-level">${skillLevel}</span>
+                        </div>
+                    </div>
+                `;
+
+
+
+                // Append to preview section
+                document.getElementById("preview-skills").appendChild(previewDiv);
+
+                // Hide the Add button and show the Remove button
+                addButton.style.display = "none";
+                removeButton.style.display = "inline-block";
+            }
+
+            function addLangToPreview(button) {
+                const languageItem = button.closest("li");
+                const languageName = languageItem.querySelector("span")?.textContent.trim();
+                const progressInput = languageItem.querySelector(".progress-input");
+                const progressValue = progressInput ? progressInput.value : 0;
+                const previewLanguages = document.getElementById("previewLanguages");
+
+                // Prevent duplicate entries
+                if (previewLanguages.querySelector(`li[data-lang="${languageName}"]`)) {
+                    alert("⚠️ Language already exists in the preview!");
+                    return;
+                }
+
+                // Hide the "Add" button
+                button.style.display = "none";
+
+                // Create preview element
+                const previewLanguage = document.createElement("li");
+                previewLanguage.setAttribute("data-lang", languageName);
+                previewLanguage.innerHTML = `
+                    <span>${languageName}</span>
+                    <div class="progress-bar-container" style="margin-top: 5px;">
+                        <div class="progress-bar" style="width: ${progressValue}%;"></div>
+                    </div>
+                `;
+                previewLanguages.appendChild(previewLanguage);
+
+                // Sync progress bar on input change
+                if (progressInput) {
+                    const progressBar = previewLanguage.querySelector(".progress-bar");
+                    progressInput.addEventListener("input", () => {
+                        progressBar.style.width = `${progressInput.value}%`;
+                    });
+                }
+
+                // Create and show "Remove" button if not already present
+                let removeButton = languageItem.querySelector(".remove-button");
+                if (!removeButton) {
+                    removeButton = document.createElement("button");
+                    removeButton.textContent = "Remove";
+                    removeButton.className = "remove-button";
+                    removeButton.style.marginLeft = "10px";
+                    languageItem.appendChild(removeButton);
+                }
+                removeButton.style.display = "inline-block";
+
+                // Remove from preview and input list
+                removeButton.addEventListener("click", async () => {
+                    event.preventDefault();
+                    try {
+                        const response = await fetch("/delete_language", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({ language: languageName })
+                        });
+
+                        const result = await response.json();
+                        if (result.success) {
+                            // Remove preview item
+                            const previewItem = previewLanguages.querySelector(`li[data-lang="${languageName}"]`);
+                            if (previewItem) previewItem.remove();
+
+                            // Remove list item
+                            languageItem.remove();
+                        } else {
+                            alert("Error removing language: " + result.error);
+                        }
+                    } catch (error) {
+                        console.error("Error:", error);
+                        alert("An error occurred while removing the language.");
+                    }
+                });
+            }
+
+
+
+            function addSkillToInputAndPreview(skillName, skillLevel) {
+                let skillsList = document.getElementById("skills-list");
+                let previewSkillsList = document.getElementById("preview-skills");
+
+                // Add skill to input section (explicitly added skills)
+                let skillDiv = document.createElement("div");
+                skillDiv.classList.add("skill-item");
+                skillDiv.setAttribute("data-skill", skillName);
+                skillDiv.innerHTML = `
+                    <span class='skill-name'>${skillName}</span>
+                    <select class="skill-level"  id="skill-level" >
+                        <option value="Poor">Poor</option>
+                        <option value="Satisfactory">Satisfactory</option>
+                        <option value="Average" selected>Average</option>
+                        <option value="Very Good">Very Good</option>
+                        <option value="Excellent">Excellent</option>
+                    </select>
+                    <button type="button" class="remove-skill" onclick="removeExplicitSkill('${skillName}')">Remove</button>
+                `;
+
+                skillsList.appendChild(skillDiv);
+
+                // Add skill to preview section
+                let previewDiv = document.createElement("div");
+                previewDiv.classList.add("skill-preview-item");
+                previewDiv.setAttribute("data-skill", skillName);
+                previewDiv.innerHTML = `
+                    <span>${skillName}</span>
+                    <div class='progress-bar-container'>
+                        <div class='progress-bar' style='width:${getSkillWidth(skillLevel)};'></div>
+                    </div>
+                    <span>${skillLevel}</span>
+                `;
+
+                previewSkillsList.appendChild(previewDiv);
+            }
+
+
+
+            
+            function removePreviewSkill(skillName) {
+                let skillsList = document.getElementById("skills-list");
+                let previewSkills = document.getElementById("preview-skills");
+
+                // Remove skill from preview section
+                let previewItem = previewSkills.querySelector(`[data-skill="${skillName}"]`);
+                if (previewItem) {
+                    previewItem.remove();
+                }
+
+                // Find the corresponding skill in the input section
+                let skillItems = document.querySelectorAll(".skill-item");
+                skillItems.forEach(skillItem => {
+                    let skillText = skillItem.querySelector(".skill-name").textContent.trim();
+                    
+                    if (skillText === skillName) {
+                        let addButton = skillItem.querySelector("button:nth-of-type(1)"); // Add button
+                        let removeButton = skillItem.querySelector("button:nth-of-type(2)"); // Remove button
+
+                        // Toggle visibility: show Add button, hide Remove button
+                        if (addButton && removeButton) {
+                            addButton.style.display = "inline-block";
+                            removeButton.style.display = "none";
+                        }
+                    }
+                });
+            }
+            
+            function getSkillWidth(level) {
+                switch (level) {
+                    case "Poor": return "10%";
+                    case "Satisfactory": return "30%";
+                    case "Average": return "50%";
+                    case "Very Good": return "75%";
+                    case "Excellent": return "100%";
+                    default: return "50%";
+                }
+            }
+            // Load student skills from Flask before calling fetchSkills()
+            displaySkills();
+            
+            // Fetch all available skills from the database
+            fetchSkills();
+        </script>
+            
+    </body>
+</html>

@@ -1,0 +1,126 @@
+body {
+    background: linear-gradient(to bottom, #F0F8FF, #E6ECF5);
+    color: #333;
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    background-color: transparent;
+    padding: 20px;
+    align-items: center;
+    padding-right: 20px; /* Ensure spacing on the right */
+}
+
+/* Logo Section */
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Space between logo and text */
+}
+
+.logo-container img {
+    width: 60px; /* Adjust size as needed */
+    height: auto;
+}
+
+.logo-text h1 {
+    font-size: 1.8rem; /* Large text for Praavinya */
+    font-weight: bold;
+    color: #102A63;
+    margin: 0;
+}
+
+.logo-text h2 {
+    font-size: 1rem; /* Smaller text for AI Resume Builder */
+    color: #102A63;
+    margin-top: 5px;
+}
+
+/* Navigation */
+nav {
+    display: flex;
+    align-items: center;
+}
+
+nav ul {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    list-style: none; /* Fix unwanted bullets */
+    padding: 0; /* Remove extra padding */
+    margin: 0; /* Ensure no margin is pushing it */
+}
+
+nav a {
+    color: #102A63;
+    font-weight: bold;
+    font-size: 16px;
+    text-decoration: none;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+.container {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+h2 {
+    color: #102A63;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.resume-section {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #E6ECF5;
+    border-radius: 5px;
+}
+
+.resume-section p {
+    font-size: 16px;
+    color: #333;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background-color: #102A63;
+    color: white;
+}
+
+.btn-success {
+    background-color: #102A63;
+    color: white;
+    margin-top: 15px;
+}
+
+input[type="file"] {
+    display: block;
+    margin: 15px auto;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 100%;
+}

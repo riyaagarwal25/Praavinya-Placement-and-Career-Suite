@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Resume Template</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/selecttemp.css') }}">
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Praavinya Logo">
+                <div class="logo-text">
+                    <h1>PRAAVINYA</h1>
+                    <h2>Placement and Career Suite</h2>
+                </div>
+            </div>
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('homepage') }}">Home</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('help') }}">Help</a></li>
+                <li>
+                    <img src="{{ url_for('static', filename='images/BV.png') }}" alt="BV" class="extra-logo">
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <div class="container">
+        <h1>Select a Resume Template</h1>
+        <div class="template-container">
+            {% for i in range(1, 5) %}
+            <div class="template">
+                <p><strong>Template {{ i }}</strong></p>
+                <img src="{{ url_for('static', filename='images/template' ~ i ~ '.png') }}" 
+                     alt="Template {{ i }}" class="template-img" onclick="zoomImage(this)">
+                <button class="zoom-icon" onclick="zoomImage(this.parentElement.querySelector('.template-img'))">🔍</button>
+                <a href="{{ url_for('template' ~ i) }}" class="use-template-btn">Use this template</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Fullscreen Modal -->
+    <div id="imageModal" class="modal">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <script>
+        function zoomImage(img) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            modal.style.display = "flex";
+            modalImg.src = img.src;
+        }
+
+        function closeModal() {
+            document.getElementById('imageModal').style.display = "none";
+        }
+
+        // Close modal when clicking outside the image
+        document.getElementById('imageModal').addEventListener('click', function(event) {
+            if (event.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

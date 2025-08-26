@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage System Settings - Praavinya</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/managesystemsettings.css') }}">
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Praavinya Logo">
+                <div class="logo-text">
+                    <h1>PRAAVINYA</h1>
+                    <h2>Placement and Career Suite</h2>
+                </div>
+            </div>
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('homeadmin') }}">Home</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('help') }}">Help</a></li>
+                <li><a href="{{ url_for('logout') }}">Logout</a></li>
+                <li>
+                    <img src="{{ url_for('static', filename='images/BV.png') }}" alt="BV" class="extra-logo">
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <div class="hero-section">
+        <h2>Manage System Settings</h2>
+        <p>Configure and manage the core system settings for Praavinya AI Resume Builder.</p>
+    </div>
+    <div class="container">
+        <!-- Display Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div id="messages">
+                    {% for category, message in messages %}
+                        <p class="alert {{ category }}">{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <section class="feature">
+            <h3>Configure Sender Email</h3>
+            <p>Modify the sender email ID used for sending staff-composed emails to students.</p>
+            <button onclick="location.href='/configure_sender_email'">Configure Email</button>
+        </section>
+
+        <section class="feature">
+            <h3>Backup & Restore</h3>
+            <p>Perform system backups and restore previous states when needed.</p>
+            <button onclick="location.href='/backup_data'">Backup & Restore</button>
+        </section>
+    </div>
+    <footer>
+        <p>&copy; 2025 Praavinya. All Rights Reserved.</p>
+    </footer>
+</body>
+</html>

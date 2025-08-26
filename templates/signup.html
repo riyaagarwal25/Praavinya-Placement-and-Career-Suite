@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Praavinya</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/signup.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <meta name="google-signin-client_id" content="589011308459-pkmolg9d2stt20nbf1doq35ma412l0h6.apps.googleusercontent.com">
+</head>
+<body>
+        <header class="d-flex justify-content-between align-items-center px-4 py-3">
+            <div class="logo-container">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Praavinya Logo">
+                <div class="logo-text">
+                    <h1>PRAAVINYA</h1>
+                    <h2>Placement and Career Suite</h2>
+                </div>
+            </div>
+
+
+            <div class="login-link">
+                <span>Already have an account?</span> <a href="{{ url_for('login') }}">Login</a>
+                <img src="{{ url_for('static', filename='images/BV.png') }}" alt="Sign Up Icon" class="extra-logo">
+            </div>
+        </header>
+        
+    <div class="signup-container">
+
+        <div class="content d-flex">
+            <div class="image-section">
+                <img src="{{ url_for('static', filename='images/login.jpg') }}" alt="Sign Up Background">
+            </div>
+            <div class="form-section text-center">
+                <h2>Create Your Profile</h2>
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }}" role="alert">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+                
+               
+                <!-- Registration Form -->
+                <form id="signup-form" action="{{ url_for('register') }}" method="POST">
+                    <div class="form-group mb-3">
+                        <input type="text" id="full_name" name="full_name" class="form-control" placeholder="Full Name" required style="width: 300px; padding: 12px; font-size: 16px; height:40px;" oninput="validateName()">
+                        <small id="name_error" style="color: red; display: none;">Invalid name. Avoid spaces/numbers/special chars.</small>                    </div>
+                    <div class="form-group mb-3">
+                        <input type="email" name="email" class="form-control" placeholder="Email" required id="email" pattern="^[a-zA-Z0-9._%+-]+@banasthali\.in$" title="Please enter an email address of your domain">
+                        <div id="email-feedback" class="text-danger mt-2"></div>
+                    </div>
+                    <div class="form-group mb-2 position-relative">
+                        <input 
+                            type="password" 
+                            name="password" 
+                            class="form-control" 
+                            placeholder="Create Password" 
+                            required 
+                            id="password"
+                            pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}"
+                            title="Password must be at least 8 characters long, include an uppercase letter, a lowercase letter, a number, and a special character."
+                        >
+                        <i class="fas fa-eye toggle-password" id="toggle-password"></i>
+                    </div>
+                    <div id="password-feedback" class="text-start text-danger mb-1"></div>
+                    <div class="form-group mb-2 position-relative">
+                        <input 
+                            type="password" 
+                            name="confirm_password" 
+                            class="form-control" 
+                            placeholder="Confirm Password" 
+                            required 
+                            id="confirm-password">
+                        <i class="fas fa-eye toggle-password" id="toggle-confirm-password"></i>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Sign Up</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <script src="https://apis.google.com/js/platform.js" async defer></script>
+    <script>
+        // Password visibility toggling
+        const passwordInput = document.getElementById('password');
+        const togglePassword = document.getElementById('toggle-password');
+        const confirmPasswordInput = document.getElementById('confirm-password');
+        const toggleConfirmPassword = document.getElementById('toggle-confirm-password');
+
+        togglePassword.addEventListener('click', function() {
+            const isPassword = passwordInput.type === "password";
+            passwordInput.type = isPassword ? "text" : "password";
+            togglePassword.classList.toggle('fa-eye');
+            togglePassword.classList.toggle('fa-eye-slash');
+        });
+
+        toggleConfirmPassword.addEventListener('click', function() {
+            const isPassword = confirmPasswordInput.type === "password";
+            confirmPasswordInput.type = isPassword ? "text" : "password";
+            toggleConfirmPassword.classList.toggle('fa-eye');
+            toggleConfirmPassword.classList.toggle('fa-eye-slash');
+        });
+
+        // Password validation
+        document.getElementById('password').addEventListener('input', function() {
+            const password = this.value;
+            const feedback = [];
+
+            if (!/[a-z]/.test(password)) feedback.push("Include at least one lowercase letter.");
+            if (!/[A-Z]/.test(password)) feedback.push("Include at least one uppercase letter.");
+            if (!/\d/.test(password)) feedback.push("Include at least one number.");
+            if (!/[@$!%*?&]/.test(password)) feedback.push("Include at least one special character.");
+            if (password.length < 8) feedback.push("Password must be at least 8 characters long.");
+
+            const feedbackContainer = document.getElementById('password-feedback');
+            feedbackContainer.innerHTML = feedback.length ? feedback.join('<br>') : '';
+        });
+
+        // Password confirmation validation
+        document.getElementById('signup-form').addEventListener('submit', function(event) {
+            const email = document.getElementById('email').value;
+            const password = passwordInput.value;
+            const confirmPassword = confirmPasswordInput.value;
+
+            if (!email.endsWith('@banasthali.in')) {
+                event.preventDefault();
+                document.getElementById('email-feedback').textContent = 'Only banasthali emails are allowed.';
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                event.preventDefault();
+                alert('Passwords do not match! Please try again.');
+            }
+        });
+
+        const emailInput = document.getElementById('email');
+        const emailFeedback = document.getElementById('email-feedback');
+
+        emailInput.addEventListener('blur', function() {
+            const email = emailInput.value.trim();
+
+            // Send an AJAX request to check if the email exists
+            fetch('/register', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ email: email })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'error') {
+                    emailFeedback.textContent = data.message;
+                } else {
+                    emailFeedback.textContent = '';
+                }
+            })
+            .catch(error => {
+                console.error('Error checking email:', error);
+            });
+        });
+
+        function onSignIn(googleUser) {
+            const profile = googleUser.getBasicProfile();
+            console.log('Name: ' + profile.getName());
+            console.log('Email: ' + profile.getEmail());
+            var id_token = googleUser.getAuthResponse().id_token;
+        }
+    </script>
+    <script>
+        function validateName() {
+            let nameInput = document.getElementById("full_name");
+            let errorText = document.getElementById("name_error");
+            let nameValue = nameInput.value.trim();
+        
+            let namePattern = /^[A-Za-z\s'-]+$/;  // Allows letters, spaces, hyphens, and apostrophes.
+        
+            if (nameValue.length < 2 || !namePattern.test(nameValue) || /^\d+$/.test(nameValue)) {
+                errorText.style.display = "block";
+                nameInput.setCustomValidity("Invalid name format.");
+            } else {
+                errorText.style.display = "none";
+                nameInput.setCustomValidity("");
+            }
+        }
+        </script>
+</body>
+</html>

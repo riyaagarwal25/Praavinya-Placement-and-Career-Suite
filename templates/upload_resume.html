@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Resume</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/upload_resume.css') }}">
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Praavinya Logo">
+                <div class="logo-text">
+                    <h1>PRAAVINYA</h1>
+                    <h2>Placement and Career Suite</h2>
+                </div>
+            </div>
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('homepage') }}">Home</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('help') }}">Help</a></li>
+                <li>
+                    <img src="{{ url_for('static', filename='images/BV.png') }}" alt="BV" class="extra-logo">
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <div class="container">
+        <h1>Upload Your Resume</h1>
+
+        <!-- Display Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div id="messages">
+                {% for category, message in messages %}
+                    <p class="alert {{ category }}">{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% endwith %}
+
+        {% if existing_resume %}
+            <!-- If resume exists, show options -->
+            <p>Your resume is already uploaded. Would you like to update it?</p>
+            <section class="actions">
+                <a href="{{ url_for('updateresume') }}" class="btn">Update Resume</a>
+            </section>
+        {% else %}
+            <!-- If no resume exists, show upload form -->
+            <form id="upload-form" action="/upload_resume" method="POST" enctype="multipart/form-data">
+                <label for="resume">Select Resume:</label>
+                <input type="file" id="resume" name="resume" accept="application/pdf" required>
+                <button type="submit">Upload</button>
+            </form>
+        {% endif %}
+    </div>
+</body>
+</html>

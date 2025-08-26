@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Praavinya - Placement and Career Suite</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/front.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <!-- Include Font Awesome for the check icon -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">    
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Praavinya Logo">
+            <div class="logo-text">
+                <h1>PRAAVINYA</h1>
+                <h2>Placement and Career Suite</h2>
+            </div>
+        </div>
+        
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('index') }}">Home</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('help') }}">Help</a></li>
+                <li><a href="{{ url_for('login') }}">Login/Sign Up</a></li>
+                <li>
+                    <img src="{{ url_for('static', filename='images/BV.png') }}" alt="BV" class="extra-logo">
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <div class="content">
+            <!-- Display Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div id="messages">
+                        {% for category, message in messages %}
+                            <p class="alert {{ category }}">{{ message }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+        <h1>Your future starts with a RESUME.<br>Let us help you craft it.</h1>
+            <p>
+                Praavinya is a platform that generates professional resumes for Banasthali Vidyapith students,
+                offering AI powered personalized job, internship and course opportunities based on their skills and interests.
+            </p>
+            <div class="buttons">
+                <a href="{{ url_for('login') }}" class="btn">Create Resume</a>
+                <a href="{{ url_for('seeexamples') }}" class="btn">See Examples</a>
+                <a href="#recommendations" class="btn">Get Opportunities</a>
+            </div>
+        </div>
+        <div class="resume-preview">
+            <img src="{{ url_for('static', filename='images/resume_preview.png') }}" alt="Resume Preview">
+        </div>
+    </main>
+</body>
+</html>
+<section class="templates-section" id="templates">
+    <h2>TEMPLATES FOR YOU :</h2>
+    <div class="templates-container">
+        <!-- Template Card 1 -->
+        <div class="template-card">
+            <img src="{{ url_for('static', filename='images/template1.png') }}" alt="Template 1">
+            <p>Elegant Classic</p>
+        </div>
+        <!-- Template Card 2 -->
+        <div class="template-card">
+            <img src="{{ url_for('static', filename='images/template2.png') }}" alt="Template 2">
+            <p>Professional Edge</p>
+        </div>
+        <!-- Template Card 3 -->
+        <div class="template-card">
+            <img src="{{ url_for('static', filename='images/template3.png') }}" alt="Template 3">
+            <p>Modern Minimalist</p>
+        </div>
+        <!-- Template Card 4 -->
+        <div class="template-card">
+            <img src="{{ url_for('static', filename='images/template4.png') }}" alt="Template 4">
+            <p>Fresh Start</p>
+        </div>
+    </div>
+</section>
+
+<section class="recommendations-section" id="recommendations">
+    <h2>Opportunities For You</h2>
+    <div class="recommendations-container">
+        <div id="job-recommendations" class="recommendation-category">
+            <i class="fas fa-briefcase recommendation-icon"></i>
+            <h3>Jobs</h3>
+            <p class="catchy-line">Your dream job might be just a click away!</p>
+            <a href="{{ url_for('login') }}" class="recommendation-button">View Job Opportunities</a>
+        </div>
+
+        <div id="internship-recommendations" class="recommendation-category">
+            <i class="fas fa-graduation-cap recommendation-icon"></i>
+            <h3>Internships</h3>
+            <p class="catchy-line">Launch your career with the perfect internship.</p>
+            <a href="{{ url_for('login') }}" class="recommendation-button">Explore Internships</a>
+        </div>
+        <div id="course-recommendations" class="recommendation-category">
+            <i class="fas fa-book-open recommendation-icon"></i>
+            <h3>Courses</h3>
+            <p class="catchy-line">Unlock new skills and knowledge for your future.</p>
+            <a href="{{ url_for('login') }}" class="recommendation-button">Discover Courses</a>
+        </div>
+
+<!--
+        <div id="skill-recommendations" class="recommendation-category">
+            <i class="fas fa-lightbulb recommendation-icon"></i>
+            <h3>Skill Recommendations</h3>
+            <p class="catchy-line">Boost your resume with in-demand skills.</p>
+            <button class="recommendation-button" onclick="showSkillRecommendations()">See Skill Suggestions</button>
+        </div>   -->
+    </div>
+</section>
+
+  <!-- Objectives Section -->
+  <section class="objectives-section" id="objectives">
+    <h2>Praavinya's Objectives</h2>
+    <div class="objectives-wrapper">
+        <div class="objectives-container">
+            <div class="objectives-column">
+                <ul>
+                    <li><i class="fas fa-file-alt"></i> <span class="bullet">•</span> Effortless and professional resume creation for seamless, efficient, and job-winning CVs!</li>
+                    <li><i class="fas fa-user-tie"></i> <span class="bullet">•</span> Job recommendations based on student skills and achievements.</li>
+                    <li><i class="fas fa-briefcase"></i> <span class="bullet">•</span> Easy resume sharing via download and print.</li>
+                    <li><i class="fas fa-university"></i> <span class="bullet">•</span> Staff & admin tools to simplify student profile searches.</li>
+                    <li><i class="fas fa-layer-group"></i> <span class="bullet">•</span> A diverse range of resume templates tailored for different industries.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="objectives-image">
+            <img src="{{ url_for('static', filename='images/front1.jpeg') }}" alt="Front Image">
+        </div>
+    </div>
+</section>
+
+<section class="features">
+    <h2>Key Features</h2>
+    <div class="features-container">
+        <div class="feature">
+            <div class="circle-box">
+                <i class="fas fa-check"></i> <!-- Font Awesome check icon -->
+            </div>
+            <p>AI-powered job profile Opportunities</p>
+        </div>
+        <div class="feature">
+            <div class="circle-box">
+                <i class="fas fa-check"></i>
+            </div>
+            <p>Professional resume templates</p>
+        </div>
+        <div class="feature">
+            <div class="circle-box">
+                <i class="fas fa-check"></i>
+            </div>
+            <p>Easy to use, no design skills required</p>
+        </div>
+    </div>
+</section>
+
+<!-- Staff Responsibilities Section -->
+<section class="staff-section" id="staff">
+    <h2>Staff Responsibilities</h2>
+    <div class="staff-wrapper">
+        <!-- Image on the right -->
+        <div class="staff-image">
+            <img src="{{ url_for('static', filename='images/staff.jpg') }}" alt="Staff Image">
+        </div>
+
+        <!-- Responsibilities listed in columns on the left -->
+        <div class="staff-container">
+            <div class="staff-column">
+                <ul>
+                    <li><i class="fas fa-file-alt"></i> <span class="bullet">•</span> Staff can view student resumes.</li>
+                    <li><i class="fas fa-sort"></i> <span class="bullet">•</span> Sort and search students based on skills and academic performance.</li>
+                    <li><i class="fas fa-envelope"></i> <span class="bullet">•</span> Send emails to many students at a time.</li>
+                    <li><i class="fas fa-user"></i> <span class="bullet">•</span>  View and update their accounts.</li>
+                    <li><i class="fas fa-sign-out-alt"></i> <span class="bullet">•</span> Staff can log out securely after completing their tasks.</li>
+                </ul>                
+            </div>
+        </div>
+    </div>
+</section>
+
+<button id="faq-toggle" class="faq-btn">View FAQ</button>
+
+<section class="faq" id="faq-section">
+    <h2>Frequently Asked Questions</h2>
+    <div class="question">
+        <h3>1. How can students create and share resumes on this platform?</h3>
+        <p>Students can choose from multiple professional resume templates, enter their details, and save, download, or print their resumes for easy sharing.</p>
+    </div>
+    <div class="question">
+        <h3>2. How does the job recommendation feature work?</h3>
+        <p>The platform analyzes students’ skills and achievements to suggest relevant job opportunities, internships, and certifications that match their profiles.</p>
+    </div>
+    <div class="question">
+        <h3>3. How can staff search for students based on skills and academic performance?</h3>
+        <p>Staff can use filtering options to sort and search for students based on skills, CGPA, semester, branch, and other academic details.</p>
+    </div>
+    <div class="question">
+        <h3>4. Can staff send bulk emails to students?</h3>
+        <p>Yes, staff can send emails to multiple students at once for placement updates, job openings, or other important announcements.</p>
+    </div>
+    <div class="question">
+        <h3>5. What administrative controls does the platform provide?</h3>
+        <p>Admins can add or remove students and staff, manage accounts, and perform batch-wise student data backups to ensure data security and smooth platform operation.</p>
+    </div>
+</section>
+
+
+
+<section class="cta">
+    <h2>Ready to build your dream resume?</h2>
+    <a href="{{ url_for('login') }}" class="btn">Get Started</a>
+</section>
+
+<!-- Footer Section -->
+<footer>
+    <p>&copy; 2025 AI Resume Builder. All rights reserved.</p>
+</footer>
+
+<script>
+    document.getElementById("faq-toggle").addEventListener("click", function() {
+        let faqSection = document.getElementById("faq-section");
+        if (faqSection.style.display === "none" || faqSection.style.display === "") {
+            faqSection.style.display = "block";
+            this.textContent = "Hide FAQ";
+        } else {
+            faqSection.style.display = "none";
+            this.textContent = "View FAQ";
+        }
+    });
+</script>
+
+</body>
+</html>

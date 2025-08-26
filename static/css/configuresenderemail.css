@@ -1,0 +1,186 @@
+/* General Styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+     background: linear-gradient(to bottom, #F0F8FF, #E6ECF5);
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background-color: transparent;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Space between logo and text */
+}
+
+.logo-container img {
+    width: 60px; /* Adjust size as needed */
+    height: auto;
+}
+
+.logo-text h1 {
+    font-size: 1.8rem; /* Large text for Praavinya */
+    font-weight: bold;
+    color: #102A63;
+    margin: 0;
+}
+
+.logo-text h2 {
+    font-size: 1rem; /* Smaller text for AI Resume Builder */
+    color: #102A63;
+    margin-top: 5px;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;}
+
+nav ul li {
+    margin: 0 15px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #102A63;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    text-decoration: underline;
+}
+
+.extra-logo {
+    width: 50px; /* Same size as the main logo */
+    height: auto;
+}
+
+.hero-section {
+    text-align: center;
+    padding: 30px 20px;
+    background-color: transparent;
+    color: #102A63;
+}
+
+.hero-section h2 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.hero-section p {
+    font-size: 18px;
+    margin: 0;
+}
+
+/* Centered form styling */
+.container-single {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.form-box {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    width: 100%;
+    max-width: 400px;
+    border: 2px solid #6B9FEF; /* Light blue */
+
+}
+
+.form-box label {
+    display: block;
+    font-size: 16px;
+    color: #102A63;
+    margin-bottom: 8px;
+}
+
+.form-box input {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.form-box input:read-only {
+    background-color: #f8f8f8;
+}
+
+/* App Password Section */
+#app-password-section {
+    margin-top: 20px;
+}
+
+#app-password-instructions {
+    background: #F0F8FF;
+    padding: 15px;
+    border-radius: 5px;
+    margin-top: 10px;
+    border-left: 4px solid #6B9FEF;
+    font-size: 14px;
+}
+
+#app-password-instructions h3 {
+    margin-top: 0;
+    font-size: 16px;
+    color: #102A63;
+}
+
+#app-password-instructions ol {
+    padding-left: 20px;
+    color: #333;
+    line-height: 1.5;
+}
+
+#app-password {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* Button Styling */
+.form-box button {
+    width: 100%;
+    background-color: #102A63;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.form-box button:hover {
+    background-color: #2E5AA3;
+}
+
+/* Footer */
+footer {
+    background-color: #102A63;
+    text-align: center;
+    padding: 20px;
+    color: white;
+    margin-top: auto; /* Push footer to bottom */
+}

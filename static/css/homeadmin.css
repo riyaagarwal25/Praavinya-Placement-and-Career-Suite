@@ -1,0 +1,162 @@
+/* General body reset and layout */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+     background: linear-gradient(to bottom, #F0F8FF, #E6ECF5);
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header styles */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: transparent;
+    padding: 10px;
+}
+
+
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Space between logo and text */
+}
+
+.logo-container img {
+    width: 60px; /* Adjust size as needed */
+    height: auto;
+}
+
+.logo-text h1 {
+    font-size: 1.6rem; /* Large text for Praavinya */
+    font-weight: bold;
+    color: #102A63;
+    margin: 0;
+}
+
+.logo-text h2 {
+    font-size: 1rem; /* Smaller text for AI Resume Builder */
+    color: #102A63;
+    margin-top: 5px;
+}
+
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;}
+
+nav ul li {
+    margin: 0 15px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #102A63;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    text-decoration: underline;
+}
+
+.extra-logo {
+    width: 60px; /* Same size as the main logo */
+    height: auto;
+}
+
+/* Hero section */
+.hero-section {
+    text-align: center;
+    padding: 35px 20px;
+    background-color: transparent;
+    color: #102A63;
+}
+
+.hero-section h2 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero-section p {
+    font-size: 18px;
+    margin: 0;
+}
+
+/* Grid container for features */
+.container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3-column grid */
+    gap: 20px;
+    padding: 20px;
+    flex-grow: 1;
+}
+
+/* Feature cards */
+.feature {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    padding: 45px;
+    text-align: center;
+    border: 2px solid #6B9FEF; /* Light blue */
+    display: flex;
+    flex-direction: column; /* Stacks content vertically */
+    justify-content: space-between; /* Spreads content evenly */
+}
+
+.feature h3 {
+    color: #102A63;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.feature p {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.feature .btn {
+    background: #102A63;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+
+.feature .btn:hover {
+    background: #2E5AA3;
+}
+
+/* Footer styles */
+footer {
+    background-color: #102A63;
+    text-align: center;
+    padding: 20px;
+    color: white;
+    margin-top: auto; /* Push footer to bottom */
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .container {
+        grid-template-columns: repeat(2, 1fr); /* Switch to 2-column grid */
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        grid-template-columns: 1fr; /* Single column for smaller screens */
+    }
+}

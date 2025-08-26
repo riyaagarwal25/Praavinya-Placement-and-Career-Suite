@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Praavinya</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/about.css') }}">
+</head>
+<body>
+  <header>
+    <div class="logo-container">
+      <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Praavinya Logo">
+      <div class="logo-text">
+          <h1>PRAAVINYA</h1>
+          <h2>AI Resume Builder</h2>
+      </div>
+    </div>
+    <nav>
+      <!-- Back Link -->
+      <a href="javascript:history.back()" class="back-link">Back</a>
+      <!-- Keep the Help link -->
+      
+    </nav>
+  </header>
+
+  <section class="about-section">
+    <div class="about-content">
+      <h1>About Praavinya</h1>
+      <p>We are a dedicated team of 4 members committed to empowering Banasthali Vidyapith students through our AI-powered resume builder platform. From an innovative project to a growing service, Praavinya has already helped students create impactful resumes and secure their dream opportunities.</p>
+      <p>At Praavinya, we strive for excellence by constantly improving and exploring new ways to support students in showcasing their skills and achievements effectively. Join us in crafting your future!</p>
+    </div>
+    <div class="about-image">
+      <img src="{{ url_for('static', filename='images/aboutus.png') }}" alt="Praavinya Team">
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Praavinya. All rights reserved.</p>
+  </footer>
+</body>
+</html>

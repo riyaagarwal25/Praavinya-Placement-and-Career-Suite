@@ -1,0 +1,207 @@
+
+/* General Reset */
+body, h1, h2, h3, p, ul, li, a {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    text-decoration: none;
+    list-style: none;
+    box-sizing: border-box;
+}
+
+/* Body Styling */
+body {
+    background: linear-gradient(to bottom, #F0F8FF, #F0F8FF);
+    color: #333;
+    font-size: 16px;
+    line-height: 1.6;
+}
+header {
+    display: flex;
+    justify-content: space-between;
+    background-color: transparent;
+    padding: 20px ;
+    align-items: center;
+
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Space between logo and text */
+}
+
+.logo-container img {
+    width: 60px; /* Adjust size as needed */
+    height: auto;
+}
+
+.logo-text h1 {
+    font-size: 1.8rem; /* Large text for Praavinya */
+    font-weight: bold;
+    color: #102A63;
+    margin: 0;
+}
+
+.logo-text h2 {
+    font-size: 1rem; /* Smaller text for AI Resume Builder */
+    color: #102A63;
+    margin-top: -5px;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;}
+
+nav ul li {
+    margin: 0 15px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #102A63;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    text-decoration: underline;
+}
+
+.extra-logo {
+    width: 50px; /* Same size as the main logo */
+    height: auto;
+}
+
+.profile-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+
+/* Container Styling */
+.container {
+    width: 40%; /* Adjusted width */
+    height:60%;
+    max-width: 800px; /* Prevents it from being too wide */
+    background: #fff;
+    padding: 40px;
+    border: 2px solid #102A63;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+
+    /* Center the box */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+
+
+
+.container h1 {
+    font-size: 2rem;
+    color: #102A63;
+    text-align: center;
+    margin-bottom: 10px; /* Space below heading */
+}
+
+p {
+    font-size: 1.2rem;
+    color: #333;
+    margin: 10px 0; /* Space above and below paragraphs */
+}
+
+.actions {
+    margin-top: 20px; /* Adds space above the "Update Resume" button */
+}
+
+.actions .btn {
+    padding: 10px 20px;
+    background-color: #102A63;
+    color: white;
+    font-weight: bold;
+    border-radius: 20px;
+    transition: background-color 0.3s;
+}
+
+
+/* Form Styling */
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+label {
+    font-size: 1.2rem;
+    color: #333;
+    font-weight: bold;
+}
+
+.actions .btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #102A63;
+    color: white;
+    font-weight: bold;
+    border-radius: 20px;
+    transition: background-color 0.3s;
+}
+
+input[type="text"],
+input[type="file"] {
+    padding: 10px;
+    font-size: 1rem;
+    border: 2px solid #102A63;
+    border-radius: 5px;
+}
+
+button {
+    padding: 10px 20px;
+    background-color: #102A63;
+    color: #fff;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #102A63;
+}
+
+/* Overwrite Prompt Styling */
+#overwrite-prompt {
+    background: linear-gradient(to bottom, #F0F8FF, #E6ECF5);
+    padding: 20px;
+    border: 2px solid #102A63;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+#overwrite-prompt p {
+    font-size: 1.2rem;
+    color: #102A63;
+    margin-bottom: 20px;
+}
+
+#overwrite-prompt button {
+    margin: 0 10px;
+}

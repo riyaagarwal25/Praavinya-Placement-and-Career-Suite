@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Send Mails</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/sendmails.css') }}">
+    <script>
+        function addEmail() {
+            var emailInput = document.getElementById('new-email');
+            var emailToTextArea = document.getElementById('to');
+            var newEmail = emailInput.value.trim();
+
+            if (newEmail && validateEmail(newEmail)) {
+                // Add new email to the "To" textarea, separating by commas
+                emailToTextArea.value += emailToTextArea.value ? ', ' + newEmail : newEmail;
+                emailInput.value = ''; // Clear input after adding
+            } else {
+                alert('Please enter a valid email address.');
+            }
+        }
+
+        function removeEmail() {
+            var emailInput = document.getElementById('remove-email');
+            var emailToTextArea = document.getElementById('to');
+            var emailToRemove = emailInput.value.trim();
+
+            if (emailToRemove) {
+                var emails = emailToTextArea.value.split(', ').map(function(email) { return email.trim(); });
+                var index = emails.indexOf(emailToRemove);
+
+                if (index !== -1) {
+                    // Remove the email from the list
+                    emails.splice(index, 1);
+                    emailToTextArea.value = emails.join(', ');
+                    emailInput.value = ''; // Clear input after removing
+                } else {
+                    alert('Email not found in the list.');
+                }
+            } else {
+                alert('Please enter an email address to remove.');
+            }
+        }
+
+        function validateEmail(email) {
+            var regex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            return regex.test(email);
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Praavinya Logo">
+                <div class="logo-text">
+                    <h1>PRAAVINYA</h1>
+                    <h2>Placement and Career Suite</h2>
+                </div>
+            </div>
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('homestaff') }}">Home</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('help') }}">Help</a></li>
+                <li>
+                    <img src="{{ url_for('static', filename='images/BV.png') }}" alt="BV" class="extra-logo">
+                </li>
+            </ul>
+        </nav>
+    </header>
+    
+    <div class="main-container">
+        {% if message %}
+            <div class="alert">
+                <p>{{ message }}</p>
+            </div>
+        {% endif %}
+        
+        <h2>Send Mails to Filtered Students</h2>
+        
+        <!-- Search Form -->
+        <form action="{{ url_for('sendmails') }}" method="get" class="search-form">
+            <div class="search-field">
+                <!-- Display Flash Messages -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        <div id="messages">
+                            {% for category, message in messages %}
+                                <p class="alert {{ category }}">{{ message }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endwith %}
+
+                <label for="branch">Branch:</label>
+                <select id="branch" name="branch">
+                    <option value="" {% if not request.args.get('branch') %}selected{% endif %}>Select Branch</option>
+                    <option value="BT" {% if request.args.get('branch') == 'BT' %}selected{% endif %}>Biotechnology(BT)</option>
+                    <option value="CE" {% if request.args.get('branch') == 'CE' %}selected{% endif %}>Chemical Engineering(CE)</option>
+                    <option value="CS-AI" {% if request.args.get('branch') == 'CS-AI' %}selected{% endif %}>Computer Science - Artificial Intelligence (CS-AI)</option>
+                    <option value="CS" {% if request.args.get('branch') == 'CS' %}selected{% endif %}>Computer Science (CS)</option>
+                    <option value="EC" {% if request.args.get('branch') == 'EC' %}selected{% endif %}>Electronics and Communication(EC)</option>
+                    <option value="EI" {% if request.args.get('branch') == 'EI' %}selected{% endif %}>Electronics and Instrumentations(EI)</option>
+                    <option value="EE" {% if request.args.get('branch') == 'EE' %}selected{% endif %}>Electrical Engineering(EE)</option>
+                    <option value="IT" {% if request.args.get('branch') == 'IT' %}selected{% endif %}>Information Technology (IT)</option>
+                    <option value="MT" {% if request.args.get('branch') == 'MT' %}selected{% endif %}>Mechatronics(MT)</option>
+                </select>
+            </div>
+            
+            <div class="search-field">
+                <label for="section">Section:</label>
+                <select id="section" name="section">
+                    <option value="" {% if not request.args.get('section') %}selected{% endif %}>Select</option>
+                    <option value="A" {% if request.args.get('section') == "A" %}selected{% endif %}>Section A</option>
+                    <option value="B" {% if request.args.get('section') == "B" %}selected{% endif %}>Section B</option>
+                    <option value="C" {% if request.args.get('section') == "C" %}selected{% endif %}>Section C</option>
+                    <option value="None" {% if request.args.get('section') == "None" %}selected{% endif %}>None</option>
+                </select>
+            </div>
+            
+            <div class="search-field">
+                <label for="batch">Batch:</label>
+                <select id="batch" name="batch">
+                    <option value="" {% if not request.args.get('batch') %}selected{% endif %}>Select</option>
+                    <option value="2028" {% if request.args.get('batch') == "2028" %}selected{% endif %}>Batch 2028</option>
+                    <option value="2027" {% if request.args.get('batch') == "2027" %}selected{% endif %}>Batch 2027</option>
+                    <option value="2026" {% if request.args.get('batch') == "2026" %}selected{% endif %}>Batch 2026</option>
+                    <option value="2025" {% if request.args.get('batch') == "2025" %}selected{% endif %}>Batch 2025</option>
+                    <option value="2024" {% if request.args.get('batch') == "2024" %}selected{% endif %}>Batch 2024</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="btn">Search</button>
+        </form>
+        
+        <!-- Filtered Students -->
+        {% if students %}
+        <h3>Filtered Students</h3>
+        <table class="student-list">
+            <thead>
+                <tr>
+                    <th>Roll No</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>ID</th>
+                    <th>Section</th>
+                    <th>Branch</th>
+                    <th>Batch</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td>{{ student.roll_no }}</td>
+                    <td>{{ student.name }}</td>
+                    <td>{{ student.email }}</td>
+                    <td>{{ student.ID }}</td>
+                    <td>{{ student.section }}</td>
+                    <td>{{ student.branch }}</td>
+                    <td>{{ student.batch }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>No students found matching your criteria.</p>
+        {% endif %}
+        
+        <!-- Email Compose Section -->
+        <h2>Compose Email</h2>
+        <div class="draft-mail-container">
+            <form action="{{ url_for('sendmails') }}" method="POST" enctype="multipart/form-data">
+                <input type="hidden" name="branch" value="{{ request.args.get('branch') }}">
+                <input type="hidden" name="section" value="{{ request.args.get('section') }}">
+                <input type="hidden" name="batch" value="{{ request.args.get('batch') }}">
+
+                <label for="to">To:</label>
+                <textarea id="to" name="to">
+                    {% if students %}
+                        {{ students | map(attribute='email') | join(', ') }}
+                    {% endif %}
+                </textarea>
+
+                <!-- Add Email -->
+                <label for="new-email">Add Email:</label>
+                <div class="email-input">
+                    <input type="email" id="new-email" placeholder="Enter an email to add">
+                    <button type="button" class="btn-small" onclick="addEmail()">Add</button>
+                </div>
+
+                <!-- Remove Email -->
+                <label for="remove-email">Remove Email:</label>
+                <div class="email-input">
+                    <input type="email" id="remove-email" placeholder="Enter an email to remove">
+                    <button type="button" class="btn-small" onclick="removeEmail()">Remove</button>
+                </div>
+
+                <!-- Subject and Message -->
+                <label for="subject">Subject:</label>
+                <input type="text" id="subject" name="subject" required>
+                
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" required></textarea>
+                
+                <!-- Attachment Section -->
+                <div class="email-manage-container">
+                    <label for="attachment">Attach File:</label>
+                    <input type="file" id="attachment" name="attachments" multiple>
+                </div>
+
+                <button type="submit" class="btn">Send Mails</button>
+            </form>
+        </div>
+    </div>
+    <footer>
+        <p>&copy; 2025 Praavinya AI Resume Builder. All Rights Reserved.</p>
+    </footer>
+</body>
+</html>

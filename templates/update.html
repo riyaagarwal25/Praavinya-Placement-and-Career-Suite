@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Resume</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/update.css') }}">
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Praavinya Logo">
+                <div class="logo-text">
+                    <h1>PRAAVINYA</h1>
+                    <h2>Placement and Career Suite</h2>
+                </div>
+            </div>
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('homepage') }}">Home</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('help') }}">Help</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <div class="container">
+        <h2>Update Your Resume</h2>
+        
+        <!-- Display Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div id="messages">
+                    {% for category, message in messages %}
+                        <p class="alert {{ category }}">{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% if resume_exists %}
+            <div class="resume-section">
+                <p><strong>See the existing resume:</strong></p>
+                <a href="{{ url_for('reviewresume') }}" target="_blank" class="btn btn-primary">Click here</a>
+                <p style="margin-top: 10px;">Want to replace it? Upload a new one below.</p>
+            </div>
+        {% else %}
+            <div class="resume-section">
+                <p><strong>No resume found.</strong> Upload your resume now.</p>
+            </div>
+        {% endif %}
+
+        
+        <form action="{{ url_for('updateresume') }}" method="post" enctype="multipart/form-data">
+            <label for="resume">Upload New Resume (PDF only):</label>
+            <input type="file" id="resume" name="resume" accept="application/pdf" required>
+            <button type="submit" class="btn btn-success">Upload & Replace</button>
+        </form>
+    </div>
+</body>
+</html>

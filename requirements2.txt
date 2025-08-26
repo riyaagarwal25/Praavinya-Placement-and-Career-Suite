@@ -1,0 +1,8 @@
+Flask
+Flask-Mail
+itsdangerous
+Werkzeug
+SQLAlchemy
+python-dotenv
+openpyxl
+requests

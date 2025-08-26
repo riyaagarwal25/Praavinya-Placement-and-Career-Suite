@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Students</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/searchstudent.css') }}">
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Praavinya Logo">
+                <div class="logo-text">
+                    <h1>PRAAVINYA</h1>
+                    <h2>Placement and Career Suite</h2>
+                </div>
+            </div>
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('homestaff') }}">Home</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('help') }}">Help</a></li>
+                <li>
+                    <img src="{{ url_for('static', filename='images/BV.png') }}" alt="BV" class="extra-logo">
+                </li>
+            </ul>
+        </nav>
+    </header>
+    
+    <div class="side-panel" id="side-panel">
+        <h3>Select a Search Criterion</h3>
+    </div>
+
+    <div class="main-container">
+        <!-- Display Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div id="messages">
+                    {% for category, message in messages %}
+                        <p class="alert {{ category }}">{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <div class="content-area">
+            <div class="side-panel" id="search-input-area">
+                <h2>Search Students (if a criterion not needed, leave it blank):</h2>
+                <form action="{{ url_for('search_student') }}" method="get">
+                    <!-- CGPA Search -->
+                    <label for="cgpa">Search by CGPA:</label>
+                    <input 
+                        type="text" 
+                        id="cgpa" 
+                        name="cgpa" 
+                        placeholder="Enter CGPA (e.g., 8.5)" 
+                        value="{{ request.args.get('cgpa', '') }}"
+                    >
+
+                    <!-- Branch Dropdown -->
+                    <label for="branch">Search by Branch:</label>
+                    <select id="branch" name="branch">
+                        <option value="" {% if not request.args.get('branch') %}selected{% endif %}>Select Branch</option>
+                        <option value="BT" {% if request.args.get('branch') == 'BT' %}selected{% endif %}>Biotechnology(BT)</option>
+                        <option value="CE" {% if request.args.get('branch') == 'CE' %}selected{% endif %}>Chemical Engineering(CE)</option>
+                        <option value="CS-AI" {% if request.args.get('branch') == 'CS-AI' %}selected{% endif %}>Computer Science - Artificial Intelligence (CS-AI)</option>
+                        <option value="CS" {% if request.args.get('branch') == 'CS' %}selected{% endif %}>Computer Science (CS)</option>
+                        <option value="EC" {% if request.args.get('branch') == 'EC' %}selected{% endif %}>Electronics and Communication(EC)</option>
+                        <option value="EI" {% if request.args.get('branch') == 'EI' %}selected{% endif %}>Electronics and Instrumentations(EI)</option>
+                        <option value="EE" {% if request.args.get('branch') == 'EE' %}selected{% endif %}>Electrical Engineering(EE)</option>
+                        <option value="IT" {% if request.args.get('branch') == 'IT' %}selected{% endif %}>Information Technology (IT)</option>
+                        <option value="MT" {% if request.args.get('branch') == 'MT' %}selected{% endif %}>Mechatronics(MT)</option>
+                    </select>
+
+                    <!-- Skills Dropdown -->
+                    <label for="skills">Search by Skills:</label>
+                    <select id="skills" name="skills">
+                        
+                        <option value="" {% if not request.args.get('skills') %}selected{% endif %}>Select Skill</option>
+                        {% for skill in skills_options %}
+                        
+                        <option value="{{ skill.value }}" {% if request.args.get('skills') == skill.value|string %}selected{% endif %}>
+                            {{ skill.label }}
+                        </option>
+                        {% endfor %}
+                    </select>
+
+                    <!-- Section Dropdown -->
+                    <label for="section">Search by Section:</label>
+                    <select id="section" name="section">
+                        <option value="" {% if not request.args.get('section') %}selected{% endif %}>Select Section</option>
+                        <option value="A" {% if request.args.get('section') == "A" %}selected{% endif %}>Section A</option>
+                        <option value="B" {% if request.args.get('section') == "B" %}selected{% endif %}>Section B</option>
+                        <option value="C" {% if request.args.get('section') == "C" %}selected{% endif %}>Section C</option>
+                        <option value="None" {% if request.args.get('section') == "None" %}selected{% endif %}>None</option>
+                    </select>
+
+                    <!-- Batch Dropdown -->
+                    <label for="batch">Search by Batch:</label>
+                    <select id="batch" name="batch">
+                        <option value="" {% if not request.args.get('batch') %}selected{% endif %}>Select Batch</option>
+                        <option value="2026" {% if request.args.get('batch') == "2026" %}selected{% endif %}>Batch 2026</option>
+                        <option value="2025" {% if request.args.get('batch') == "2025" %}selected{% endif %}>Batch 2025</option>
+                        <option value="2024" {% if request.args.get('batch') == "2024" %}selected{% endif %}>Batch 2024</option>
+                        <option value="2023" {% if request.args.get('batch') == "2023" %}selected{% endif %}>Batch 2023</option>
+                        <option value="2022" {% if request.args.get('batch') == "2022" %}selected{% endif %}>Batch 2022</option>
+                    </select>
+                    
+                    <label for="sort_by">Sort by:</label>
+                    <select id="sort_by" name="sort_by" required>
+                        <option value="roll_no" {% if request.args.get('sort_by') == 'roll_no' %}selected{% endif %}>Roll Number</option>
+                        <option value="name" {% if request.args.get('sort_by') == 'name' %}selected{% endif %}>Name</option>
+                        <option value="ID" {% if request.args.get('sort_by') == 'ID' %}selected{% endif %}>ID</option>
+                        <option value="section" {% if request.args.get('sort_by') == 'section' %}selected{% endif %}>Section</option>
+                        <option value="branch" {% if request.args.get('sort_by') == 'branch' %}selected{% endif %}>Branch</option>
+                        <option value="batch" {% if request.args.get('sort_by') == 'batch' %}selected{% endif %}>Batch</option>
+                        <option value="cgpa" {% if request.args.get('sort_by') == 'cgpa' %}selected{% endif %}>CGPA</option>
+                    </select>
+
+                    <label for="order">Order:</label>
+                    <select id="order" name="order" required>
+                        <option value="asc" {% if request.args.get('order') == 'asc' %}selected{% endif %}>Ascending</option>
+                        <option value="desc" {% if request.args.get('order') == 'desc' %}selected{% endif %}>Descending</option>
+                    </select>
+                    <div class="button-group">
+                        <button type="submit" class="btn">Search</button>
+                        <button type="button" class="btn" onclick="resetSearch()">Refresh</button>
+                    </div>
+                    
+                </form>
+            </div>
+            
+            <div class="download-btn-container">
+                <a href="{{ url_for('download_searched_csv', cgpa=request.args.get('cgpa'), branch=request.args.get('branch'), skills=request.args.get('skills'), section=request.args.get('section'), batch=request.args.get('batch')) }}" class="btn-download-csv">Download CSV</a>
+            </div>
+
+            <div id="search-results">
+                {% if error %}
+                    <p style="color: red;">{{ error }}</p>
+                {% elif students %}
+                    {% if search_by %}
+                        <p>Results filtered by <strong>{{ search_by }}</strong>.</p>
+                    {% endif %}
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Roll No</th>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Program</th>
+                                <th>Phone No</th>
+                                <th>Email</th>
+                                <th>CGPA</th>
+                                <th>Branch</th>
+                                <th>Skills</th>
+                                <th>Section</th>
+                                <th>Batch</th>
+                                <th>Documents</th> <!-- Add column for links -->
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for student in students %}
+                            <tr>
+                                <td>{{ student.roll_no }}</td>
+                                <td>{{ student.ID }}</td>
+                                <td>{{ student.name }}</td>
+                                <td>{{ student.program }}</td>
+                                <td>{{ student.phone_no }}</td>
+                                <td>{{ student.email }}</td>
+                                <td>{{ student.cgpa }}</td>
+                                <td>{{ student.branch }}</td>
+                                <td>{{ student.skills }}</td>
+                                <td>{{ student.section }}</td>
+                                <td>{{ student.batch }}</td>
+                                <td>
+                                    <a href="{{ url_for('uploaded_file', filename=student.roll_no ~ '_resume.pdf') }}" target="_blank">Resume</a><br>
+                                    <a href="{{ url_for('uploaded_file', filename=student.roll_no ~ '_aadhar_card.pdf') }}" target="_blank">Aadhar Card</a><br>
+                                    <a href="{{ url_for('uploaded_file', filename=student.roll_no ~ '_10th_result.pdf') }}" target="_blank">10th Result</a><br>
+                                    <a href="{{ url_for('uploaded_file', filename=student.roll_no ~ '_12th_result.pdf') }}" target="_blank">12th Result</a><br>
+                                    <a href="{{ url_for('uploaded_file', filename=student.roll_no ~ '_latest_marksheet.pdf') }}" target="_blank">Latest Marksheet</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>                    
+                {% else %}
+                    {% if search_by %}
+                        <p>Results filtered by <strong>{{ search_by }}</strong>.</p>
+                        <p>No students found matching your criteria.</p>
+                    {% endif %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <script>
+        function resetSearch() {
+            window.location.href = "{{ url_for('search_student') }}";
+        }
+    </script>
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2025 Praavinya AI Resume Builder. All Rights Reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

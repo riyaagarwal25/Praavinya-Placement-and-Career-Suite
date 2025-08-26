@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configure Sender Email - Praavinya</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/configuresenderemail.css') }}">
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Praavinya Logo">
+                <div class="logo-text">
+                    <h1>PRAAVINYA</h1>
+                    <h2>Placement and Career Suite</h2>
+                </div>
+            </div>
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('managesystemsettings') }}">Back</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('help') }}">Help</a></li>
+                <li><a href="{{ url_for('logout') }}">Logout</a></li>
+                <li>
+                    <img src="{{ url_for('static', filename='images/BV.png') }}" alt="BV" class="extra-logo">
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="hero-section">
+        <h2>Configure Sender Email</h2>
+        <p>Update the email address used by staff for student communication.</p>
+    </div>
+
+    <div class="container-single">
+        
+
+        <form action="{{ url_for('configure_sender_email') }}" method="POST" class="form-box">
+            <!-- Display Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div id="messages">
+                        {% for category, message in messages %}
+                            <p class="alert {{ category }}">{{ message }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+            <label for="current-email">Current Sender Email:</label>
+            <input type="email" id="current-email" name="current_email" value="{{ current_email }}" readonly>
+            
+            <label for="new-email">New Sender Email:</label>
+            <input type="email" id="new-email" name="new_email" placeholder="Enter new sender email" required>
+            
+            <!-- App Password Section (Hidden initially) -->
+            <div id="app-password-section" style="display: none;">
+                <label for="app-password">App Password:</label>
+                <input type="password" id="app-password" name="app_password" placeholder="Enter App Password" required>
+                
+                <div id="app-password-instructions">
+                    <h3>How to Generate App Password:</h3>
+                    <ol>
+                        <li>Go to <a href="https://myaccount.google.com/apppasswords" target="_blank">Google App Passwords</a>.</li>
+                        <li>Log in to the new sender email account.</li>
+                        <li>Select "Mail" as the app and "Other" as the device.</li>
+                        <li>Generate and copy the 16-character password.</li>
+                        <li>Paste it in the field above.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <button type="submit">Update Email</button>
+        </form>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Praavinya. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById("new-email").addEventListener("input", function () {
+            document.getElementById("app-password-section").style.display = "block";
+        });
+    </script>
+
+</body>
+</html>

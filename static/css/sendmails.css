@@ -1,0 +1,269 @@
+/* Basic reset */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+     background: linear-gradient(to bottom, #F0F8FF, #E6ECF5);
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background-color: transparent;
+    flex-wrap: nowrap; /* Prevent wrapping */
+}
+
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Space between logo and text */
+}
+
+.logo-container img {
+    width: 50px; /* Adjust size as needed */
+    height: auto;
+}
+
+.logo-text h1 {
+    font-size: 1.6rem; /* Large text for Praavinya */
+    font-weight: bold;
+    color: #102A63;
+    margin: 0;
+}
+
+.logo-text h2 {
+    font-size: 1rem; /* Smaller text for AI Resume Builder */
+    color: #102A63;
+    margin-top: 5px;
+}
+
+
+/* Navigation */
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Adds consistent spacing */
+}
+
+nav ul li {
+    display: flex;
+    align-items: center;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #102A63;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    text-decoration: underline;
+}
+
+/* Extra Logo */
+.extra-logo {
+    width: 50px; /* Ensures uniformity */
+    height: 50px; /* Keeps it square */
+    object-fit: contain; /* Ensures proper scaling */
+}
+
+.alert {
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: #e6ffe6;
+    color: #333;
+    border: 1px solid #00cc44;
+    border-radius: 5px;
+    font-size: 14px;
+}
+.alert p {
+    margin: 0;
+}
+
+/* Search Form Styling */
+.search-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.search-field label {
+    font-weight: bold;
+    color: #102A63;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.search-field select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+button.btn {
+    width: 80%;
+    height:60%;
+    padding: 10px 14px;
+    background-color: #102A63;
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-size: 14px;
+    margin-top: 22px;
+}
+
+button.btn:hover {
+    background-color: #2E5AA3;
+}
+
+/* Filtered Students Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+table thead th {
+    background-color: #102A63;
+    color: white;
+    padding: 10px;
+    text-align: left;
+}
+
+table tbody td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    background-color: #f9f9f9;
+}
+
+/* Compose Email Section */
+.draft-mail-container {
+    margin: 20px auto;
+    padding: 30px;
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    width: 90%;
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.draft-mail-container label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #102A63;
+    margin-bottom: 5px;
+}
+
+.draft-mail-container input[type="email"],
+.draft-mail-container input[type="text"],
+.draft-mail-container input[type="file"],
+.draft-mail-container textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+    background-color: #f8f9fa;
+    color: #333;
+    margin-bottom: 5px;
+    margin-top: 10px;
+}
+
+.draft-mail-container textarea#to {
+    background-color: #f1f1f1;
+    border: 1px dashed #ccc;
+    color: #555;
+    font-family: monospace;
+    resize: vertical;
+    height: 20px;
+}
+
+.draft-mail-container textarea#message {
+    background-color: #f1f1f1;
+    border: 1px dashed #ccc;
+    color: #555;
+    font-family: monospace;
+    resize: vertical;
+    height: 100px;
+}
+
+
+.draft-mail-container button {
+    align-self: flex-end;
+    padding: 8px 16px;
+    background-color: #102A63;
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-size: 14px;
+}
+
+.draft-mail-container button:hover {
+    background-color: #2E5AA3;
+}
+
+/* Footer */
+footer {
+    background-color: #102A63;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: auto;
+}
+
+/* Center the Send Mails button */
+button[type="submit"].btn {
+    display: block;
+    margin: 20px auto; /* Centers the button horizontally */
+    padding: 10px 20px; /* Adjust padding for better appearance */
+    background-color: #102A63; /* Maintain the theme color */
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-size: 14px;
+}
+
+button[type="submit"].btn:hover {
+    background-color: #2E5AA3; /* Slightly lighter blue on hover */
+}
+
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .draft-mail-container {
+        width: 95%;
+    }
+
+    .search-form {
+        grid-template-columns: 1fr;
+    }
+}

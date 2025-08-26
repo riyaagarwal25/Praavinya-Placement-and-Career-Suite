@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Praavinya - Review Your Resume</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/reviewresume.css') }}">
+    
+    <!-- PDF.js Viewer -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='pdfjs/web/viewer.css') }}">
+    <script src="{{ url_for('static', filename='pdfjs/build/pdf.js') }}"></script>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Praavinya Logo">
+                <div class="logo-text">
+                    <h1>PRAAVINYA</h1>
+                    <h2>Placement and Career Suite</h2>
+                </div>
+            </div>
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('homepage') }}">Home</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('help') }}">Help</a></li>
+                <li>
+                    <img src="{{ url_for('static', filename='images/BV.png') }}" alt="BV" class="extra-logo">
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Display Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div id="messages">
+                    {% for category, message in messages %}
+                        <p class="alert {{ category }}">{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        
+        <section class="resume-review">
+            <h2>Your Uploaded Resume</h2>
+
+            <div id="pdf-viewer">
+                <iframe src="{{ url_for('static', filename='pdfjs/web/viewer.html') }}?file={{ url_for('uploaded_file', filename=resume_pdf_filename) }}" width="100%" height="600px"></iframe>
+            </div>
+        </section>
+
+        
+    </main>
+</body>
+</html>

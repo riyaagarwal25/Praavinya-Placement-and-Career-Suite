@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Portal - Praavinya</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/homestaff.css') }}">
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Praavinya Logo">
+                <div class="logo-text">
+                    <h1>PRAAVINYA</h1>
+                    <h2>Placement and Career Suite</h2>
+                </div>
+            </div>
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('homestaff') }}">Home</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('help') }}">Help</a></li>
+                <li><a href="{{ url_for('staffaccount') }}">Account</a></li>
+                <li><a href="{{ url_for('logout') }}">Logout</a></li>
+                <li>
+                    <img src="{{ url_for('static', filename='images/BV.png') }}" alt="BV" class="extra-logo">
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <div class="hero-section">
+        <!-- Display Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div id="messages">
+                    {% for category, message in messages %}
+                        <p class="alert {{ category }}">{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <div class="hero-content">
+            <h2>Welcome to the Staff Portal!</h2>
+            <p>Your gateway to managing student profiles and resumes with ease and efficiency.</p>
+        </div>
+    </div>
+    <div class="container">
+        <section class="feature" id="search">
+            <h3>Search Students</h3>
+            <p>Find students based on various criteria like name, skills, or graduation year.</p>
+            <a href="{{ url_for('search_student') }}" class="btn">Search Students</a>
+        </section>
+
+        <section class="feature" id="view-resumes">
+            <h3>View Student Resumes</h3>
+            <p>Access and review student resumes.</p>
+            <a href="{{ url_for('view_resume') }}" class="btn">View Resumes</a>
+        </section>
+
+        <section class="feature" id="send-mails">
+            <h3>Send Mails</h3>
+            <p>Send important updates or notifications to students via email.</p>
+            <a href="{{ url_for('sendmails') }}" class="btn">Send Mails</a>
+        </section>
+    </div>
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2025 Praavinya. All Rights Reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

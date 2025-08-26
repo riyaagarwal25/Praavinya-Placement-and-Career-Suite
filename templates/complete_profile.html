@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Profile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/complete_profile.css') }}">
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #eceaea;
+            font-weight: bold;
+        }
+        .section-title {
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+            color: #333;
+        }
+    </style>
+    <script>
+        function addField(containerId, templateId) {
+            const container = document.getElementById(containerId);
+            const template = document.getElementById(templateId);
+            const clone = template.content.cloneNode(true);
+            container.appendChild(clone);
+        }
+
+        function removeField(element) {
+            element.closest('.dynamic-field').remove();
+        }
+        function addPoint(fieldName, button) {
+            const container = button.parentNode.querySelector('.description-points-container');
+
+            const newPointInput = document.createElement('input');
+            newPointInput.type = 'text';
+            newPointInput.name = fieldName; 
+            newPointInput.classList.add('form-control', 'mb-2');
+            newPointInput.placeholder = 'Enter a point';
+            newPointInput.required = true;
+
+            container.appendChild(newPointInput);
+        }
+
+
+        function removeField(button) {
+            // Remove the entire dynamic field (project, experience, or education)
+            const field = button.closest('.dynamic-field');
+            field.remove();
+        }
+    </script>
+    <script>
+        function editProject(button) {
+            let row = button.closest("tr");
+            let cells = row.querySelectorAll(".editable");
+            cells.forEach(cell => {
+                cell.contentEditable = "true";
+                cell.style.backgroundColor = "#fffde7";  // Light yellow to indicate edit mode
+            });
+    
+            button.style.display = "none";  // Hide "Edit" button
+            row.querySelector(".commit-btn").style.display = "inline-block";  // Show "Commit Changes" button
+        }
+    
+        function commitChanges(button) {
+            let row = button.closest("tr");
+            let projectId = row.dataset.projectId;
+            let cells = row.querySelectorAll(".editable");
+            let updatedData = {
+                project_id: projectId,
+                title: cells[0].innerText.trim(),
+                start_date: cells[1].innerText.trim(),
+                end_date: cells[2].innerText.trim(),
+                description: cells[3].innerText.trim()
+            };
+
+            fetch("/update_proj", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(updatedData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert(data.message); // Show success message from server
+                    cells.forEach(cell => {
+                        cell.contentEditable = "false";
+                        cell.style.backgroundColor = "";
+                    });
+                    button.style.display = "none";  // Hide "Commit Changes" button
+                    row.querySelector(".edit-btn").style.display = "inline-block";  // Show "Edit" button
+                } else {
+                    alert("Error: " + data.message);
+                }
+            })
+            .catch(error => {
+                alert("Request failed: " + error);
+            });
+        }
+    
+        function removeProject(button) {
+            let row = button.closest("tr");
+            let projectId = row.dataset.projectId;
+    
+            if (confirm("Are you sure you want to delete this project?")) {
+                fetch("/delete_proj", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ project_id: projectId })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert("Project deleted successfully!");
+                        row.remove();
+                    } else {
+                        alert("Error deleting project.");
+                    }
+                });
+            }
+        }
+
+        // Edit Education
+        function editEducation(button) {
+            let row = button.closest("tr");
+            let cells = row.querySelectorAll(".editable");
+            cells.forEach(cell => {
+                cell.contentEditable = "true";
+                cell.style.backgroundColor = "#fffde7";  // Light yellow to indicate edit mode
+            });
+
+            button.style.display = "none";  // Hide "Edit" button
+            row.querySelector(".commit-btn").style.display = "inline-block";  // Show "Commit Changes" button
+        }
+
+        // Commit Education Changes
+        function commitEducationChanges(button) {
+            let row = button.closest("tr");
+            let eduId = row.dataset.eduId;
+            let cells = row.querySelectorAll(".editable");
+
+            let updatedData = {
+                edu_id: eduId,
+                institution_name: cells[0].innerText.trim(),
+                degree: cells[1].innerText.trim(),
+                field_of_study: cells[2].innerText.trim(),
+                start_date: cells[3].innerText.trim(),
+                end_date: cells[4].innerText.trim(),
+                cgpa: cells[5].innerText.trim(),
+                description: cells[6].innerText.trim() // Added description field
+            };
+
+            fetch("/update_edu", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(updatedData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert(data.message);
+                    cells.forEach(cell => {
+                        cell.contentEditable = "false";
+                        cell.style.backgroundColor = "";
+                    });
+                    button.style.display = "none";
+                    row.querySelector(".edit-btn").style.display = "inline-block";
+                } else {
+                    alert("Error: " + data.message);
+                }
+            })
+            .catch(error => alert("Request failed: " + error));
+        }
+
+        // Remove Education
+        function removeEducation(button) {
+            let row = button.closest("tr");
+            let eduId = row.dataset.eduId;
+
+            if (confirm("Are you sure you want to delete this education record?")) {
+                fetch("/delete_edu", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ edu_id: eduId })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert("Education record deleted successfully!");
+                        row.remove();
+                    } else {
+                        alert("Error deleting education record.");
+                    }
+                });
+            }
+        }
+
+        // Edit Experience
+        function editExperience(button) {
+            let row = button.closest("tr");
+            let cells = row.querySelectorAll(".editable");
+            cells.forEach(cell => {
+                cell.contentEditable = "true";
+                cell.style.backgroundColor = "#fffde7";  
+            });
+
+            button.style.display = "none";
+            row.querySelector(".commit-btn").style.display = "inline-block";
+        }
+
+        // Commit Experience Changes
+        function commitExperienceChanges(button) {
+            let row = button.closest("tr");
+            let expId = row.dataset.expId;
+            let cells = row.querySelectorAll(".editable");
+
+            let updatedData = {
+                exp_id: expId,
+                company_name: cells[0].innerText.trim(),
+                role: cells[1].innerText.trim(),
+                start_date: cells[2].innerText.trim(),
+                end_date: cells[3].innerText.trim(),
+                description: cells[4].innerText.trim()
+            };
+
+            fetch("/update_exp", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(updatedData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert(data.message);
+                    cells.forEach(cell => {
+                        cell.contentEditable = "false";
+                        cell.style.backgroundColor = "";
+                    });
+                    button.style.display = "none";
+                    row.querySelector(".edit-btn").style.display = "inline-block";
+                } else {
+                    alert("Error: " + data.message);
+                }
+            })
+            .catch(error => alert("Request failed: " + error));
+        }
+
+        // Remove Experience
+        function removeExperience(button) {
+            let row = button.closest("tr");
+            let expId = row.dataset.expId;
+
+            if (confirm("Are you sure you want to delete this experience?")) {
+                fetch("/delete_exp", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ exp_id: expId })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert("Experience deleted successfully!");
+                        row.remove();
+                    } else {
+                        alert("Error deleting experience.");
+                    }
+                });
+            }
+        }
+
+
+    </script>
+    
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Praavinya Logo">
+                <div class="logo-text">
+                    <h1>PRAAVINYA</h1>
+                    <h2>Placement and Career Suite</h2>
+                </div>
+            </div>
+        <nav>
+            <ul>
+                <li><a href="javascript:history.back()" class="back-link">Back</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('help') }}">Help</a></li>
+                <li><a href="{{ url_for('logout') }}">Logout</a></li>
+                <li>
+                    <img src="{{ url_for('static', filename='images/BV.png') }}" alt="BV" class="extra-logo">
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=True) %}
+        {% if messages %}
+            <div class="container mt-3">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+
+    <div class="container mt-5">
+        <h1 class="mb-4">{{user.name.split(' ')[0]}}'s Profile</h1>
+
+        {% if no_records %}
+            <p>No project/experience/education added yet.</p>
+        {% else %}
+        <!-- Projects Table -->
+        <div class="mb-4">
+            <h3 class="section-title">Projects</h3>
+            {% if projects %}
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Description</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for project in projects %}
+                    <tr data-project-id="{{ project.project_id }}">
+                        <td contenteditable="false" class="editable">{{ project.title }}</td>
+                        <td contenteditable="false" class="editable">{{ project.start_date }}</td>
+                        <td contenteditable="false" class="editable">{{ project.end_date }}</td>
+                        <td contenteditable="false" class="editable">
+                            <ul>
+                                {% for point in project.description_points %}
+                                    <li>{{ point }}</li>
+                                {% endfor %}
+                            </ul>
+                        </td>
+                        <td>
+                            <button class="btn btn-warning btn-sm edit-btn" onclick="editProject(this)">Edit</button>
+                            <button class="btn btn-success btn-sm commit-btn" onclick="commitChanges(this)" style="display:none;">Commit Changes</button>
+                            <button class="btn btn-danger btn-sm" onclick="removeProject(this)">Remove</button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            
+            {% else %}
+            <p>No projects added yet.</p>
+            {% endif %}
+        </div>
+
+        <!-- Experience Table -->
+        <div class="mb-4">
+            <h3 class="section-title">Experience</h3>
+            {% if experiences %}
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Company Name</th>
+                        <th>Role</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Description</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for experience in experiences %}
+                    <tr data-exp-id="{{ experience.exp_id }}">
+                        <td contenteditable="false" class="editable">{{ experience.company_name }}</td>
+                        <td contenteditable="false" class="editable">{{ experience.role }}</td>
+                        <td contenteditable="false" class="editable">{{ experience.start_date }}</td>
+                        <td contenteditable="false" class="editable">{{ experience.end_date }}</td>
+                        <td contenteditable="false" class="editable">
+                            <ul>
+                                {% for point in experience.description_points %}
+                                <li>{{ point }}</li>
+                                {% endfor %}
+                            </ul>
+                        </td>
+                        <td>
+                            <button class="btn btn-warning btn-sm edit-btn" onclick="editExperience(this)">Edit</button>
+                            <button class="btn btn-success btn-sm commit-btn" onclick="commitExperienceChanges(this)" style="display:none;">Commit Changes</button>
+                            <button class="btn btn-danger btn-sm remove-btn" onclick="removeExperience(this)">Remove</button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p>No experiences added yet.</p>
+            {% endif %}
+        </div>
+
+        <!-- Education Table -->
+        <div class="mb-4">
+            <h3 class="section-title">Education</h3>
+            {% if education %}
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Institution</th>
+                        <th>Degree</th>
+                        <th>Field of Study</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>CGPA</th>
+                        <th>Description</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for edu in education %}
+                    <tr data-edu-id="{{ edu.edu_id }}">
+                        <td contenteditable="false" class="editable">{{ edu.institution_name }}</td>
+                        <td contenteditable="false" class="editable">{{ edu.degree }}</td>
+                        <td contenteditable="false" class="editable">{{ edu.field_of_study }}</td>
+                        <td contenteditable="false" class="editable">{{ edu.start_date }}</td>
+                        <td contenteditable="false" class="editable">{{ edu.end_date }}</td>
+                        <td contenteditable="false" class="editable">{{ edu.cgpa }}</td>
+                        <td contenteditable="false" class="editable">
+                            <ul>
+                                {% for point in edu.description_points %}
+                                <li>{{ point }}</li>
+                                {% endfor %}
+                            </ul>
+                        </td>
+                        
+                        <td>
+                            <button class="btn btn-warning btn-sm edit-btn" onclick="editEducation(this)">Edit</button>
+                            <button class="btn btn-success btn-sm commit-btn" onclick="commitEducationChanges(this)" style="display:none;">Commit Changes</button>
+                            <button class="btn btn-danger btn-sm remove-btn" onclick="removeEducation(this)">Remove</button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p>No education records added yet.</p>
+            {% endif %}
+        </div>
+        {% endif %}
+
+
+        <h1 class="mb-4">Complete Your Profile</h1>
+        <form action="/complete_profile" method="POST">
+            <!-- Projects Section -->
+            <div class="mb-4">
+                <h3>Projects</h3>
+                <div id="projects-container"></div>
+                <button type="button" class="btn btn-primary mt-2" onclick="addField('projects-container', 'project-template')">Add Project</button>
+            </div>
+
+            <!-- Experience Section -->
+            <div class="mb-4">
+                <h3>Experience</h3>
+                <div id="experience-container"></div>
+                <button type="button" class="btn btn-primary mt-2" onclick="addField('experience-container', 'experience-template')">Add Experience</button>
+            </div>
+
+            <!-- Education Section -->
+            <div class="mb-4">
+                <h3>Education</h3>
+                <div id="education-container"></div>
+                <button type="button" class="btn btn-primary mt-2" onclick="addField('education-container', 'education-template')">Add Education</button>
+            </div>
+
+            <div class="submit-container">
+                <button type="submit" class="btn btn-success">Submit</button>
+            </div>
+        </form>
+
+        <!-- Project Template -->
+        <template id="project-template">
+            <div class="dynamic-field border p-3 rounded mb-3">
+                <label>Project Title</label>
+                <input type="text" name="projects[][title]" class="form-control mb-2" required>
+                <label>Start Date (Month,Year)</label>
+                <input type="text" name="projects[][start_date]" class="form-control mb-2" required>
+                <label>End Date (Month,Year / Present)</label>
+                <input type="text" name="projects[][end_date]" class="form-control mb-2">
+                <label>Description (Enter each point on a new line)</label>
+                <textarea name="projects[][description]" class="form-control mb-2" rows="3"  required></textarea>
+                <button type="button" class="btn btn-danger" onclick="removeField(this)">Remove</button>
+            </div>
+        </template>
+
+        <!-- Experience Template -->
+        <template id="experience-template">
+            <div class="dynamic-field border p-3 rounded mb-3">
+                <label>Company Name</label>
+                <input type="text" name="experience[][company_name]" class="form-control mb-2" required>
+                <label>Role</label>
+                <input type="text" name="experience[][role]" class="form-control mb-2" required>
+                <label>Start Date (Month,Year)</label>
+                <input type="text" name="experience[][start_date]" class="form-control mb-2" required>
+                <label>End Date (Month,Year / Present)</label>
+                <input type="text" name="experience[][end_date]" class="form-control mb-2">
+                <label>Description (Enter each point on a new line)</label>
+                <textarea name="experience[][description]" class="form-control mb-2" rows="3" required></textarea>
+                <button type="button" class="btn btn-danger" onclick="removeField(this)">Remove</button>
+            </div>
+        </template>
+
+        <!-- Education Template -->
+        <template id="education-template">
+            <div class="dynamic-field border p-3 rounded mb-3">
+                <label>Institution Name</label>
+                <input type="text" name="education[][institution_name]" class="form-control mb-2" required>
+
+                <label>Degree</label>
+                <input type="text" name="education[][degree]" class="form-control mb-2" required>
+
+                <label>Field of Study</label>
+                <input type="text" name="education[][field_of_study]" class="form-control mb-2" required>
+
+                <label>Start Date (Month, Year)</label>
+                <input type="text" name="education[][start_date]" class="form-control mb-2" required>
+
+                <label>End Date (Month, Year / Present)</label>
+                <input type="text" name="education[][end_date]" class="form-control mb-2">
+
+                <label>CGPA</label>
+                <input type="text" name="education[][cgpa]" class="form-control mb-2" required>
+
+                <label>Description (Enter each point on a new line)</label>
+                <textarea name="education[][description]" class="form-control mb-2" rows="3"></textarea>
+
+                <button type="button" class="btn btn-danger" onclick="removeField(this)">Remove</button>
+            </div>
+        </template>
+
+        </template>
+
+    </div>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Staff - Admin Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/manage_staff.css') }}">
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Praavinya Logo">
+                <div class="logo-text">
+                    <h1>PRAAVINYA</h1>
+                    <h2>Placement and Career Suite</h2>
+                </div>
+            </div>
+        <nav>
+            <ul>
+                <li><a href="javascript:history.back()" class="back-link">Back</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('help') }}">Help</a></li>
+                <li><a href="{{ url_for('logout') }}">Logout</a></li>
+                <li>
+                    <img src="{{ url_for('static', filename='images/BV.png') }}" alt="BV" class="extra-logo">
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="hero-section">
+        <h2>Manage Staff</h2>
+        <p>Use the sections below to manage staff members: add, view, edit, or delete staff details.</p>
+    </div>
+
+    <div class="container">
+        <!-- Add Staff Section -->
+        <section class="feature" id="add-staff">
+            <h3>Add Staff Member</h3>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <div class="alert alert-danger">
+                        {{ messages[0] }}
+                    </div>
+                {% endif %}
+            {% endwith %}
+            <form id="staffForm" action="{{ url_for('add_staff') }}" method="POST">
+
+                <label for="staff_id">Staff ID:</label>
+                <input type="text" id="staff_id" name="staff_id" placeholder="Enter Staff ID" required>
+
+                <label for="staff_name">Name:</label>
+                <input type="text" id="staff_name" name="staff_name" placeholder="Full Name" required>
+                
+                <label for="email_bv">Email:</label>
+                <input type="email" id="email_bv" name="email_bv" placeholder="e.g., example@banasthali.in" pattern="^[a-zA-Z0-9._%+-]+@banasthali\.in$" required>
+                
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" placeholder="Password" required>
+                <button type="submit" id="add-student-btn" class="btn">Add Staff</button>
+            </form>
+        </section>
+
+        <!-- View/Edit Staff Section -->
+        <section class="feature" id="view-staff">
+            <h3>View, Edit or Delete Staff Members</h3>
+            <p>Click below to view or edit details of existing staff members.</p>
+            <a href="{{ url_for('view_staff') }}" class="btn">View/Edit Staff</a>
+        </section>
+    </div>
+    <script>
+        window.onload = function() {
+            document.getElementById("staffForm").reset();
+        };
+    </script>
+    
+</body>
+</html>

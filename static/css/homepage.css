@@ -1,0 +1,788 @@
+body, h1, h2, h3, p, ul, li, a {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    text-decoration: none;
+    list-style: none;
+    box-sizing: border-box;
+}
+
+/* Body Styling */
+body {
+    background: linear-gradient(to bottom, #F0F8FF, #E6ECF5);
+    color: #333;
+    font-size: 16px;
+}
+
+/* Header Styling */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Space between logo and text */
+}
+
+.logo-container img {
+    width: 60px; /* Adjust size as needed */
+    height: auto;
+}
+
+.logo-text h1 {
+    font-size: 1.8rem; /* Large text for Praavinya */
+    font-weight: bold;
+    color: #102A63;
+    margin: 0;
+}
+
+.logo-text h2 {
+    font-size: 1rem; /* Smaller text for AI Resume Builder */
+    color: #102A63;
+    margin-top: 5px;
+}
+nav ul {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+nav a {
+    color: #102A63;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.profile-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.extra-logo {
+    width: 60px; /* Same size as the main logo */
+    height: auto;
+}
+
+.dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    display: none;
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 150px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+}
+
+.dropdown.active .dropdown-menu {
+    display: block;
+}
+
+
+.dropdown-menu li {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.dropdown-menu li:last-child {
+    border-bottom: none;
+}
+
+.dropdown-menu li a {
+    color: #333;
+    font-size: 14px;
+}
+
+.dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+/* Main Section */
+main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 50px;
+}
+
+.content {
+    max-width: 50%;
+    margin-top: 50px; 
+}
+
+.content h1 {
+    font-size: 2.5rem;
+    color: #102A63;
+    margin-bottom: 20px;
+    font-family: 'Montserrat', sans-serif; /* Apply Montserrat font to the heading */
+}
+
+.content p {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+.buttons .btn {
+    display: inline-block;
+    margin-right: 10px;
+    padding: 10px 20px;
+    background-color: #102A63;
+    color: white;
+    border-radius: 5px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.resume-preview img {
+    max-width: 400px;
+    border: 2px solid #102A63;
+    border-radius: 5px;
+}
+
+.templates-section {
+    background-color: #F8FAFC; /* Match with the main page background */
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.templates-section h2 {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #102A63;
+    margin-bottom: 30px;
+    font-family: 'Droid Serif', serif; /* Apply Algebraic-style font */
+}
+
+.templates-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.template-card {
+    width: 200px;
+    text-align: center;
+    background-color: #fff;
+    border: 2px solid #ccc;
+    border-radius: 10px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.template-card img {
+    width: 100%;
+    height: auto;
+    border-bottom: 2px solid #ccc;
+}
+
+.template-card p {
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin: 10px 0;
+    color: #333;
+}
+
+/* Overall Section Styling */
+.objectives-section {
+    background-color: #F8FAFC;
+    padding: 60px 10%; /* Increased padding for better spacing */
+    margin-bottom: 60px;
+    border-radius: 10px; /* Soft rounded corners for the section */
+    font-family: 'Poppins', sans-serif; /* Apply Poppins font to the section */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* Light shadow for depth */
+}
+
+/* Recommendations Section Styling */
+.recommendations-section {
+    background-color: #F8FAFC;
+    padding: 50px 20px;
+    text-align: center;
+    margin-top: 50px; 
+}
+
+.recommendations-section h2 {
+    font-size: 3rem;
+    font-weight: 600;
+    color: #102A63;
+    margin-bottom: 30px;
+    font-family: 'Droid Serif', serif;
+}
+
+.recommendations-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.recommendation-category {
+    background-color: #fff; /* Light background */
+    padding: 30px; /* Increased padding */
+    border-radius: 12px; /* More rounded corners */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* More noticeable shadow */
+    text-align: center;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out; /* Added transition for smoother hover */
+    border: 1px solid #e0e0e0; /* Subtle border */
+}
+
+.recommendation-category:hover {
+    transform: translateY(-8px); /* Slightly more lift on hover */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15); /* Stronger shadow on hover */
+    background-color: #f9f9f9; /* Slightly darker background on hover */
+}
+
+.recommendation-icon {
+    font-size: 2.5rem; /* Larger icon */
+    color: #102A63;
+    margin-bottom: 15px;
+}
+
+.recommendation-category h3 {
+    font-size: 1.8rem;
+    color: #102A63;
+    margin-bottom: 15px;
+    font-family: 'Poppins', sans-serif;
+    text-align: center; /* Center the heading */
+}
+
+.catchy-line {
+    font-size: 1.2rem;
+    color: #555;
+    margin-bottom: 25px; /* Increased margin */
+    font-style: italic;
+}
+
+.recommendation-button {
+    display: inline-block;
+    padding: 12px 24px; /* Slightly larger button */
+    background-color: #102A63;
+    color: white;
+    border: none;
+    border-radius: 8px; /* More rounded button */
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.2s ease; /* Added transform to button hover */
+    margin-top: 20px; /* More space above the button */
+}
+
+.recommendation-button:hover {
+    background-color: #1E3A8A;
+    transform: scale(1.05); /* Slight scale up on button hover */
+}
+
+/* Responsive adjustments for recommendations section */
+@media (max-width: 768px) {
+    .recommendations-container {
+        grid-template-columns: 1fr;
+    }
+
+    .recommendation-category {
+        padding: 25px; /* Adjust padding for smaller screens */
+    }
+
+    .recommendation-icon {
+        font-size: 2rem; /* Adjust icon size for smaller screens */
+    }
+
+    .recommendation-button {
+        padding: 10px 20px; /* Adjust button padding for smaller screens */
+    }
+}
+
+/* Heading Styling */
+.objectives-section h2 {
+    font-size: 2.5rem; /* Larger font size for better visibility */
+    font-weight: 700; /* Bold font for impact */
+    color: #102A63;
+    text-align: center;
+    letter-spacing: 1px;
+    margin-bottom: 40px;
+    text-transform: uppercase; /* Uppercase for a strong visual effect */
+    font-family: 'Droid Serif', serif; /* Apply Algebraic-style font */
+    border-bottom: 4px solid #102A63;
+    padding-bottom: 15px;
+    transition: color 0.3s ease-in-out; /* Smooth hover effect */
+}
+
+.objectives-section h2:hover {
+    color: #102A63; /* Hover effect */
+}
+
+/* Wrapper for the content */
+.objectives-wrapper {
+    display: flex;
+    align-items: flex-start; /* Align items at the start to keep things aligned at the top */
+    justify-content: space-between;
+    gap: 50px; /* Increased gap between the two columns and the image */
+    flex-wrap: wrap;
+}
+
+/* Container for objectives list */
+.objectives-container {
+    display: flex;
+    justify-content: space-between;
+    width: 65%; /* Adjusted width to leave space for the image */
+    flex-wrap: wrap;
+    gap: 40px; /* Space between the objective boxes */
+}
+
+.objectives-column {
+    width: 80%; /* Make each column nearly half width */
+    padding: 20px;
+    background-color: #fff; /* White background for columns */
+    border-radius: 10px;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1); /* Box shadow for depth */
+    transition: transform 0.3s ease-in-out;
+}
+
+.objectives-column:hover {
+    transform: translateY(-10px); /* Hover effect to lift the column */
+}
+
+.objectives-column ul {
+    list-style: none;
+    padding: 0;
+}
+
+.objectives-column li {
+    font-size: 1.2rem;
+    color: #102A63;
+    margin-bottom: 0px;
+    display: flex;
+    align-items: center;
+    line-height: 1.5; /* Improved line height for better readability */
+    font-family: 'Roboto', sans-serif; /* Modern and clean font */
+}
+
+.objectives-column i {
+    font-family: 'Font Awesome 5 Free'; /* Font for icons */
+    color: #102A63;
+    font-size: 1.5rem;
+    margin-right: 15px;
+}
+
+/* Bullet Point Styling */
+.bullet {
+    font-size: 1.8rem;
+    color: #102A63;
+    margin-right: 10px;
+}
+
+/* Image Styling */
+.objectives-image {
+    width: 30%; /* Reduced image width to create more space for text */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.objectives-image img {
+    width: 100%; /* Make image responsive */
+    max-width: 350px; /* Limit the image size */
+    height: auto;
+    border-radius: 10px; /* Rounded corners for the image */
+    transition: transform 0.3s ease-in-out;
+}
+
+.objectives-image img:hover {
+    transform: scale(1.05); /* Image zoom effect on hover */
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+    .objectives-wrapper {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .objectives-container {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .objectives-column {
+        width: 100%;
+        margin-bottom: 30px; /* Added space between columns */
+    }
+
+    .objectives-image {
+        width: 80%;
+        margin-top: 20px;
+    }
+
+    .objectives-image img {
+        width: 100%;
+    }
+}
+/* Staff Section Styling */
+.staff-section {
+    background-color: #F8FAFC;
+    padding: 60px 10%; /* Increased padding for better spacing */
+    margin-bottom: 60px;
+    border-radius: 10px; /* Soft rounded corners for the section */
+    font-family: 'Poppins', sans-serif; /* Apply Poppins font to the section */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* Light shadow for depth */
+}
+
+/* Heading Styling */
+.staff-section h2 {
+    font-size: 2.5rem; /* Larger font size for better visibility */
+    font-weight: 700; /* Bold font for impact */
+    color: #102A63;
+    text-align: center;
+    letter-spacing: 1px;
+    margin-bottom: 40px;
+    text-transform: uppercase; /* Uppercase for a strong visual effect */
+    font-family: 'Droid Serif', serif; /* Apply Algebraic-style font */
+    border-bottom: 4px solid #102A63;
+    padding-bottom: 15px;
+    transition: color 0.3s ease-in-out; /* Smooth hover effect */
+}
+
+.staff-section h2:hover {
+    color: #102A63; /* Hover effect */
+}
+
+/* Wrapper for the content */
+.staff-wrapper {
+    display: flex;
+    align-items: flex-start; /* Align items at the start to keep things aligned at the top */
+    justify-content: space-between;
+    gap: 50px; /* Increased gap between the two columns and the image */
+    flex-wrap: wrap;
+}
+
+/* Container for staff list */
+.staff-container {
+    display: flex;
+    justify-content: space-between;
+    width: 55%; /* Adjusted width to leave space for the image */
+    flex-wrap: wrap;
+    gap: 20px; /* Space between the staff boxes */
+    margin-left: -20px; /* Negative margin will move it left */
+}
+
+.staff-column {
+    width: 80%; /* Make each column nearly half width */
+    padding: 20px;
+    background-color: #fff; /* White background for columns */
+    border-radius: 10px;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1); /* Box shadow for depth */
+    transition: transform 0.3s ease-in-out;
+}
+
+.staff-column:hover {
+    transform: translateY(-10px); /* Hover effect to lift the column */
+}
+
+.staff-column ul {
+    list-style: none;
+    padding: 0;
+}
+
+.staff-column li {
+    font-size: 1.2rem;
+    color: #102A63;
+    margin-bottom: 0px;
+    display: flex;
+    align-items: center;
+    line-height: 1.5; /* Improved line height for better readability */
+    font-family: 'Roboto', sans-serif; /* Modern and clean font */
+}
+
+.staff-column i {
+    font-family: 'Font Awesome 5 Free'; /* Font for icons */
+    color: #102A63;
+    font-size: 1.5rem;
+    margin-right: 15px;
+}
+
+/* Bullet Point Styling */
+.bullet {
+    font-size: 1.8rem;
+    color: #102A63;
+    margin-right: 10px;
+}
+
+/* Image Styling */
+.staff-image {
+    width: 40%; /* Reduced image width to create more space for text */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.staff-image img {
+    margin-top: 20px; /* Adds space above the image */
+    width: 100%; /* Make image responsive */
+    max-width: 350px; /* Limit the image size */
+    height: auto;
+    border-radius: 10px; /* Rounded corners for the image */
+    transition: transform 0.3s ease-in-out;
+}
+
+.staff-image img:hover {
+    transform: scale(1.05); /* Image zoom effect on hover */
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+    .staff-wrapper {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .staff-container {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .staff-column {
+        width: 100%;
+        margin-bottom: 30px; /* Added space between columns */
+    }
+
+    .staff-image {
+        width: 80%;
+        margin-top: 20px;
+    }
+
+    .staff-image img {
+        width: 100%;
+    }
+}
+
+/* FAQ Button */
+.faq-btn {
+    display: block;
+    width: fit-content;
+    margin: 30px auto;
+    padding: 12px 24px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #fff;
+    background-color: #102A63;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.faq-btn:hover {
+    background-color: #102A63;
+    transform: scale(1.05);
+}
+
+/* FAQ Section - Initially Hidden */
+.faq {
+    display: none; /* Hidden by default */
+    background-color: #F8FAFC;
+    padding: 60px 20px;
+    margin-top: 20px;
+    border-radius: 8px;
+}
+
+.faq h2 {
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: #102A63;
+    text-align: center;
+    margin-bottom: 40px;
+    letter-spacing: 1px;
+}
+
+.question {
+    background-color: #F8FAFC;
+    border: 1px solid #e1d3d6;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    padding: 20px;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.question:hover {
+    background-color: #E6ECF5;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.question h3 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #102A63;
+    margin-bottom: 12px;
+}
+
+.question p {
+    font-size: 1.2rem;
+    color: #102A63;
+    line-height: 1.6;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .faq h2 {
+        font-size: 2rem;
+    }
+
+    .question h3 {
+        font-size: 1.4rem;
+    }
+
+    .question p {
+        font-size: 1rem;
+    }
+}
+
+.cta {
+    background-color: #102A63;
+    color: white;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.cta h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.cta .btn {
+    display: inline-block;
+    margin-right: 10px;
+    padding: 10px 20px;
+    background-color: #E6ECF5;
+    color: #102A63;
+    border-radius: 5px;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 20px; /* Add space above the button */
+}
+
+
+.cta .btn:hover {
+    background-color: #E6ECF5;
+    transform: scale(1.1); /* Enlarge the button on hover */
+}
+
+/* Footer Section */
+footer {
+    background-color: #102A63;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+}
+
+footer p {
+    font-size: 1rem;
+}
+
+/* Responsiveness */
+@media (max-width: 768px) {
+    .features {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .feature {
+        margin-bottom: 30px;
+    }
+
+    .cta h2 {
+        font-size: 2rem;
+    }
+
+    .cta .btn {
+        font-size: 1.2rem;
+        padding: 12px 24px;
+    }
+}
+
+/* Feature Section Styling */
+/* Feature Section Styling */
+.features {
+    text-align: center;
+    background-color: #F8FAFC; /* Soft background color */
+    padding: 50px 20px;
+}
+
+.features h2 {
+    font-size: 3rem; /* Larger and bold font for the heading */
+    font-weight: 700;
+    color: #102A63;
+    margin-bottom: 40px;
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    max-width: 80%; /* Ensure the heading doesn't stretch too wide */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Container for features */
+.features-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap; /* Ensure features are aligned properly on smaller screens */
+}
+
+/* Individual feature box */
+.feature {
+    display: flex;
+    flex-direction: column; /* Align circle box above the text */
+    align-items: center; /* Center the circle box and text */
+    gap: 10px; /* Space between circle box and text */
+    width: 250px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+}
+
+/* Styling for the circle box */
+.circle-box {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%; /* Make it circular */
+    background-color: #102A63; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 2rem; /* Ensure the check mark is visible */
+}
+
+/* Styling for the check mark icon inside the circle */
+.circle-box i {
+    font-size: 1.8rem; /* Slightly larger tick mark */
+}
+
+/* Styling for the text */
+.feature p {
+    font-size: 1.2rem;
+    color: #102A63;
+}
+
+/* Responsive Design for Small Screens */
+@media (max-width: 900px) {
+    .features-container {
+        flex-direction: column;
+    }
+
+    .feature {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+}

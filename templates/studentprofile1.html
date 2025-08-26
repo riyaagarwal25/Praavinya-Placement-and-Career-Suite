@@ -1,0 +1,472 @@
+<!-- non_editable.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enter Personal Details1- Praavinya</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/studentprofile.css') }}">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <h2 class="text-center">Enter Your Personal Details</h2>
+        <p class="required-info">
+            The details on this page are necessary to be filled to move ahead and use the website.
+        </p>
+        
+        <!-- Display flash messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="alert alert-dismissible fade show mt-3" role="alert">
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }} alert-dismissible fade show">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                    <button type="button" class="close" data-bs-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+            {% endif %}
+        {% endwith %}
+        
+        <form method="POST" action="{{ url_for('studentprofile1') }}" enctype="multipart/form-data">
+            
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="roll_no" class="form-label">Roll Number*</label>
+                    <input type="number" name="roll_no" class="form-control {% if 'roll_no' in errors %}is-invalid{% endif %}" 
+                           id="roll_no" value="{{ form_data.get('roll_no', '') }}">
+                    <div class="invalid-feedback">{{ errors.get('roll_no', '') }}</div>
+                </div>
+        
+                <div class="col-md-4 mb-3">
+                    <label for="enrolment_no" class="form-label">Enrollment Number*</label>
+                    <input type="text" name="enrolment_no" class="form-control {% if 'enrolment_no' in errors %}is-invalid{% endif %}" 
+                           id="enrolment_no" value="{{ form_data.get('enrolment_no', '') }}">
+                    <div class="invalid-feedback">{{ errors.get('enrolment_no', '') }}</div>
+                </div>
+        
+                <div class="col-md-4 mb-3">
+                    <label for="ID" class="form-label">Student ID*</label>
+                    <input type="text" name="ID" class="form-control {% if 'ID' in errors %}is-invalid{% endif %}" 
+                           id="ID" maxlength="10" value="{{ form_data.get('ID', '') }}" 
+                           pattern="BTBT[A-Z0-9]{6}" 
+                           title="ID must start with 'BTBT' followed by 6 uppercase letters or numbers.">
+                    <div class="invalid-feedback">{{ errors.get('ID', '') }}</div>
+                </div>
+                
+            </div>
+
+            <div class="row">
+                <!-- First Name -->
+                <div class="col-md-4 mb-3">
+                    <label for="first_name" class="form-label">First Name*</label>
+                    <input type="text" name="first_name" class="form-control {% if 'first_name' in errors %}is-invalid{% endif %}" 
+                           id="first_name" value="{{ form_data.get('first_name', '') }}">
+                    <div class="invalid-feedback">{{ errors.get('first_name', '') }}</div>
+                </div>
+            
+                <!-- Middle Name -->
+                <div class="col-md-4 mb-3">
+                    <label for="middle_name" class="form-label">Middle Name</label>
+                    <input type="text" name="middle_name" class="form-control" 
+                           id="middle_name" value="{{ form_data.get('middle_name', '') }}">
+                </div>
+            
+                <!-- Last Name -->
+                <div class="col-md-4 mb-3">
+                    <label for="last_name" class="form-label">Last Name</label>
+                    <input type="text" name="last_name" class="form-control" 
+                           id="last_name" value="{{ form_data.get('last_name', '') }}">
+                </div>
+            </div>
+            
+            <div class="row">
+                <!-- Father's Name -->
+                <div class="col-md-6 mb-3">
+                    <label for="father_name" class="form-label">Father's Name</label>
+                    <input type="text" name="father_name" class="form-control" id="father_name" 
+                        value="{{ form_data.get('father_name', '') }}">
+                </div>
+
+                <!-- Mother's Name -->
+                <div class="col-md-6 mb-3">
+                    <label for="mother_name" class="form-label">Mother's Name</label>
+                    <input type="text" name="mother_name" class="form-control" id="mother_name" 
+                        value="{{ form_data.get('mother_name', '') }}">
+                </div>
+            </div>
+
+            <div class="row">
+                <!-- Section -->
+                <div class="col-md-6 mb-3">
+                    <label for="section" class="form-label">Section*</label>
+                    <select name="section" class="form-select {% if 'section' in errors %}is-invalid{% endif %}" id="section">
+                        <option value="">Choose</option>
+                        <option value="None" {% if form_data.get('section') == 'None' %}selected{% endif %}>None</option>
+                        <option value="A" {% if form_data.get('section') == 'A' %}selected{% endif %}>A</option>
+                        <option value="B" {% if form_data.get('section') == 'B' %}selected{% endif %}>B</option>
+                        <option value="C" {% if form_data.get('section') == 'C' %}selected{% endif %}>C</option>
+                    </select>
+                    <div class="invalid-feedback">{{ errors.get('section', '') }}</div>
+                </div>
+                
+                <!-- Branch -->
+                <div class="col-md-6 mb-3">
+                    <label for="branch" class="form-label">Branch*</label>
+                    <select name="branch" class="form-select {% if 'branch' in errors %}is-invalid{% endif %}" id="branch">
+                        <option value="">Choose</option>
+                        <option value="BT" {% if form_data.get('branch') == 'BT' %}selected{% endif %}>Biotechnology(BT)</option>
+                        <option value="CE" {% if form_data.get('branch') == 'CE' %}selected{% endif %}>Chemical Engineering(CE)</option>
+                        <option value="EC" {% if form_data.get('branch') == 'EC' %}selected{% endif %}>Electronics and Communication(EC)</option>
+                        <option value="EI" {% if form_data.get('branch') == 'EI' %}selected{% endif %}>Electronics and Instrumentations(EI)</option>
+                        <option value="EE" {% if form_data.get('branch') == 'EE' %}selected{% endif %}>Electrical Engineering(EE)</option>
+                        <option value="CS-AI" {% if form_data.get('branch') == 'CS-AI' %}selected{% endif %}>Computer Science - Artificial Intelligence (CS-AI)</option>
+                        <option value="CS" {% if form_data.get('branch') == 'CS' %}selected{% endif %}>Computer Science (CS)</option>
+                        <option value="IT" {% if form_data.get('branch') == 'IT' %}selected{% endif %}>Information Technology (IT)</option>
+                        <option value="MT" {% if form_data.get('branch') == 'MT' %}selected{% endif %}>Mechatronics(MT)</option>
+                    </select>
+                    <div class="invalid-feedback">{{ errors.get('branch', '') }}</div>
+                </div>
+            </div>
+            
+            
+            
+            <div class="row">
+                <!-- Program -->
+                <div class="col-md-6 mb-3">
+                    <label for="program" class="form-label">Program(Course)*</label>
+                    <input type="text" name="program" class="form-control {% if 'program' in errors %}is-invalid{% endif %}" id="program" value="{{ form_data.get('program', '') }}">
+                    <div class="invalid-feedback">{{ errors.get('program', '') }}</div>
+                </div>
+                <!-- Batch -->
+                <div class="col-md-6 mb-3">
+                    <label for="batch" class="form-label">Batch (Year of Passing)*</label>
+                    <select name="batch" class="form-select {% if 'batch' in errors %}is-invalid{% endif %}" id="batch">
+                        <option value="">Choose</option>
+                        {% for year in range(2025, 2031) %}  <!-- Adjust range as needed -->
+                        <option value="{{ year }}" {% if form_data.get('batch') == year|string %}selected{% endif %}>{{ year }}</option>
+                        {% endfor %}
+                    </select>
+                    <div class="invalid-feedback">{{ errors.get('batch', '') }}</div>
+                </div>                
+            </div>
+            
+            <!-- Address -->
+            <div class="mb-3">
+                <label for="address" class="form-label">Address*</label>
+                <textarea name="address" class="form-control {% if 'address' in errors %}is-invalid{% endif %}" id="address" rows="3">{{ form_data.get('address', '') }}</textarea>
+                <div class="invalid-feedback">{{ errors.get('address', '') }}</div>
+            </div>
+            
+            <!-- Phone Number -->
+            <div class="mb-3">
+                <label for="phone_no" class="form-label">Phone Number*</label>
+                <input type="tel" name="phone_no" class="form-control {% if 'phone_no' in errors %}is-invalid{% endif %}" id="phone_no" value="{{ form_data.get('phone_no', '') }}">
+                <div class="invalid-feedback">{{ errors.get('phone_no', '') }}</div>
+            </div>
+
+            <!-- Skills Dropdown -->
+            <div class="mb-3">
+                <label for="skills" class="form-label">Skills*</label>
+                <select name="skills" class="form-select" id="skills" required multiple>
+                    <option value="" disabled>Choose Skill</option>
+                    {% for skill in skills %}
+                        <option value="{{ skill.skill_id }}" 
+                            {% if skill.skill_id in selected_skills %}selected{% endif %}>
+                            {{ skill.skill_name | capitalize }}
+                        </option>
+                    {% endfor %}
+                    <option value="other">Don't find your skill? Click here to enter.</option>
+                </select>
+
+                <!-- Input field for new skill -->
+                <div id="new_skill_container" style="display:none;">
+                    <label for="new_skill" class="form-label">Enter New Skill</label>
+                    <input type="text" id="new_skill" class="form-control mt-2" placeholder="Enter new skill">
+                    <button type="button" class="btn btn-secondary mt-2" onclick="addNewSkill()">Add Skill</button>
+                </div>
+            </div>
+
+            <!-- Resume Upload -->
+            <div class="mb-3">
+                <label for="resume_pdf" class="form-label">Upload Resume (PDF)</label>
+                <input type="file" name="resume_pdf" class="form-control" id="resume_pdf" accept=".pdf">
+                <div class="mt-2">
+                    <button type="button" class="btn btn-danger btn-sm remove-btn" id="remove_resume" style="display: none;">Remove Uploaded File</button>
+                </div>
+            </div>
+
+            <!-- Aadhar Card Upload -->
+            <div class="mb-3">
+                <label for="aadhar_card" class="form-label">Upload Aadhar Card (PDF)*</label>
+                <input type="file" name="aadhar_card" class="form-control" id="aadhar_card" accept=".pdf" required>
+                <div class="mt-2">
+                    <button type="button" class="btn btn-danger btn-sm" id="remove_aadhar" style="display: none;">Remove Uploaded File</button>
+                </div>
+            </div>
+
+            <!-- 10th Result Upload -->
+            <div class="mb-3">
+                <label for="result_10th" class="form-label">Upload 10th Result (PDF)*</label>
+                <input type="file" name="result_10th" class="form-control" id="result_10th" accept=".pdf" required>
+                <div class="mt-2">
+                    <button type="button" class="btn btn-danger btn-sm" id="remove_result_10th" style="display: none;">Remove Uploaded File</button>
+                </div>
+            </div>
+
+            <!-- 12th Result Upload -->
+            <div class="mb-3">
+                <label for="result_12th" class="form-label">Upload 12th Result (PDF)*</label>
+                <input type="file" name="result_12th" class="form-control" id="result_12th" accept=".pdf" required>
+                <div class="mt-2">
+                    <button type="button" class="btn btn-danger btn-sm" id="remove_result_12th" style="display: none;">Remove Uploaded File</button>
+                </div>
+            </div>
+            <!-- Latest Semester Marks Upload -->
+            <div class="mb-3">
+                <label for="latest_sem_marksheet" class="form-label">Upload Latest Semester Marks (PDF)*</label>
+                <input type="file" name="latest_sem_marksheet" class="form-control" id="latest_sem_marksheet" accept=".pdf" required>
+                <div class="mt-2">
+                    <button type="button" class="btn btn-danger btn-sm" id="remove_marksheet" style="display: none;">Remove Uploaded File</button>
+                </div>
+            </div>
+
+
+            <div class="d-grid gap-2 d-md-flex justify-content-md-center mt-3">
+                <button type="submit" class="btn btn-primary">Save & Continue</button>
+            </div>
+                       
+        </form>
+        
+
+    </div>
+    <script>
+        // script for everything
+        document.getElementById("studentForm").addEventListener("submit", function(event) {
+            let requiredFields = ["roll_no", "enrolment_no", "ID", "first_name", "section", "branch", "program", "batch", "address", "phone_no"];
+            let isValid = true;
+    
+            requiredFields.forEach(function(fieldId) {
+                let field = document.getElementById(fieldId);
+                if (!field.value.trim()) {
+                    field.classList.add("is-invalid");
+                    isValid = false;
+                } else {
+                    field.classList.remove("is-invalid");
+                }
+            });
+    
+            if (!isValid) {
+                event.preventDefault(); // Prevent form submission
+                alert("Please fill in all required fields.");
+            }
+        });
+    
+        // Ensure file inputs display validation errors if missing
+        document.getElementById("studentForm").addEventListener("submit", function(event) {
+            let fileFields = ["aadhar_card", "result_10th", "result_12th", "latest_sem_marksheet"];
+            let isFileValid = true;
+    
+            fileFields.forEach(function(fileId) {
+                let fileInput = document.getElementById(fileId);
+                if (!fileInput.files.length) {
+                    fileInput.classList.add("is-invalid");
+                    isFileValid = false;
+                } else {
+                    fileInput.classList.remove("is-invalid");
+                }
+            });
+    
+            if (!isFileValid) {
+                event.preventDefault();
+                alert("Please upload all required documents.");
+            }
+        });
+    </script>
+    
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const skillsSelect = document.getElementById("skills");
+            const newSkillContainer = document.getElementById("new_skill_container");
+            const newSkillInput = document.getElementById("new_skill");
+
+            // Show input field when "Other" is selected, but prevent it from being added as a skill
+            skillsSelect.addEventListener("change", function () {
+                if (skillsSelect.value === "other") {
+                    newSkillContainer.style.display = "block"; // Show input field
+                    skillsSelect.value = ""; // Reset selection to prevent "other" from being selected
+                } else {
+                    newSkillContainer.style.display = "none";
+                }
+            });
+
+            // Function to add a new skill dynamically
+            window.addNewSkill = function () {
+                const skillName = newSkillInput.value.trim();
+                if (!skillName) {
+                    alert('Please enter a skill name.');
+                    return;
+                }
+                
+                fetch('/add_new_skill', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ skill_name: skillName })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // Create a new option dynamically
+                        const newSkillItem = document.createElement('option');
+                        newSkillItem.value = data.skill_id;
+                        newSkillItem.textContent = skillName;
+                        newSkillItem.selected = true;
+                        skillsSelect.appendChild(newSkillItem);
+
+                        // Reset input and hide input field
+                        newSkillInput.value = "";
+                        newSkillContainer.style.display = "none";
+
+                        alert('Skill added successfully!');
+                    } else {
+                        alert(data.error);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error adding skill:', error);
+                    alert('Error adding skill.');
+                });
+            };
+
+            // Function to remove a selected skill
+            window.removeSkill = function (skillId) {
+                const optionToRemove = skillsSelect.querySelector(`option[value="${skillId}"]`);
+                if (optionToRemove) {
+                    optionToRemove.selected = false;
+                }
+            };
+
+            // Initialize Select2 for enhanced UI
+            $(document).ready(function () {
+            const $skills = $('#skills');
+            const $newSkillContainer = $('#new_skill_container');
+            const $newSkillInput = $('#new_skill');
+
+            // Initialize Select2
+            $skills.select2({
+                placeholder: "Choose Skill",
+                allowClear: true
+            });
+
+            // Listen for skill selection
+            $skills.on('select2:select', function (e) {
+                const selected = e.params.data;
+
+                // If "other" is selected, show input field and remove it from selection
+                if (selected.id === 'other') {
+                    // Remove "other" from selected values
+                    let current = $skills.val();
+                    current = current.filter(val => val !== 'other');
+                    $skills.val(current).trigger('change');
+
+                    // Show new skill input
+                    $newSkillContainer.show();
+                    $newSkillInput.focus();
+                }
+            });
+        });
+
+        });
+
+    </script>
+        
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Function to handle file input changes
+            function handleFileInputChange(inputId, removeBtnId) {
+                const fileInput = document.getElementById(inputId);
+                const removeBtn = document.getElementById(removeBtnId);
+
+                // Show the button when a file is selected
+                fileInput.addEventListener('change', function () {
+                    if (fileInput.files.length > 0) {
+                        removeBtn.style.display = 'inline-block';
+                    } else {
+                        removeBtn.style.display = 'none';
+                    }
+                });
+
+                // Clear the file input and hide the button when "Remove" is clicked
+                removeBtn.addEventListener('click', function () {
+                    fileInput.value = ''; // Clear the file input
+                    removeBtn.style.display = 'none'; // Hide the button
+                });
+            }
+
+            // Apply the function to each file input and its corresponding remove button
+            handleFileInputChange('resume_pdf', 'remove_resume');
+            handleFileInputChange('aadhar_card', 'remove_aadhar');
+            handleFileInputChange('result_10th', 'remove_result_10th');
+            handleFileInputChange('result_12th', 'remove_result_12th');
+            handleFileInputChange('latest_sem_marksheet', 'remove_marksheet');
+        });
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const phoneInput = document.getElementById("phone_no");
+            const whatsappInput = document.getElementById("whatsapp_no");
+            const parentsInput = document.getElementById("parents_contact");
+    
+            function validatePhoneNumber(inputField) {
+                let errorDiv = inputField.nextElementSibling;
+                if (!errorDiv || !errorDiv.classList.contains("invalid-feedback")) {
+                    errorDiv = document.createElement("div");
+                    errorDiv.classList.add("invalid-feedback");
+                    inputField.parentNode.appendChild(errorDiv);
+                }
+    
+                const phonePattern = /^[6-9]\d{9}$/; // Ensures 10 digits and starts with 6-9
+                if (inputField.value && !phonePattern.test(inputField.value)) {
+                    inputField.classList.add("is-invalid");
+                    errorDiv.textContent = "Please enter a valid 10-digit phone number.";
+                    return false;
+                } else {
+                    inputField.classList.remove("is-invalid");
+                    errorDiv.textContent = "";
+                    return true;
+                }
+            }
+    
+            // Validate on input
+            [phoneInput, whatsappInput, parentsInput].forEach(input => {
+                if (input) {
+                    input.addEventListener("input", function () {
+                        validatePhoneNumber(input);
+                    });
+                }
+            });
+    
+            // Validate on form submission
+            document.querySelector("form").addEventListener("submit", function (event) {
+                let valid = true;
+                [phoneInput, whatsappInput, parentsInput].forEach(input => {
+                    if (input && !validatePhoneNumber(input)) {
+                        valid = false;
+                    }
+                });
+                if (!valid) {
+                    event.preventDefault(); // Prevent form submission
+                }
+            });
+        });
+    </script>
+    
+</body>
+</html>

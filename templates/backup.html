@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backup & Restore - Admin Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/backup.css') }}">
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Praavinya Logo">
+                <div class="logo-text">
+                    <h1>PRAAVINYA</h1>
+                    <h2>Placement and Career Suite</h2>
+                </div>
+            </div>
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('managesystemsettings') }}">Back</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('help') }}">Help</a></li>
+                <li><a href="{{ url_for('logout') }}">Logout</a></li>
+                <li>
+                    <img src="{{ url_for('static', filename='images/BV.png') }}" alt="BV" class="extra-logo">
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="hero-section">
+        <h2>Backup & Recovery</h2>
+        <p>Select a batch to backup student data.</p>
+    </div>
+
+    <div class="container">
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=True) %}
+            {% if messages %}
+                <div class="container mt-3">
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        <section class="feature">
+            <h3>Backup Student Data</h3>
+
+            <form action="{{ url_for('backup') }}" method="POST">
+                <label for="batch">Select Batch:</label>
+                <select id="batch" name="batch" required>
+                    <option value="2025">2025</option>
+                    <option value="2026">2026</option>
+                    <option value="2027">2027</option>
+                    <option value="2028">2028</option>
+                </select>
+                <button type="submit" class="btn">Backup Now</button>
+            </form>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Praavinya. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const backupForm = document.querySelector("form");
+    
+            backupForm.addEventListener("submit", function(event) {
+                event.preventDefault(); // Prevent default form submission
+                
+                const formData = new FormData(backupForm);
+                const batch = formData.get("batch"); // Get batch value from the form
+
+                // Send AJAX request for backup
+                fetch("{{ url_for('backup') }}", {
+                    method: "POST",
+                    body: formData
+                })
+                .then(response => response.blob()) // Get ZIP file
+                .then(blob => {
+                    // Create a link to download the file
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = `backup_batch_${batch}.zip`; // Use batch in the filename
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+    
+                    // Ask user if they want to delete the data
+                    setTimeout(() => {
+                        const confirmDelete = confirm("Backup completed. Do you want to delete this batch data?");
+                        if (confirmDelete) {
+                            deleteBatch(formData.get("batch"));
+                        }
+                    }, 500);
+                })
+                .catch(error => alert("Error during backup: " + error));
+            });
+    
+            function deleteBatch(batch) {
+                fetch("{{ url_for('delete_batch') }}", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ batch: batch })
+                })
+                .then(response => response.json())
+                .then(data => alert(data.message))
+                .catch(error => alert("Error deleting batch: " + error));
+            }
+        });
+    </script>
+    
+</body>
+</html>

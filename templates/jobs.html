@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Recommendations</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/jobs.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">    
+    
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Praavinya Logo">
+                <div class="logo-text">
+                    <h1>PRAAVINYA</h1>
+                    <h2>Placement and Career Suite</h2>
+                </div>
+            </div>
+        <nav>
+            <ul>
+                <li><a href="javascript:history.back()" class="back-link">Back</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('help') }}">Help</a></li>
+                <li>
+                    <img src="{{ url_for('static', filename='images/BV.png') }}" alt="BV" class="extra-logo">
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2 class="job-heading">Find Your Dream Job Here</h2>
+        <form id="searchForm">
+            <input type="text" id="searchInput" name="search_query" placeholder="Enter job role...">
+            <button type="submit">Search</button>
+        </form>
+        <div id="loadingMessage" class="loading-message" style="display: none;">
+            <i class="fas fa-spinner fa-spin"></i> 🔍 Searching for jobs... Please wait! 🚀
+        </div>
+
+        <div id="results"></div>
+    </main>
+    <script>
+        document.getElementById("searchForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+            let query = document.getElementById("searchInput").value;
+            let loadingMessage = document.getElementById("loadingMessage");
+            let resultsDiv = document.getElementById("results");
+
+            // Show loading message
+            resultsDiv.innerHTML = "";
+            loadingMessage.style.display = "flex";
+
+            fetch("/search_jobs", {
+                method: "POST",
+                body: new URLSearchParams({ "search_query": query }),
+                headers: { "Content-Type": "application/x-www-form-urlencoded" }
+            })
+            .then(response => response.json())
+            .then(data => {
+                loadingMessage.style.display = "none"; // Hide loading message
+                resultsDiv.innerHTML = "";
+
+                if (data.error) {
+                    resultsDiv.innerHTML = `<p class="error">${data.error}</p>`;
+                } else if (data.length === 0) {
+                    resultsDiv.innerHTML = "<p>No jobs found for the given search query.</p>";
+                } else {
+                    data.forEach(job => {
+                        resultsDiv.innerHTML += `
+                            <div class="job-card">
+                                <div class="job-title">
+                                    <i class="fa fa-briefcase"></i>&nbsp; ${job[0]}
+                                </div>
+                                <p class="job-company">
+                                    <i class="fa fa-building"></i>&nbsp; ${job[1]}
+                                </p>
+                                <p class="job-location">
+                                    <i class="fa fa-map-marker"></i>&nbsp; ${job[2]}
+                                </p>
+                                <a href="${job[3]}" class="job-link" target="_blank">
+                                    <i class="fa fa-external-link"></i>&nbsp; View Job Details
+                                </a>
+                            </div>`;
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Recommendations</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/jobs.css') }}">
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Praavinya Logo">
+                <div class="logo-text">
+                    <h1>PRAAVINYA</h1>
+                    <h2>Placement and Career Suite</h2>
+                </div>
+            </div>
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('homepage') }}">Back</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('help') }}">Help</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2 class="job-heading">Find Your Dream Job Here</h2> 
+        <form id="searchForm">
+            <input type="text" id="searchInput" name="search_query" placeholder="Enter job role...">
+            <button type="submit">Search</button>
+        </form>
+        <div id="results"></div>
+    </main>
+    <script>
+        document.getElementById("searchForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+            let query = document.getElementById("searchInput").value;
+            
+            fetch("/search_jobs", {
+                method: "POST",
+                body: new URLSearchParams({ "search_query": query }),
+                headers: { "Content-Type": "application/x-www-form-urlencoded" }
+            })
+            .then(response => response.json())
+            .then(data => {
+                let resultsDiv = document.getElementById("results");
+                resultsDiv.innerHTML = "";
+                if (data.error) {
+                    resultsDiv.innerHTML = `<p>${data.error}</p>`;
+                } else {
+                    data.forEach(job => {
+                        resultsDiv.innerHTML += `
+                            <div class="job-card">
+                                <h3>${job.title}</h3>
+                                <p><strong>Company:</strong> ${job.company}</p>
+                                <p><strong>Location:</strong> ${job.location}</p>
+                            </div>`;
+                    });
+                }
+            });
+        });
+    </script>
+    </body>
+</html>  -->

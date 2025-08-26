@@ -1,0 +1,216 @@
+/* General Reset */
+body, h1, h2, p, a, form, input, button {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    box-sizing: border-box;
+    text-decoration: none;
+}
+
+/* Body Styling */
+body {
+    background: linear-gradient(to bottom, #F0F8FF, #F0F8FF);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    padding-top: 80px; /* Prevent content from being hidden behind the fixed header */
+}
+/* Header styles */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(to bottom, #F0F8FF, #F0F8FF);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    border-bottom: none; /* Ensures no border at the bottom */
+}
+
+/* Logo and Title */
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Space between logo and text */
+}
+
+.logo-container img {
+    width: 45px; /* Adjust size as needed */
+    height: auto;
+}
+
+.logo-text h1 {
+    font-size: 18px; /* Large text for Praavinya */
+    font-weight: bold;
+    color: #102A63;
+    margin: 0;
+}
+
+.logo-text h2 {
+    font-size: 14px; /* Smaller text for AI Resume Builder */
+    color: #102A63;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+/* Sign Up Section */
+.signup-link {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Space between text and image */
+    font-size: 14px;
+    color: #333;
+}
+
+/* Sign Up Text */
+.signup-link span {
+    white-space: nowrap;
+}
+
+/* Sign Up Link */
+.signup-link a {
+    font-weight: bold;
+    color: #102A63;
+    text-decoration: none;
+}
+
+.signup-link a:hover {
+    text-decoration: underline;
+}
+
+/* Additional Image Next to Sign Up */
+.extra-logo {
+    width: 40px; /* Adjust size as needed */
+    height: 40px;
+    object-fit: contain; /* Ensures image scales correctly */
+}
+
+
+
+/* Login Container */
+.login-container {
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    max-width: 450px;
+    margin-top: 20px; /* Adjusted margin for proper spacing */
+}
+
+/* Content Section */
+.content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Image Section */
+.image-section img {
+    width: 120px;
+    height: 120px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+}
+
+/* Form Section */
+.form-section h2 {
+    font-size: 1.8rem;
+    color: #102A63;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #7a7a7a;
+    margin-bottom: 20px;
+}
+
+/* Form Styling */
+form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-group {
+    position: relative;
+}
+
+.form-control {
+    padding: 12px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    width: 100%;
+}
+
+/* Password Visibility Toggle */
+.toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #777;
+}
+
+.toggle-password:hover {
+    color: #102A63;
+}
+
+/* Buttons */
+.buttons-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.login-btn {
+    flex: 1;
+    padding: 12px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#student-login-btn {
+    background-color: #102A63;
+    color: white;
+    border: none;
+}
+
+#staff-login-btn {
+    background-color: #6c757d;
+    color: white;
+    border: none;
+}
+
+#student-login-btn:hover {
+    background-color: #2E5AA3;
+}
+
+#staff-login-btn:hover {
+    background-color: #5c636a;
+}
+
+/* Disabled Buttons */
+.login-btn.disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+/* Forgot Password */
+.forgot-password-link {
+    margin-top: 10px;
+    color: #7a7a7a;
+    font-size: 14px;
+}
+
+.forgot-password-link:hover {
+    text-decoration: underline;
+}

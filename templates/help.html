@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Help Page</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/help.css') }}">
+</head>
+<body>
+  <header>
+    <div class="logo-container">
+      <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Praavinya Logo">
+      <div class="logo-text">
+          <h1>PRAAVINYA</h1>
+          <h2>AI Resume Builder</h2>
+      </div>
+    </div>
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="javascript:history.back()" class="back-link">Back</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="help-section">
+    <h1>Need Help? We're Here for You!</h1>
+    <p>
+      If you have any questions, concerns, or need support, feel free to contact us. We're committed to assisting you in the best possible way!
+    </p>
+    <div class="contact-info">
+      <div class="contact-item">
+        <i class="fas fa-envelope"></i>
+        <a href="mailto:praavinya.ai@gmail.com" class="email-link">praavinya.ai@gmail.com</a>
+  </section>
+
+  <footer>
+    © 2025 Praavinya. All rights reserved.
+  </footer>
+</body>
+</html>

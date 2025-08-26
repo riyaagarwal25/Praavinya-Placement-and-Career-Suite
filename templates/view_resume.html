@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Praavinya - Staff Review Student Resume</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/view_resume.css') }}">
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Praavinya Logo">
+                <div class="logo-text">
+                    <h1>PRAAVINYA</h1>
+                    <h2>Placement and Career Suite</h2>
+                </div>
+            </div>
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('homestaff') }}">Home</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('help') }}">Help</a></li>
+                <li>
+                    <img src="{{ url_for('static', filename='images/BV.png') }}" alt="BV" class="extra-logo">
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="search-section">
+            <h2>Search Resume by:</h2>
+            <form action="{{ url_for('view_resume') }}" method="get">
+                <label for="roll_no">Roll Number:</label>
+                <input type="text" name="roll_no" id="roll_no" placeholder="Enter Roll Number" value="{{ request.args.get('roll_no', '') }}">
+                <p style="text-align: center; font-weight: bold;">OR</p>
+                
+                <label for="id">ID:</label>
+                <input type="text" name="ID" id="ID" placeholder="Enter Student ID" value="{{ request.args.get('ID', '') }}">
+                
+                <button type="submit">Search</button>
+            </form>
+        </section>
+
+        {% if resume_link %}
+            <div id="pdf-viewer">
+                <iframe src="{{ url_for('static', filename='pdfjs/web/viewer.html') }}?file={{ resume_link }}" 
+                        width="100%" height="600px"></iframe>
+            </div>
+        {% elif error %}
+            <p>{{ error }}</p>
+        {% endif %}
+
+          
+    </main>
+
+</body>
+</html>
